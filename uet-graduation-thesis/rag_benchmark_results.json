@@ -1,0 +1,161 @@
+{
+  "corpus_size": 1000,
+  "benchmark_queries_count": 100,
+  "scenarios_count": 10,
+  "evaluation_results": {
+    "BM25": {
+      "1": {
+        "Hit@k": 83.0,
+        "Failed@k": 17.0,
+        "MRR@k": 0.83,
+        "Recall@k": 61.17
+      },
+      "3": {
+        "Hit@k": 84.0,
+        "Failed@k": 16.0,
+        "MRR@k": 0.835,
+        "Recall@k": 63.17
+      },
+      "5": {
+        "Hit@k": 84.0,
+        "Failed@k": 16.0,
+        "MRR@k": 0.835,
+        "Recall@k": 63.17
+      }
+    },
+    "Dense_Embedding": {
+      "1": {
+        "Hit@k": 88.0,
+        "Failed@k": 12.0,
+        "MRR@k": 0.88,
+        "Recall@k": 63.17
+      },
+      "3": {
+        "Hit@k": 88.0,
+        "Failed@k": 12.0,
+        "MRR@k": 0.88,
+        "Recall@k": 80.42
+      },
+      "5": {
+        "Hit@k": 88.0,
+        "Failed@k": 12.0,
+        "MRR@k": 0.88,
+        "Recall@k": 85.33
+      }
+    },
+    "Hybrid_RRF": {
+      "1": {
+        "Hit@k": 84.0,
+        "Failed@k": 16.0,
+        "MRR@k": 0.84,
+        "Recall@k": 62.17
+      },
+      "3": {
+        "Hit@k": 98.0,
+        "Failed@k": 2.0,
+        "MRR@k": 0.91,
+        "Recall@k": 72.0
+      },
+      "5": {
+        "Hit@k": 98.0,
+        "Failed@k": 2.0,
+        "MRR@k": 0.91,
+        "Recall@k": 75.33
+      }
+    }
+  },
+  "sample_queries": [
+    {
+      "qid": 1,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Trời mưa lạnh muốn ăn món gì nóng hổi nhiều nước ấm bụng",
+      "target_bases": [
+        "Phở Bò Tái Lăn Bát Đàn",
+        "Phở Bò Chín Nạm Gầu",
+        "Bún Bò Huế Đặc Biệt Bắp Bò",
+        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+      ]
+    },
+    {
+      "qid": 2,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Mùa đông rét buốt thèm ăn phở hoặc bún có nước dùng ngọt thanh",
+      "target_bases": [
+        "Phở Bò Tái Lăn Bát Đàn",
+        "Phở Bò Chín Nạm Gầu",
+        "Bún Bò Huế Đặc Biệt Bắp Bò"
+      ]
+    },
+    {
+      "qid": 3,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Hôm nay trời trở gió se lạnh thèm ăn lẩu nghi ngút khói",
+      "target_bases": [
+        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+      ]
+    },
+    {
+      "qid": 4,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Đang bị cảm lạnh muốn tìm bát bún cay nồng nhiều sả ớt giải cảm",
+      "target_bases": [
+        "Bún Bò Huế Đặc Biệt Bắp Bò"
+      ]
+    },
+    {
+      "qid": 5,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Trời mưa tầm tã ngồi nhà thèm đĩa cơm tấm sườn nướng nóng hổi",
+      "target_bases": [
+        "Cơm Sườn Cây Nướng Mật Ong",
+        "Cơm Sườn Bì Chả",
+        "Cơm Tấm Ba Rọi Nướng Giòn"
+      ]
+    },
+    {
+      "qid": 6,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Món nước húp xì xụp buổi tối muộn ấm người",
+      "target_bases": [
+        "Phở Bò Tái Lăn Bát Đàn",
+        "Bún Bò Huế Đặc Biệt Bắp Bò"
+      ]
+    },
+    {
+      "qid": 7,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Thời tiết ẩm ướt thèm hương vị cay nồng đậm đà",
+      "target_bases": [
+        "Bún Bò Huế Đặc Biệt Bắp Bò",
+        "Combo Gà Giòn Cay KFC"
+      ]
+    },
+    {
+      "qid": 8,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Buổi trưa mưa gió không muốn ra ngoài gọi món gì ăn no ấm áp",
+      "target_bases": [
+        "Cơm Sườn Cây Nướng Mật Ong",
+        "Phở Bò Tái Lăn Bát Đàn"
+      ]
+    },
+    {
+      "qid": 9,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Tìm bát phở bò nhiều gầu giòn nước dùng trong veo ngày đông",
+      "target_bases": [
+        "Phở Bò Chín Nạm Gầu",
+        "Phở Bò Tái Lăn Bát Đàn"
+      ]
+    },
+    {
+      "qid": 10,
+      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+      "query": "Thời tiết lạnh ăn gì cùng bạn bè cho ấm cúng",
+      "target_bases": [
+        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga",
+        "Pizza 4 Cheeses Thượng Hạng"
+      ]
+    }
+  ]
+}
