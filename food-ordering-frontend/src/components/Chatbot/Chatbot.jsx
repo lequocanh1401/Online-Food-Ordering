@@ -462,7 +462,7 @@ export const Chatbot = () => {
             if (firstValidFood) matchedDish = firstValidFood;
         } else if (!matchedDish && isAskingDrink && !isAskingFood) {
             const firstValidDrink = scoredList.find(item => isDrinkItem(item.food) && item.score > -500)?.food;
-            if (firstValidDrink) matchedDrink = firstValidDrink;
+            if (firstValidDrink) matchedDish = firstValidDrink;
         }
 
         // Nếu vẫn không có món nào phù hợp (món không có hoặc điểm quá thấp):
