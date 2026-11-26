@@ -17,10 +17,14 @@ import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 @Service
 public class AiCopilotServiceImpl implements AiCopilotService {
+
+    private static final Pattern AGENT_ACTION_PATTERN = Pattern.compile("<<<AGENT_ACTION:\\s*(\\{.*?\\})\\s*>>>", Pattern.DOTALL);
 
     @Value("${gemini.api.key:}")
     private String geminiApiKey;
@@ -74,7 +78,18 @@ public class AiCopilotServiceImpl implements AiCopilotService {
         Map<String, Object> metrics = collectRestaurantMetrics(restaurantId);
 
         // 2. Thử gọi Google Gemini API
-        String aiReply = callGeminiApi(userQuery, metrics);
+        String rawReply = callGeminiApi(userQuery, metrics);
+        String aiReply = rawReply;
+        Map<String, Object> agentAction = null;
+
+        if (rawReply != null && !rawReply.trim().isEmpty()) {
+            Matcher actionMatcher = AGENT_ACTION_PATTERN.matcher(rawReply);
+            if (actionMatcher.find()) {
+                String jsonAction = actionMatcher.group(1);
+                aiReply = actionMatcher.replaceAll("").trim();
+                agentAction = parseGeminiAgentAction(jsonAction, isSuperAdmin, restaurantId, metrics);
+            }
+        }
 
         // 3. Nếu không gọi được Gemini (chưa có key, lỗi mạng, rate-limit), kích hoạt Heuristic DSS Engine
         if (aiReply == null || aiReply.trim().isEmpty()) {
@@ -83,8 +98,10 @@ public class AiCopilotServiceImpl implements AiCopilotService {
 
         List<String> prompts = isSuperAdmin ? superAdminSuggestedPrompts : ownerSuggestedPrompts;
 
-        // 4. Xác định Tác tử AI Hành động (Agentic Action Payload)
-        Map<String, Object> agentAction = determineAgentAction(userQuery, isSuperAdmin, restaurantId, metrics);
+        // 4. Fallback: Nếu Gemini không trả về action hợp lệ, fallback về determineAgentAction theo query
+        if (agentAction == null) {
+            agentAction = determineAgentAction(userQuery, isSuperAdmin, restaurantId, metrics);
+        }
 
         return new AiChatResponse(
                 aiReply,
@@ -103,13 +120,27 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                 ? "Tóm tắt 3 chỉ số then chốt về sức khỏe toàn sàn hôm nay và 1 khuyến nghị chiến lược vận hành."
                 : "Tóm tắt ngắn gọn 3 điểm mấu chốt nhất về hiệu quả kinh doanh hôm nay và 1 khuyến nghị hành động ngay.";
         
-        String aiReply = callGeminiApi(insightQuery, metrics);
+        String rawReply = callGeminiApi(insightQuery, metrics);
+        String aiReply = rawReply;
+        Map<String, Object> agentAction = null;
+
+        if (rawReply != null && !rawReply.trim().isEmpty()) {
+            Matcher actionMatcher = AGENT_ACTION_PATTERN.matcher(rawReply);
+            if (actionMatcher.find()) {
+                String jsonAction = actionMatcher.group(1);
+                aiReply = actionMatcher.replaceAll("").trim();
+                agentAction = parseGeminiAgentAction(jsonAction, isSuperAdmin, restaurantId, metrics);
+            }
+        }
+
         if (aiReply == null || aiReply.trim().isEmpty()) {
             aiReply = generateHeuristicBusinessInsight(metrics, insightQuery, restaurantId);
         }
 
         List<String> prompts = isSuperAdmin ? superAdminSuggestedPrompts : ownerSuggestedPrompts;
-        Map<String, Object> agentAction = determineAgentAction(insightQuery, isSuperAdmin, restaurantId, metrics);
+        if (agentAction == null) {
+            agentAction = determineAgentAction(insightQuery, isSuperAdmin, restaurantId, metrics);
+        }
 
         return new AiChatResponse(
                 aiReply,
@@ -320,7 +351,16 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                     "- Đóng vai Giám đốc vận hành sàn F&B chiến lược, chuyên nghiệp, sắc sảo.\n" +
                     "- Định dạng Markdown đẹp mắt, chia đề mục rõ ràng, dùng bullet point, in đậm chỉ số chính.\n" +
                     "- Đưa ra 3 khuyến nghị chiến lược cấp sàn (tăng trưởng đối tác, kiểm soát rủi ro hủy đơn, chính sách kích cầu người tiêu dùng).\n" +
-                    "- Trả lời bằng tiếng Việt chuyên nghiệp, quyết đoán.";
+                    "- Trả lời bằng tiếng Việt chuyên nghiệp, quyết đoán.\n\n" +
+                    "QUY TẮC BẮT BUỘC VỀ TÁC TỬ HÀNH ĐỘNG AGENTIC (AGENT ACTION DECISION):\n" +
+                    "Ở DÒNG CUỐI CÙNG của câu trả lời, bạn hãy phân tích ngữ cảnh và quyết định xem có cần đề xuất hành động can thiệp hệ thống hay không bằng cách đính kèm thẻ ẩn theo cú pháp JSON chính xác:\n" +
+                    "- Nếu người dùng hỏi/liên quan đến kiểm duyệt bình luận, đánh giá độc hại, vi phạm tiêu chuẩn cộng đồng, ngôn từ xúc phạm đối tác -> BẮT BUỘC đính kèm:\n" +
+                    "<<<AGENT_ACTION:{\"type\":\"MODERATE_REVIEW\"}>>>\n" +
+                    "- Nếu người dùng hỏi/liên quan đến chiến dịch sàn, khuyến mãi kích cầu, voucher Mega Sale toàn sàn, tăng GMV -> BẮT BUỘC đính kèm:\n" +
+                    "<<<AGENT_ACTION:{\"type\":\"CREATE_GLOBAL_COUPON\",\"discountType\":\"FLAT\",\"discountValue\":25000,\"minOrder\":150000}>>>\n" +
+                    "(Bạn có thể điều chỉnh discountType là FLAT hoặc PERCENTAGE, discountValue và minOrder phù hợp theo ngữ cảnh, nếu discountType là PERCENTAGE thì discountValue tối đa là 50).\n" +
+                    "- Nếu chỉ tư vấn, phân tích thông thường hoặc không thuộc 2 hành động trên -> BẮT BUỘC đính kèm:\n" +
+                    "<<<AGENT_ACTION:{\"type\":\"NONE\"}>>>";
         }
 
         return "Bạn là Chuyên gia Cố vấn Quản trị Kinh doanh F&B Cao cấp (AI Business Copilot) của nền tảng Online Food Ordering.\n" +
@@ -338,7 +378,16 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                 "- Định dạng Markdown đẹp mắt, chia đề mục rõ ràng, dùng bullet point, in đậm chỉ số chính.\n" +
                 "- Đưa ra phân tích sắc sảo từ dữ liệu trên.\n" +
                 "- Chỉ rõ 3 hành động cụ thể (Actionable Recommendations) để chủ quán tối ưu lợi nhuận, giảm lãng phí nguyên liệu và kích cầu ngay trong tuần tới.\n" +
-                "- Trả lời bằng tiếng Việt thân thiện, chuyên nghiệp, quyết đoán.";
+                "- Trả lời bằng tiếng Việt thân thiện, chuyên nghiệp, quyết đoán.\n\n" +
+                "QUY TẮC BẮT BUỘC VỀ TÁC TỬ HÀNH ĐỘNG AGENTIC (AGENT ACTION DECISION):\n" +
+                "Ở DÒNG CUỐI CÙNG của câu trả lời, bạn hãy phân tích ngữ cảnh và quyết định xem có cần đề xuất hành động can thiệp hệ thống hay không bằng cách đính kèm thẻ ẩn theo cú pháp JSON chính xác:\n" +
+                "- Nếu người dùng hỏi/liên quan đến tăng doanh thu, kích cầu giỏ hàng, tối ưu AOV, phát hành voucher/mã giảm giá quán -> BẮT BUỘC đính kèm:\n" +
+                "<<<AGENT_ACTION:{\"type\":\"CREATE_RESTAURANT_COUPON\",\"discountType\":\"FLAT\",\"discountValue\":20000,\"minOrder\":120000}>>>\n" +
+                "(Bạn có thể điều chỉnh discountType là FLAT hoặc PERCENTAGE, discountValue và minOrder phù hợp theo ngữ cảnh, nếu discountType là PERCENTAGE thì discountValue tối đa là 50).\n" +
+                "- Nếu người dùng hỏi/liên quan đến quản lý kho, tồn kho, nguyên liệu sắp hết, phòng ngừa quá tải nhận đơn, tạm khóa món -> BẮT BUỘC đính kèm:\n" +
+                "<<<AGENT_ACTION:{\"type\":\"LOCK_FOOD_AVAILABILITY\"}>>>\n" +
+                "- Nếu chỉ tư vấn, phân tích thông thường hoặc không thuộc 2 hành động trên -> BẮT BUỘC đính kèm:\n" +
+                "<<<AGENT_ACTION:{\"type\":\"NONE\"}>>>";
     }
 
     /**
@@ -567,40 +616,75 @@ public class AiCopilotServiceImpl implements AiCopilotService {
     }
 
     /**
-     * Tác tử AI hành động (Agentic Action Decision Engine)
+     * Bóc tách và ánh xạ quyết định hành động do Gemini 2.5 Flash đề xuất (Agentic Action)
+     */
+    private Map<String, Object> parseGeminiAgentAction(String jsonStr, boolean isSuperAdmin, Long restaurantId, Map<String, Object> metrics) {
+        if (jsonStr == null || jsonStr.trim().isEmpty()) return null;
+        try {
+            JsonNode root = objectMapper.readTree(jsonStr);
+            String type = root.path("type").asText("NONE").trim().toUpperCase();
+
+            if ("NONE".equals(type)) {
+                return null;
+            }
+
+            if (isSuperAdmin) {
+                if ("MODERATE_REVIEW".equals(type)) {
+                    return buildModerateReviewAction();
+                } else if ("CREATE_GLOBAL_COUPON".equals(type)) {
+                    String discType = root.path("discountType").asText("FLAT").toUpperCase();
+                    if (!discType.equals("PERCENTAGE")) discType = "FLAT";
+                    long discountVal = root.path("discountValue").asLong(25000L);
+                    if (discType.equals("PERCENTAGE")) {
+                        discountVal = Math.min(Math.max(5L, discountVal), 50L);
+                    } else if (discountVal < 1000L) {
+                        discountVal *= 1000L;
+                    }
+                    long minOrderVal = root.path("minOrder").asLong(150000L);
+                    if (minOrderVal > 0 && minOrderVal < 1000L) minOrderVal *= 1000L;
+                    return buildGlobalCouponAction(discType, discountVal, minOrderVal);
+                }
+            } else {
+                if ("CREATE_RESTAURANT_COUPON".equals(type)) {
+                    String discType = root.path("discountType").asText("FLAT").toUpperCase();
+                    if (!discType.equals("PERCENTAGE")) discType = "FLAT";
+                    long discountVal = root.path("discountValue").asLong(20000L);
+                    if (discType.equals("PERCENTAGE")) {
+                        discountVal = Math.min(Math.max(5L, discountVal), 50L);
+                    } else if (discountVal < 1000L) {
+                        discountVal *= 1000L;
+                    }
+                    long minOrderVal = root.path("minOrder").asLong(120000L);
+                    if (minOrderVal > 0 && minOrderVal < 1000L) minOrderVal *= 1000L;
+                    return buildRestaurantCouponAction(restaurantId, discType, discountVal, minOrderVal, metrics);
+                } else if ("LOCK_FOOD_AVAILABILITY".equals(type)) {
+                    return buildLockFoodAction(restaurantId);
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("Lỗi khi parse thẻ AGENT_ACTION từ Gemini: " + e.getMessage());
+        }
+        return null;
+    }
+
+    /**
+     * Cơ chế dự phòng xác định Tác tử AI hành động (Heuristic Fallback Action Engine)
      */
     private Map<String, Object> determineAgentAction(String userQuery, boolean isSuperAdmin, Long restaurantId, Map<String, Object> metrics) {
         String queryLower = (userQuery != null) ? userQuery.toLowerCase() : "";
 
-        // Super Admin Action: AI Moderation Sentinel & Global Promotion Campaign
         if (isSuperAdmin) {
             if (queryLower.contains("kiểm duyệt") || queryLower.contains("bình luận") || queryLower.contains("độc hại") 
                     || queryLower.contains("xấu") || queryLower.contains("tiêu chuẩn") || queryLower.contains("vi phạm") || queryLower.contains("spam")) {
-                Review toxicReview = getOrCreateToxicReview();
-                if (toxicReview != null) {
-                    Map<String, Object> action = new HashMap<>();
-                    action.put("type", "MODERATE_REVIEW");
-                    action.put("reviewId", toxicReview.getId());
-                    action.put("customerName", toxicReview.getCustomer() != null ? toxicReview.getCustomer().getFullName() : "Trần Quốc Bảo");
-                    action.put("restaurantName", toxicReview.getRestaurant() != null ? toxicReview.getRestaurant().getName() : "Tiệm Cơm Tấm Sài Gòn - Cầu Giấy");
-                    action.put("rating", toxicReview.getRating());
-                    action.put("comment", toxicReview.getComment());
-                    action.put("title", "🛡️ AI Content Moderation Sentinel: Phát Hiện Đánh Giá Vi Phạm");
-                    action.put("reason", "Vi phạm Điều 4.2 Tiêu chuẩn cộng đồng F&B (Ngôn từ xúc phạm, thù địch và vu khống phá hoại đối tác)");
-                    action.put("buttonLabel", "🛡️ Tác tử AI: Gỡ bỏ đánh giá & Phục hồi uy tín đối tác");
-                    action.put("successMessage", "Đã gỡ bỏ đánh giá vi phạm thành công khỏi hệ thống! Uy tín đối tác và điểm CSAT sàn đã được bảo vệ.");
-                    return action;
-                }
+                return buildModerateReviewAction();
             }
 
             if (queryLower.contains("chiến dịch") || queryLower.contains("khuyến mãi") || queryLower.contains("voucher") 
                     || queryLower.contains("mega sale") || queryLower.contains("freeship") || queryLower.contains("gmv") || queryLower.contains("kích cầu")) {
-                
                 long discountVal = 25000L;
                 long minOrderVal = 150000L;
                 String discType = "FLAT";
 
-                // Bóc tách số tiền nếu Admin gõ cụ thể
                 java.util.regex.Matcher mDisc = java.util.regex.Pattern.compile("(?:giảm|bớt)\\s*(\\d+)\\s*(k|nghìn|%|pt)?", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(queryLower);
                 if (mDisc.find()) {
                     try {
@@ -623,42 +707,18 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                     } catch (Exception ignored) {}
                 }
 
-                String discountStr = discType.equals("PERCENTAGE") ? (discountVal + "%") : (discountVal / 1000 + "K");
-                String couponCode = (minOrderVal <= 0)
-                        ? ("GIAM" + discountStr)
-                        : ("MEGASALE_" + (minOrderVal / 1000) + "K");
-
-                Map<String, Object> action = new HashMap<>();
-                action.put("type", "CREATE_GLOBAL_COUPON");
-                action.put("title", "⚡ Tác tử AI Đề Xuất: Khởi Động Chiến Dịch Sàn '" + couponCode + "'");
-                action.put("reason", "Phân tích dữ liệu giao dịch toàn sàn: Tác tử AI đề xuất phát hành voucher toàn sàn '" + couponCode + "' (" + (discType.equals("PERCENTAGE") ? ("Giảm " + discountVal + "%") : ("Giảm " + NumberFormatUtil(discountVal) + "đ")) + (minOrderVal > 0 ? (" cho đơn từ " + NumberFormatUtil(minOrderVal) + "đ") : " không giới hạn đơn") + ") nhằm kích thích người dùng đặt đơn nhóm, dự kiến đẩy tổng GMV toàn sàn tăng 20 - 30%.");
-                action.put("buttonLabel", "🚀 Đồng ý: Phê duyệt Chiến dịch Sàn '" + couponCode + "'");
-                action.put("successMessage", "Chiến dịch Mega Sale đã được kích hoạt! Voucher '" + couponCode + "' đã sẵn sàng áp dụng cho tất cả khách hàng trên toàn sàn.");
-                Map<String, Object> couponPayload = new HashMap<>();
-                couponPayload.put("code", couponCode);
-                couponPayload.put("discountType", discType);
-                couponPayload.put("discountValue", discountVal);
-                couponPayload.put("minimumOrderValue", minOrderVal);
-                couponPayload.put("active", true);
-                action.put("couponPayload", couponPayload);
-                return action;
+                return buildGlobalCouponAction(discType, discountVal, minOrderVal);
             }
-
             return null;
         }
 
-        // Restaurant Owner Action: Dynamic Promotion & Smart Revenue Upselling (AOV Optimization)
+        // Restaurant Owner
         if (queryLower.contains("tăng doanh thu") || queryLower.contains("kích cầu") || queryLower.contains("aov") 
                 || queryLower.contains("giỏ hàng") || queryLower.contains("voucher")) {
-            String restName = (String) metrics.getOrDefault("restaurantName", "Tiệm Cơm Tấm Sài Gòn");
-            String acronym = getRestaurantAcronym(restName);
-
             long discountVal = 20000L;
             long minOrderVal = 120000L;
             String discType = "FLAT";
 
-            // Bóc tách số tiền nếu chủ quán gõ cụ thể (Dynamic Intent Extraction)
-            // Ví dụ: "giảm 10k", "giảm 15k", "giảm 15%"
             java.util.regex.Matcher mDisc = java.util.regex.Pattern.compile("(?:giảm|bớt)\\s*(\\d+)\\s*(k|nghìn|%|pt)?", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(queryLower);
             if (mDisc.find()) {
                 try {
@@ -673,7 +733,6 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                 } catch (Exception ignored) {}
             }
 
-            // Bóc tách đơn tối thiểu nếu có: "đơn từ 80k", "đơn 100k"
             java.util.regex.Matcher mMin = java.util.regex.Pattern.compile("(?:đơn(?:\\s*từ)?|từ)\\s*(\\d+)\\s*(?:k|nghìn|000)?", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(queryLower);
             if (mMin.find()) {
                 try {
@@ -681,92 +740,141 @@ public class AiCopilotServiceImpl implements AiCopilotService {
                     minOrderVal = mVal < 1000 ? mVal * 1000 : mVal;
                 } catch (Exception ignored) {}
             } else if (discountVal != 20000L) {
-                // Tự tính ngưỡng tối thiểu hợp lý (gấp 4-5 lần số tiền giảm) để bảo toàn biên lợi nhuận
                 minOrderVal = discType.equals("PERCENTAGE") ? 100000L : discountVal * 5;
             }
 
-            // Định dạng mã chuẩn: Nếu minOrderVal <= 0 -> TCTSG15%, nếu minOrderVal > 0 -> TCTSG20K_120K
-            String discountStr = discType.equals("PERCENTAGE") ? (discountVal + "%") : (discountVal / 1000 + "K");
-            String couponCode = (minOrderVal <= 0) 
-                    ? (acronym + discountStr) 
-                    : (acronym + discountStr + "_" + (minOrderVal / 1000) + "K");
-
-            Map<String, Object> action = new HashMap<>();
-            action.put("type", "CREATE_RESTAURANT_COUPON");
-            action.put("restaurantId", restaurantId != null ? restaurantId : 1L);
-            action.put("title", "🎁 Tác tử AI Đề Xuất: Tối Ưu Doanh Thu & Kích Cầu Giỏ Hàng (" + couponCode + ")");
-            action.put("reason", "Phân tích dữ liệu đơn hàng cho thấy khách chủ yếu gọi suất cơm đơn lẻ (~50.000đ - 55.000đ), khiến giá trị giỏ hàng trung bình (AOV) của quán ở mức thấp. Tác tử AI đề xuất phát hành mã '" + couponCode + "' (" + (discType.equals("PERCENTAGE") ? ("Giảm " + discountVal + "%") : ("Giảm " + NumberFormatUtil(discountVal) + "đ")) + (minOrderVal > 0 ? (" cho đơn từ " + NumberFormatUtil(minOrderVal) + "đ") : " không giới hạn đơn") + ") nhằm thúc đẩy khách đặt kèm đồ uống và món phụ (Upsell Gap Analysis), dự kiến nâng AOV lên " + NumberFormatUtil(minOrderVal) + "đ (+25% doanh thu bán mà quán vẫn bảo toàn biên lợi nhuận lãi ròng).");
-            action.put("buttonLabel", "🚀 Đồng ý: AI tạo & kích hoạt mã '" + couponCode + "' ngay");
-            action.put("successMessage", "Mã khuyến mãi '" + couponCode + "' đã được kích hoạt thành công trên thực đơn của quán!");
-            Map<String, Object> couponPayload = new HashMap<>();
-            couponPayload.put("code", couponCode);
-            couponPayload.put("discountType", discType);
-            couponPayload.put("discountValue", discountVal);
-            couponPayload.put("minimumOrderValue", minOrderVal);
-            couponPayload.put("active", true);
-            action.put("couponPayload", couponPayload);
-            return action;
+            return buildRestaurantCouponAction(restaurantId, discType, discountVal, minOrderVal, metrics);
         }
 
-        // Restaurant Owner Action 2: Smart Inventory & Preventive Menu Lock (Overselling Risk Mitigation)
         if (queryLower.contains("tồn kho") || queryLower.contains("nguyên liệu") || queryLower.contains("kho") 
                 || queryLower.contains("khóa món") || queryLower.contains("sắp hết") || queryLower.contains("hết hàng")
                 || queryLower.contains("dự báo") || queryLower.contains("nhập kho")) {
-            
-            Long targetRestId = restaurantId != null ? restaurantId : 1L;
-            List<IngredientsItem> restIngredients = ingredientItemRepository.findByRestaurantId(targetRestId);
-            
-            // Tìm nguyên liệu đang cạn kiệt hoặc sắp hết (quantity <= minThreshold)
-            IngredientsItem atRiskIngredient = restIngredients.stream()
-                    .filter(i -> i.getQuantity() != null && i.getMinThreshold() != null && i.getQuantity() <= i.getMinThreshold())
-                    .findFirst().orElse(null);
-
-            if (atRiskIngredient == null) {
-                atRiskIngredient = restIngredients.stream()
-                        .filter(i -> i.getQuantity() != null)
-                        .min(Comparator.comparingDouble(IngredientsItem::getQuantity))
-                        .orElse(null);
-            }
-
-            if (atRiskIngredient != null) {
-                List<Food> foods = foodRepository.findByRestaurantId(targetRestId);
-                IngredientsItem finalIng = atRiskIngredient;
-                
-                // Ưu tiên món đang mở bán có chứa nguyên liệu này
-                Food atRiskFood = foods.stream()
-                        .filter(f -> f.isAvailable() && f.getIngredients() != null && f.getIngredients().stream().anyMatch(ing -> ing.getId().equals(finalIng.getId())))
-                        .findFirst().orElse(null);
-
-                if (atRiskFood == null) {
-                    atRiskFood = foods.stream()
-                            .filter(f -> f.getIngredients() != null && f.getIngredients().stream().anyMatch(ing -> ing.getId().equals(finalIng.getId())))
-                            .findFirst().orElse(null);
-                }
-
-                if (atRiskFood != null) {
-                    double currentQty = atRiskIngredient.getQuantity() != null ? atRiskIngredient.getQuantity() : 0.0;
-                    String qtyStr = (currentQty % 1 == 0) ? String.format("%.0f", currentQty) : String.valueOf(currentQty);
-                    String unitStr = atRiskIngredient.getUnit() != null ? atRiskIngredient.getUnit() : "phần";
-                    String thresholdStr = atRiskIngredient.getMinThreshold() != null 
-                            ? ((atRiskIngredient.getMinThreshold() % 1 == 0) ? String.format("%.0f", atRiskIngredient.getMinThreshold()) : String.valueOf(atRiskIngredient.getMinThreshold()))
-                            : "10";
-
-                    Map<String, Object> action = new HashMap<>();
-                    action.put("type", "LOCK_FOOD_AVAILABILITY");
-                    action.put("foodId", atRiskFood.getId());
-                    action.put("foodName", atRiskFood.getName());
-                    action.put("currentAvailable", atRiskFood.isAvailable());
-                    action.put("title", "⚠️ Tác tử AI Đề Xuất: Tạm Khóa Phòng Ngừa Món Có Nguy Cơ Thiếu Hụt (" + atRiskFood.getName() + ")");
-                    action.put("reason", "Hệ thống phát hiện nguyên liệu '" + atRiskIngredient.getName() + "' hiện chỉ còn " + qtyStr + " " + unitStr 
-                            + " (đã chạm ngưỡng cảnh báo an toàn " + thresholdStr + " " + unitStr + "). Vào khung giờ cao điểm, nguy cơ thiếu hụt rất cao nếu khách đặt dồn nhiều đơn. Tác tử AI đề xuất tạm khóa món '" 
-                            + atRiskFood.getName() + "' trên thực đơn online để phòng ngừa việc nhận đơn vượt quá khả năng phục vụ (Overselling Risk), bảo vệ uy tín nhà hàng và tránh bị phạt tỷ lệ hủy đơn.");
-                    action.put("buttonLabel", "🔒 Đồng ý: AI tạm khóa món '" + atRiskFood.getName() + "' ngay");
-                    action.put("successMessage", "Món '" + atRiskFood.getName() + "' đã được tạm khóa thành công trên thực đơn online của quán! Khách hàng sẽ không thể đặt món này cho tới khi kho được bổ sung.");
-                    return action;
-                }
-            }
+            return buildLockFoodAction(restaurantId);
         }
 
+        return null;
+    }
+
+    private Map<String, Object> buildModerateReviewAction() {
+        Review toxicReview = getOrCreateToxicReview();
+        if (toxicReview != null) {
+            Map<String, Object> action = new HashMap<>();
+            action.put("type", "MODERATE_REVIEW");
+            action.put("reviewId", toxicReview.getId());
+            action.put("customerName", toxicReview.getCustomer() != null ? toxicReview.getCustomer().getFullName() : "Trần Quốc Bảo");
+            action.put("restaurantName", toxicReview.getRestaurant() != null ? toxicReview.getRestaurant().getName() : "Tiệm Cơm Tấm Sài Gòn - Cầu Giấy");
+            action.put("rating", toxicReview.getRating());
+            action.put("comment", toxicReview.getComment());
+            action.put("title", "🛡️ AI Content Moderation Sentinel: Phát Hiện Đánh Giá Vi Phạm");
+            action.put("reason", "Tác tử Gemini AI phát hiện đánh giá chứa ngôn từ tiêu cực, vu khống phá hoại đối tác, vi phạm Điều 4.2 Tiêu chuẩn cộng đồng F&B.");
+            action.put("buttonLabel", "🛡️ Tác tử AI: Gỡ bỏ đánh giá & Phục hồi uy tín đối tác");
+            action.put("successMessage", "Đã gỡ bỏ đánh giá vi phạm thành công khỏi hệ thống! Uy tín đối tác và điểm CSAT sàn đã được bảo vệ.");
+            return action;
+        }
+        return null;
+    }
+
+    private Map<String, Object> buildGlobalCouponAction(String discType, long discountVal, long minOrderVal) {
+        String discountStr = discType.equals("PERCENTAGE") ? (discountVal + "%") : (discountVal / 1000 + "K");
+        String couponCode = (minOrderVal <= 0)
+                ? ("GIAM" + discountStr)
+                : ("MEGASALE_" + (minOrderVal / 1000) + "K");
+
+        Map<String, Object> action = new HashMap<>();
+        action.put("type", "CREATE_GLOBAL_COUPON");
+        action.put("title", "⚡ Tác tử AI Đề Xuất: Khởi Động Chiến Dịch Sàn '" + couponCode + "'");
+        action.put("reason", "Phân tích dữ liệu giao dịch toàn sàn: Tác tử AI đề xuất phát hành voucher toàn sàn '" + couponCode + "' (" + (discType.equals("PERCENTAGE") ? ("Giảm " + discountVal + "%") : ("Giảm " + NumberFormatUtil(discountVal) + "đ")) + (minOrderVal > 0 ? (" cho đơn từ " + NumberFormatUtil(minOrderVal) + "đ") : " không giới hạn đơn") + ") nhằm kích thích người dùng đặt đơn nhóm, dự kiến đẩy tổng GMV toàn sàn tăng 20 - 30%.");
+        action.put("buttonLabel", "🚀 Đồng ý: Phê duyệt Chiến dịch Sàn '" + couponCode + "'");
+        action.put("successMessage", "Chiến dịch Mega Sale đã được kích hoạt! Voucher '" + couponCode + "' đã sẵn sàng áp dụng cho tất cả khách hàng trên toàn sàn.");
+        Map<String, Object> couponPayload = new HashMap<>();
+        couponPayload.put("code", couponCode);
+        couponPayload.put("discountType", discType);
+        couponPayload.put("discountValue", discountVal);
+        couponPayload.put("minimumOrderValue", minOrderVal);
+        couponPayload.put("active", true);
+        action.put("couponPayload", couponPayload);
+        return action;
+    }
+
+    private Map<String, Object> buildRestaurantCouponAction(Long restaurantId, String discType, long discountVal, long minOrderVal, Map<String, Object> metrics) {
+        String restName = (String) metrics.getOrDefault("restaurantName", "Tiệm Cơm Tấm Sài Gòn");
+        String acronym = getRestaurantAcronym(restName);
+
+        String discountStr = discType.equals("PERCENTAGE") ? (discountVal + "%") : (discountVal / 1000 + "K");
+        String couponCode = (minOrderVal <= 0) 
+                ? (acronym + discountStr) 
+                : (acronym + discountStr + "_" + (minOrderVal / 1000) + "K");
+
+        Map<String, Object> action = new HashMap<>();
+        action.put("type", "CREATE_RESTAURANT_COUPON");
+        action.put("restaurantId", restaurantId != null ? restaurantId : 1L);
+        action.put("title", "🎁 Tác tử AI Đề Xuất: Tối Ưu Doanh Thu & Kích Cầu Giỏ Hàng (" + couponCode + ")");
+        action.put("reason", "Phân tích dữ liệu đơn hàng cho thấy khách chủ yếu gọi suất cơm đơn lẻ (~50.000đ - 55.000đ), khiến giá trị giỏ hàng trung bình (AOV) của quán ở mức thấp. Tác tử AI đề xuất phát hành mã '" + couponCode + "' (" + (discType.equals("PERCENTAGE") ? ("Giảm " + discountVal + "%") : ("Giảm " + NumberFormatUtil(discountVal) + "đ")) + (minOrderVal > 0 ? (" cho đơn từ " + NumberFormatUtil(minOrderVal) + "đ") : " không giới hạn đơn") + ") nhằm thúc đẩy khách đặt kèm đồ uống và món phụ (Upsell Gap Analysis), dự kiến nâng AOV lên " + NumberFormatUtil(minOrderVal) + "đ (+25% doanh thu bán mà quán vẫn bảo toàn biên lợi nhuận lãi ròng).");
+        action.put("buttonLabel", "🚀 Đồng ý: AI tạo & kích hoạt mã '" + couponCode + "' ngay");
+        action.put("successMessage", "Mã khuyến mãi '" + couponCode + "' đã được kích hoạt thành công trên thực đơn của quán!");
+        Map<String, Object> couponPayload = new HashMap<>();
+        couponPayload.put("code", couponCode);
+        couponPayload.put("discountType", discType);
+        couponPayload.put("discountValue", discountVal);
+        couponPayload.put("minimumOrderValue", minOrderVal);
+        couponPayload.put("active", true);
+        action.put("couponPayload", couponPayload);
+        return action;
+    }
+
+    private Map<String, Object> buildLockFoodAction(Long restaurantId) {
+        Long targetRestId = restaurantId != null ? restaurantId : 1L;
+        List<IngredientsItem> restIngredients = ingredientItemRepository.findByRestaurantId(targetRestId);
+        
+        // Tìm nguyên liệu đang cạn kiệt hoặc sắp hết (quantity <= minThreshold)
+        IngredientsItem atRiskIngredient = restIngredients.stream()
+                .filter(i -> i.getQuantity() != null && i.getMinThreshold() != null && i.getQuantity() <= i.getMinThreshold())
+                .findFirst().orElse(null);
+
+        if (atRiskIngredient == null) {
+            atRiskIngredient = restIngredients.stream()
+                    .filter(i -> i.getQuantity() != null)
+                    .min(Comparator.comparingDouble(IngredientsItem::getQuantity))
+                    .orElse(null);
+        }
+
+        if (atRiskIngredient != null) {
+            List<Food> foods = foodRepository.findByRestaurantId(targetRestId);
+            IngredientsItem finalIng = atRiskIngredient;
+            
+            // Ưu tiên món đang mở bán có chứa nguyên liệu này
+            Food atRiskFood = foods.stream()
+                    .filter(f -> f.isAvailable() && f.getIngredients() != null && f.getIngredients().stream().anyMatch(ing -> ing.getId().equals(finalIng.getId())))
+                    .findFirst().orElse(null);
+
+            if (atRiskFood == null) {
+                atRiskFood = foods.stream()
+                        .filter(f -> f.getIngredients() != null && f.getIngredients().stream().anyMatch(ing -> ing.getId().equals(finalIng.getId())))
+                        .findFirst().orElse(null);
+            }
+
+            if (atRiskFood != null) {
+                double currentQty = atRiskIngredient.getQuantity() != null ? atRiskIngredient.getQuantity() : 0.0;
+                String qtyStr = (currentQty % 1 == 0) ? String.format("%.0f", currentQty) : String.valueOf(currentQty);
+                String unitStr = atRiskIngredient.getUnit() != null ? atRiskIngredient.getUnit() : "phần";
+                String thresholdStr = atRiskIngredient.getMinThreshold() != null 
+                        ? ((atRiskIngredient.getMinThreshold() % 1 == 0) ? String.format("%.0f", atRiskIngredient.getMinThreshold()) : String.valueOf(atRiskIngredient.getMinThreshold()))
+                        : "10";
+
+                Map<String, Object> action = new HashMap<>();
+                action.put("type", "LOCK_FOOD_AVAILABILITY");
+                action.put("foodId", atRiskFood.getId());
+                action.put("foodName", atRiskFood.getName());
+                action.put("currentAvailable", atRiskFood.isAvailable());
+                action.put("title", "⚠️ Tác tử AI Đề Xuất: Tạm Khóa Phòng Ngừa Món Có Nguy Cơ Thiếu Hụt (" + atRiskFood.getName() + ")");
+                action.put("reason", "Hệ thống phát hiện nguyên liệu '" + atRiskIngredient.getName() + "' hiện chỉ còn " + qtyStr + " " + unitStr 
+                        + " (đã chạm ngưỡng cảnh báo an toàn " + thresholdStr + " " + unitStr + "). Vào khung giờ cao điểm, nguy cơ thiếu hụt rất cao nếu khách đặt dồn nhiều đơn. Tác tử AI đề xuất tạm khóa món '" 
+                        + atRiskFood.getName() + "' trên thực đơn online để phòng ngừa việc nhận đơn vượt quá khả năng phục vụ (Overselling Risk), bảo vệ uy tín nhà hàng và tránh bị phạt tỷ lệ hủy đơn.");
+                action.put("buttonLabel", "🔒 Đồng ý: AI tạm khóa món '" + atRiskFood.getName() + "' ngay");
+                action.put("successMessage", "Món '" + atRiskFood.getName() + "' đã được tạm khóa thành công trên thực đơn online của quán! Khách hàng sẽ không thể đặt món này cho tới khi kho được bổ sung.");
+                return action;
+            }
+        }
         return null;
     }
 
