@@ -364,112 +364,127 @@ export const Chatbot = () => {
             maxBudget = rawNum < 1000 ? rawNum * 1000 : rawNum;
         }
 
-        // H. Thuật toán chấm điểm mức độ liên quan ngữ nghĩa (Semantic Relevance Scoring)
-        const scoredList = popularFoods.map((f, index) => {
-            let score = 0;
+        // H. THUẬT TOÁN HỆ HỖ TRỢ RA QUYẾT ĐỊNH ĐA TIÊU CHÍ (MCDM) - MÔ HÌNH TỔNG TRỌNG SỐ (WSM)
+        // 1. TẦNG LỌC CỨNG (HARD FILTERS): Loại bỏ các món vi phạm ràng buộc tiên quyết
+        const eligibleFoods = popularFoods.filter(f => {
+            // 1.1. Loại bỏ các món đã bị người dùng chê / không thích
+            if (dislikedDishIdsRef.current.has(f.id)) return false;
+
+            const isDrink = isDrinkItem(f);
+            // 1.2. Phân tách rạch ròi đồ ăn vs đồ uống
+            if (isAskingDrink && !isAskingFood && !isDrink) return false;
+            if (isAskingFood && !isAskingDrink && isDrink) return false;
+
+            // 1.3. Lọc món chay nghiêm ngặt
+            if (wantsChay) {
+                if (isDrink) return false;
+                const fName = (f.name || "").toLowerCase();
+                const hasMeat = fName.includes("sườn") || fName.includes("bò") || fName.includes("heo") || fName.includes("gà") || fName.includes("thịt") || fName.includes("tôm") || fName.includes("cua") || fName.includes("chả") || fName.includes("nem");
+                if (hasMeat) return false;
+            }
+
+            return true;
+        });
+
+        if (eligibleFoods.length === 0) {
+            return standardBestSellerFallback;
+        }
+
+        // 2. TẦNG CHẤM ĐIỂM ĐA TIÊU CHÍ WSM (WEIGHTED SUM MODEL) TRÊN THANG [0, 1]
+        // S(d) = w1 * TextMatch + w2 * PriceFit + w3 * Popularity (với w1=0.60, w2=0.25, w3=0.15, tổng = 1.0)
+        const w1 = 0.60; // Trọng số khớp ngữ nghĩa từ khóa
+        const w2 = 0.25; // Trọng số phù hợp ngân sách
+        const w3 = 0.15; // Trọng số độ phổ biến Best-Seller
+
+        const scoredList = eligibleFoods.map((f, index) => {
             const fName = (f.name || "").toLowerCase();
             const fDesc = (f.description || "").toLowerCase();
             const catName = (f.foodCategory?.name || "").toLowerCase();
             const isDrink = isDrinkItem(f);
 
-            // 1. Phạt cực nặng nếu món đã bị chê
-            if (dislikedDishIdsRef.current.has(f.id)) score -= 2000;
+            // Tiêu chí 1: TextMatch [0, 1]
+            let textMatch = 0.0;
+            let intentMatched = false;
 
-            // 2. Phạt nhẹ món vừa gợi ý nếu người dùng muốn đổi món
-            if (lastDishRef.current && f.id === lastDishRef.current.id && !wantsBun && !wantsPho && !wantsCom && !wantsSuon && !wantsTra) {
-                score -= 800;
+            if (wantsBun && fName.includes("bún")) { textMatch += 0.70; intentMatched = true; }
+            if (wantsPho && fName.includes("phở")) { textMatch += 0.70; intentMatched = true; }
+            if (wantsCom && fName.includes("cơm")) { textMatch += 0.65; intentMatched = true; }
+            if (wantsSuon && fName.includes("sườn")) { textMatch += 0.65; intentMatched = true; }
+            if (wantsPizza && (fName.includes("pizza") || catName.includes("pizza"))) { textMatch += 0.70; intentMatched = true; }
+            if (wantsSushi && (fName.includes("sushi") || fName.includes("sashimi") || catName.includes("sushi"))) { textMatch += 0.70; intentMatched = true; }
+            if (wantsBanhMi && fName.includes("bánh mì")) { textMatch += 0.70; intentMatched = true; }
+            if (wantsGaRan && (fName.includes("gà") || catName.includes("gà"))) { textMatch += 0.65; intentMatched = true; }
+            if (wantsTra && (fName.includes("trà") || fName.includes("ô long") || fName.includes("phê la"))) { textMatch += 0.70; intentMatched = true; }
+            if (wantsCoffee && (fName.includes("cà phê") || fName.includes("phin") || fName.includes("coffee"))) { textMatch += 0.70; intentMatched = true; }
+            if (wantsMi && (fName.includes("mỳ") || fName.includes("mì") || fName.includes("spaghetti"))) { textMatch += 0.65; intentMatched = true; }
+            if (wantsLau && fName.includes("lẩu")) { textMatch += 0.70; intentMatched = true; }
+            if (wantsChay && (f.isVegetarian || fName.includes("chay") || fName.includes("nấm") || fName.includes("đậu"))) { textMatch += 0.70; intentMatched = true; }
+
+            // Nếu câu hỏi chung chung ("trưa nay ăn gì", "gợi ý món ăn")
+            if (!intentMatched && (isAskingFood || wantsHearty) && !isDrink) {
+                textMatch += 0.50;
+            } else if (!intentMatched && isAskingDrink && isDrink) {
+                textMatch += 0.50;
             }
 
-            // 3. Phân biệt rõ ràng đồ ăn và đồ uống (Strict Food vs Drink Separation)
-            if (isAskingDrink && !isAskingFood) {
-                if (isDrink) {
-                    score += 500;
-                } else {
-                    score -= 2000; // Đang hỏi đồ uống tuyệt đối không gợi ý món ăn
-                }
-            } else if (isAskingFood && !isAskingDrink) {
-                if (isDrink) {
-                    score -= 2000; // Đang hỏi đồ ăn tuyệt đối không gợi ý đồ uống
-                } else {
-                    score += 300;
-                }
-            }
+            // Khớp token n-gram bổ sung (tối đa +0.30)
+            const tokens = text.split(/[\s,?!.]+/).filter(w => w.length > 1);
+            let tokenHits = 0;
+            tokens.forEach(tok => {
+                if (fName.includes(tok)) tokenHits += 2;
+                if (fDesc.includes(tok)) tokenHits += 1;
+            });
+            textMatch += Math.min(0.30, tokenHits * 0.08);
+            textMatch = Math.min(1.0, textMatch);
 
-            // 4. Món ăn chay / Thanh đạm (Strict Vegetarian)
-            if (wantsChay) {
-                if (isDrink) {
-                    score -= 2000; // Trà/cà phê không được gợi ý làm món ăn chay!
-                }
-                const hasMeat = fName.includes("sườn") || fName.includes("bò") || fName.includes("heo") || fName.includes("gà") || fName.includes("thịt") || fName.includes("tôm") || fName.includes("cua") || fName.includes("chả") || fName.includes("nem");
-                if (hasMeat) {
-                    score -= 1500;
-                }
-                if (f.isVegetarian || fName.includes("chay") || fName.includes("salad") || fName.includes("nấm") || fName.includes("đậu nành") || fName.includes("edamame")) {
-                    score += 600;
-                }
-            }
-
-            // 5. Khớp từ khóa cụ thể (+500)
-            if (wantsBun && fName.includes("bún")) score += 500;
-            if (wantsPho && fName.includes("phở")) score += 500;
-            if (wantsCom && fName.includes("cơm")) score += 400;
-            if (wantsSuon && fName.includes("sườn")) score += 400;
-            if (wantsPizza && (fName.includes("pizza") || catName.includes("pizza"))) score += 500;
-            if (wantsSushi && (fName.includes("sushi") || fName.includes("sashimi") || catName.includes("sushi") || catName.includes("sashimi"))) score += 500;
-            if (wantsBanhMi && fName.includes("bánh mì")) score += 500;
-            if (wantsGaRan && (fName.includes("gà") || catName.includes("gà"))) score += 450;
-            if (wantsTra && (fName.includes("trà") || fName.includes("ô long") || fName.includes("phê la"))) score += 450;
-            if (wantsCoffee && (fName.includes("cà phê") || fName.includes("phin") || fName.includes("coffee"))) score += 450;
-            if (wantsMi && (fName.includes("mỳ") || fName.includes("mì") || fName.includes("spaghetti"))) score += 400;
-            if (wantsLau && fName.includes("lẩu")) score += 450;
-
-            // 6. Ngữ cảnh no bụng / bữa chính (trưa / tối)
-            if (wantsHearty && !isDrink && (fName.includes("cơm") || fName.includes("sườn") || fName.includes("bún") || fName.includes("phở") || fName.includes("pizza") || fName.includes("mì"))) {
-                score += 120;
-            }
-
-            // 7. Ràng buộc ngân sách
+            // Tiêu chí 2: PriceFit [0, 1]
+            let priceFit = 0.5;
             if (maxBudget) {
                 const meetsBudget = isStrictlyUnder ? f.price < maxBudget : f.price <= maxBudget;
-                if (meetsBudget) score += 150;
-                else if (f.price === maxBudget && isStrictlyUnder) score += 20;
-                else score -= 180;
+                if (meetsBudget) {
+                    priceFit = 0.75 + Math.min(0.25, (maxBudget - f.price) / (maxBudget * 2.0));
+                } else {
+                    priceFit = Math.max(0.0, 0.60 - (f.price - maxBudget) / (maxBudget * 0.5));
+                }
+            } else {
+                // Mặc định chuẩn hóa theo mức giá phổ thông
+                priceFit = Math.max(0.2, 1.0 - Math.min(0.8, (f.price || 50000) / 250000.0));
+            }
+            priceFit = Math.min(1.0, Math.max(0.0, priceFit));
+
+            // Tiêu chí 3: Popularity [0, 1] (Dựa trên vị trí danh mục Best-Seller)
+            const popularity = Math.max(0.1, 1.0 - (index / Math.max(1, eligibleFoods.length)));
+
+            // Tổng hợp WSM Score
+            let wsmScore = w1 * textMatch + w2 * priceFit + w3 * popularity;
+
+            // Phạt giảm nhẹ 50% nếu là món vừa được gợi ý trước đó mà khách muốn đổi món
+            if (lastDishRef.current && f.id === lastDishRef.current.id && !wantsBun && !wantsPho && !wantsCom && !wantsSuon && !wantsTra) {
+                wsmScore *= 0.5;
             }
 
-            // 9. Token matching n-gram
-            const tokens = text.split(/[\s,?!.]+/).filter(w => w.length > 1);
-            tokens.forEach(tok => {
-                if (fName.includes(tok)) score += 40;
-                if (fDesc.includes(tok)) score += 15;
-            });
-
-            // 10. Điểm xếp hạng phổ biến cơ bản
-            score += Math.max(0, 15 - index);
-
-            return { food: f, score };
+            return { food: f, score: wsmScore, textMatch, priceFit, popularity };
         });
 
         scoredList.sort((a, b) => b.score - a.score);
 
         const bestCandidate = scoredList.length > 0 ? scoredList[0] : null;
 
-        // Chỉ chấp nhận món nếu điểm số dương và đủ tự tin (score >= 40)
-        let matchedDish = (bestCandidate && bestCandidate.score >= 40) ? bestCandidate.food : null;
+        // Ngưỡng tự tin tối thiểu để chấp nhận đề xuất (Confidence Threshold >= 0.35)
+        let matchedDish = (bestCandidate && bestCandidate.score >= 0.35) ? bestCandidate.food : null;
 
-        // Nếu người dùng chỉ hỏi chung chung như "gợi ý món ăn" hoặc "trưa nay ăn gì" mà chưa món nào > 40
-        if (!matchedDish && isAskingFood && !isAskingDrink && !wantsBun && !wantsPho && !wantsPizza && !wantsSushi && !wantsChay) {
-            const firstValidFood = scoredList.find(item => !isDrinkItem(item.food) && item.score > -500)?.food;
+        // Nếu người dùng chỉ hỏi chung chung mà chưa món nào >= 0.35
+        if (!matchedDish && isAskingFood && !isAskingDrink) {
+            const firstValidFood = scoredList.find(item => !isDrinkItem(item.food))?.food;
             if (firstValidFood) matchedDish = firstValidFood;
         } else if (!matchedDish && isAskingDrink && !isAskingFood) {
-            const firstValidDrink = scoredList.find(item => isDrinkItem(item.food) && item.score > -500)?.food;
+            const firstValidDrink = scoredList.find(item => isDrinkItem(item.food))?.food;
             if (firstValidDrink) matchedDish = firstValidDrink;
         }
 
-        // Nếu vẫn không có món nào phù hợp (món không có hoặc điểm quá thấp):
+        // Nếu vẫn không có món nào phù hợp:
         if (!matchedDish) {
-            return {
-                text: "Dạ hiện tại tôi chưa tìm thấy món ăn hoặc đồ uống nào trong thực đơn hoàn toàn khớp với yêu cầu chi tiết này của bạn. 🥺\n\nBạn có thể thử chọn các món Best-Seller nổi tiếng như **Cơm Sườn Bì Chả Sài Gòn**, **Phở Bò Tái Lăn Bát Đàn**, **Bún Chả Hương Liên (Obama)**, **Pizza 4 Cheeses** hay **Trà Ô Long Phê La** nhé! 😊"
-            };
+            return standardBestSellerFallback;
         }
 
         lastDishRef.current = matchedDish;
