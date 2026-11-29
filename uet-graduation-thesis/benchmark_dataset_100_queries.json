@@ -1,0 +1,867 @@
+[
+  {
+    "qid": 1,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Trời mưa lạnh muốn ăn món gì nóng hổi nhiều nước ấm bụng",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Phở Bò Chín Nạm Gầu",
+      "Bún Bò Huế Đặc Biệt Bắp Bò",
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 2,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Mùa đông rét buốt thèm ăn phở hoặc bún có nước dùng ngọt thanh",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Phở Bò Chín Nạm Gầu",
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 3,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Hôm nay trời trở gió se lạnh thèm ăn lẩu nghi ngút khói",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 4,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Đang bị cảm lạnh muốn tìm bát bún cay nồng nhiều sả ớt giải cảm",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 5,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Trời mưa tầm tã ngồi nhà thèm đĩa cơm tấm sườn nướng nóng hổi",
+    "target_bases": [
+      "Cơm Sườn Cây Nướng Mật Ong",
+      "Cơm Sườn Bì Chả",
+      "Cơm Tấm Ba Rọi Nướng Giòn"
+    ]
+  },
+  {
+    "qid": 6,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Món nước húp xì xụp buổi tối muộn ấm người",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 7,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Thời tiết ẩm ướt thèm hương vị cay nồng đậm đà",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò",
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 8,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Buổi trưa mưa gió không muốn ra ngoài gọi món gì ăn no ấm áp",
+    "target_bases": [
+      "Cơm Sườn Cây Nướng Mật Ong",
+      "Phở Bò Tái Lăn Bát Đàn"
+    ]
+  },
+  {
+    "qid": 9,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Tìm bát phở bò nhiều gầu giòn nước dùng trong veo ngày đông",
+    "target_bases": [
+      "Phở Bò Chín Nạm Gầu",
+      "Phở Bò Tái Lăn Bát Đàn"
+    ]
+  },
+  {
+    "qid": 10,
+    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
+    "query": "Thời tiết lạnh ăn gì cùng bạn bè cho ấm cúng",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga",
+      "Pizza 4 Cheeses Thượng Hạng"
+    ]
+  },
+  {
+    "qid": 11,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Món nào nhiều protein giàu đạm cho người đang tập gym siết cơ",
+    "target_bases": [
+      "Ribeye Steak Bò Black Angus 250g",
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 12,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Đang ăn kiêng giảm cân cần món thịt nạc ít dầu mỡ",
+    "target_bases": [
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 13,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Tìm món cá hồi áp chảo giàu omega 3 tốt cho tim mạch",
+    "target_bases": [
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 14,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Bữa trưa eat clean cho dân thể hình bổ sung đạm bò cao cấp",
+    "target_bases": [
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Ribeye Steak Bò Black Angus 250g"
+    ]
+  },
+  {
+    "qid": 15,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Món thịt bò nướng than nguyên tảng không tẩm đường ngọt",
+    "target_bases": [
+      "Ribeye Steak Bò Black Angus 250g",
+      "Filet Mignon Bò Úc Mềm Mọng"
+    ]
+  },
+  {
+    "qid": 16,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Món nhiều nạc không mỡ lành mạnh cho bữa tối",
+    "target_bases": [
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 17,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Thịt bò mềm mọng ăn với salad rau xanh thanh đạm",
+    "target_bases": [
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Ribeye Steak Bò Black Angus 250g"
+    ]
+  },
+  {
+    "qid": 18,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Ăn gì sau buổi tập gym tạ nặng để phục hồi cơ bắp nhanh",
+    "target_bases": [
+      "Ribeye Steak Bò Black Angus 250g",
+      "Filet Mignon Bò Úc Mềm Mọng"
+    ]
+  },
+  {
+    "qid": 19,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Cá hồi tươi nướng Na Uy ít calo",
+    "target_bases": [
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 20,
+    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
+    "query": "Bữa ăn nhiều đạm ít tinh bột carb cho người ăn keto",
+    "target_bases": [
+      "Ribeye Steak Bò Black Angus 250g",
+      "Filet Mignon Bò Úc Mềm Mọng",
+      "Phi Lê Cá Hồi Na Uy Nướng Than"
+    ]
+  },
+  {
+    "qid": 21,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Hôm nay ngày rằm mùng một tìm món chay thanh tịnh không thịt",
+    "target_bases": [
+      "Cao Lầu Chay Hội An",
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 22,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Món canh chay thanh đạm giải ngấy giải độc cơ thể",
+    "target_bases": [
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 23,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Món ăn thuần chay làm từ nấm hương và đậu hũ non",
+    "target_bases": [
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 24,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Tìm món canh củ sen hầm hạt sen ngọt mát",
+    "target_bases": [
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 25,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Cao lầu sợi dai ngon nấu chay chuẩn vị miền Trung",
+    "target_bases": [
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 26,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Bữa trưa chay nhẹ bụng không dầu mỡ cho người lớn tuổi",
+    "target_bases": [
+      "Canh Củ Sen Hầm Nấm Thanh Đạm",
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 27,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Món ăn chay từ rau củ quả tự nhiên thanh lọc đường ruột",
+    "target_bases": [
+      "Canh Củ Sen Hầm Nấm Thanh Đạm",
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 28,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Thèm ăn mì hoặc bún chay thanh tao dịu ngọt",
+    "target_bases": [
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 29,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Đồ chay thanh khiết nấu từ nấm tươi",
+    "target_bases": [
+      "Cao Lầu Chay Hội An",
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 30,
+    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
+    "query": "Món ăn dưỡng sinh thực dưỡng tốt cho sức khỏe",
+    "target_bases": [
+      "Canh Củ Sen Hầm Nấm Thanh Đạm",
+      "Cao Lầu Chay Hội An"
+    ]
+  },
+  {
+    "qid": 31,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Cuối tháng còn đúng 30k muốn ăn món no bụng giá rẻ sinh viên",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 32,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Món ăn nhanh rẻ tiền tiện lợi dưới 35 nghìn",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng",
+      "Phin Sữa Đá Đậm Đà"
+    ]
+  },
+  {
+    "qid": 33,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Bánh mì giòn rụm nhiều pate chả lụa giá bình dân",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An"
+    ]
+  },
+  {
+    "qid": 34,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Ăn sáng tiết kiệm tiền cho học sinh sinh viên",
+    "target_bases": [
+      "Bánh Mì Gà Xé Bơ Sốt Trứng",
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Quẩy Nóng Giòn Hà Nội"
+    ]
+  },
+  {
+    "qid": 35,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Tìm món ăn vặt rẻ dưới 15k",
+    "target_bases": [
+      "Quẩy Nóng Giòn Hà Nội"
+    ]
+  },
+  {
+    "qid": 36,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Bánh mì gà xé đậm đà vừa rẻ vừa ngon",
+    "target_bases": [
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 37,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Món ăn no nhanh tiện đem đi học giá hạt dẻ",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 38,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Đồ ăn trưa văn phòng tiết kiệm ngân sách",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Cơm Tấm Ba Rọi Nướng Giòn"
+    ]
+  },
+  {
+    "qid": 39,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Bánh mì pate bơ ngon rẻ nổi tiếng",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An"
+    ]
+  },
+  {
+    "qid": 40,
+    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
+    "query": "Món nào vừa túi tiền mà vẫn đủ no cả buổi chiều",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Cơm Tấm Ba Rọi Nướng Giòn"
+    ]
+  },
+  {
+    "qid": 41,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Gợi ý món ăn sáng nhanh nhẹ bụng tiện đi làm công sở",
+    "target_bases": [
+      "Phở Bò Chín Nạm Gầu",
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 42,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Bát phở bò nóng hổi ăn sáng lấy năng lượng làm việc",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Phở Bò Chín Nạm Gầu"
+    ]
+  },
+  {
+    "qid": 43,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Cà phê sáng đậm đà giúp tỉnh táo tập trung làm việc",
+    "target_bases": [
+      "Phin Sữa Đá Đậm Đà"
+    ]
+  },
+  {
+    "qid": 44,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Bánh mì que hoặc bánh mì kẹp thịt cho bữa sáng vội",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 45,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Phở bò chín nạm gầu thơm mùi gừng hành hoa buổi sớm",
+    "target_bases": [
+      "Phở Bò Chín Nạm Gầu"
+    ]
+  },
+  {
+    "qid": 46,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Đồ uống cà phê đen hoặc sữa đá đánh thức năng lượng đầu ngày",
+    "target_bases": [
+      "Phin Sữa Đá Đậm Đà"
+    ]
+  },
+  {
+    "qid": 47,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Bữa sáng truyền thống Hà Nội với phở và quẩy nóng",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Quẩy Nóng Giòn Hà Nội"
+    ]
+  },
+  {
+    "qid": 48,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Ăn sáng nhẹ nhàng không bị đầy bụng khó tiêu",
+    "target_bases": [
+      "Phở Bò Chín Nạm Gầu",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 49,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Bánh mì ăn kèm cà phê sáng chuẩn phong cách Việt Nam",
+    "target_bases": [
+      "Bánh Mì Thập Cẩm Phượng Hội An",
+      "Phin Sữa Đá Đậm Đà"
+    ]
+  },
+  {
+    "qid": 50,
+    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
+    "query": "Món điểm tâm sáng dinh dưỡng thơm ngon",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Bánh Mì Thập Cẩm Phượng Hội An"
+    ]
+  },
+  {
+    "qid": 51,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Đặt đồ ăn cho nhóm bạn 4-5 người ngồi lai rai liên hoan cuối tuần",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng",
+      "Pizza Burrata Parma Ham",
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 52,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Món pizza phô mai kéo sợi thơm ngậy cho tụ tập bạn bè",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng",
+      "Pizza Burrata Parma Ham"
+    ]
+  },
+  {
+    "qid": 53,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Nồi lẩu chua cay ấm cúng cho cả nhà cùng nhúng thịt bò",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 54,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Combo gà rán giòn rụm và khoai tây ngọt nước ngọt cho nhóm sinh nhật",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 55,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Bữa tiệc ẩm thực phong cách Ý sang trọng với mỳ Ý và pizza",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng",
+      "Pizza Burrata Parma Ham",
+      "Mỳ Ý Sốt Kem Cua"
+    ]
+  },
+  {
+    "qid": 56,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Lẩu bò Mỹ ăn tẹt ga không giới hạn cho buổi họp lớp",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 57,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Đặt bánh pizza cao cấp nhiều loại phô mai thưởng thức cùng nhau",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng"
+    ]
+  },
+  {
+    "qid": 58,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Món ăn chung dễ chia phần cho tiệc văn phòng",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng",
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 59,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Mỳ Ý kem cua và salad cho bữa tối hẹn hò lãng mạn 2 người",
+    "target_bases": [
+      "Mỳ Ý Sốt Kem Cua",
+      "Pizza Burrata Parma Ham"
+    ]
+  },
+  {
+    "qid": 60,
+    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
+    "query": "Đồ ăn liên hoan đông người vừa ngon vừa no",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga",
+      "Pizza 4 Cheeses Thượng Hạng"
+    ]
+  },
+  {
+    "qid": 61,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trưa nắng gắt thèm trà gì đậm vị thanh mát giải nhiệt mùa hè",
+    "target_bases": [
+      "Ô Long Sữa Phê La Trân Châu",
+      "Trà Sen Vàng Hạt Sen Củ Năng"
+    ]
+  },
+  {
+    "qid": 62,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà sữa ô long đậm đà thơm béo trân châu dai mềm",
+    "target_bases": [
+      "Ô Long Sữa Phê La Trân Châu"
+    ]
+  },
+  {
+    "qid": 63,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà sen thanh mát có hạt sen bùi bùi củ năng giòn ngọt",
+    "target_bases": [
+      "Trà Sen Vàng Hạt Sen Củ Năng"
+    ]
+  },
+  {
+    "qid": 64,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà phủ lớp kem cheese mặn mặn béo ngậy uống giải tỏa stress",
+    "target_bases": [
+      "Khói B'lao Kem Cheese Ngậy Béo"
+    ]
+  },
+  {
+    "qid": 65,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Thức uống mát lạnh giải nhiệt sau bữa ăn cay nóng",
+    "target_bases": [
+      "Trà Sen Vàng Hạt Sen Củ Năng",
+      "Ô Long Sữa Phê La Trân Châu"
+    ]
+  },
+  {
+    "qid": 66,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Cà phê sữa đá mát lạnh sảng khoái buổi trưa hè",
+    "target_bases": [
+      "Phin Sữa Đá Đậm Đà"
+    ]
+  },
+  {
+    "qid": 67,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà giải khát thảo mộc ngọt thanh dịu nhẹ",
+    "target_bases": [
+      "Trà Sen Vàng Hạt Sen Củ Năng"
+    ]
+  },
+  {
+    "qid": 68,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà ô long sữa nướng trân châu ngon nhất hiện nay",
+    "target_bases": [
+      "Ô Long Sữa Phê La Trân Châu"
+    ]
+  },
+  {
+    "qid": 69,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Trà sữa có lớp kem bọt phô mai béo ngậy",
+    "target_bases": [
+      "Khói B'lao Kem Cheese Ngậy Béo"
+    ]
+  },
+  {
+    "qid": 70,
+    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
+    "query": "Đồ uống mát lành ít ngọt healthy cho phái nữ",
+    "target_bases": [
+      "Trà Sen Vàng Hạt Sen Củ Năng"
+    ]
+  },
+  {
+    "qid": 71,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Thèm món gì cay cay tê lưỡi ăn cho bừng tỉnh sảng khoái",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò",
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 72,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Gà rán giòn rụm lớp vỏ cay nồng giòn tan",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 73,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Bát bún bò cay nồng ớt sa tế thơm mùi sả mắm ruốc",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 74,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Món ăn cay thơm kích thích tiêu hóa ăn đã miệng",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC",
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 75,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Gà chiên giòn sốt cay thơm nóng hổi",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 76,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Món nước cay thơm vị xứ Huế đặc trưng",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 77,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Đồ ăn nhanh chiên giòn cay cay nhâm nhi xem phim",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 78,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Nước lẩu Thái chua cay thơm nồng đậm đà",
+    "target_bases": [
+      "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
+    ]
+  },
+  {
+    "qid": 79,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Bún bò nhiều ớt sa tế cay xé lưỡi",
+    "target_bases": [
+      "Bún Bò Huế Đặc Biệt Bắp Bò"
+    ]
+  },
+  {
+    "qid": 80,
+    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
+    "query": "Thịt gà tẩm bột chiên cay giòn ăn cùng tương ớt",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC"
+    ]
+  },
+  {
+    "qid": 81,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Muốn ăn món nào chế biến từ thịt bò tươi mềm ngon",
+    "target_bases": [
+      "Phở Bò Tái Lăn Bát Đàn",
+      "Phở Bò Chín Nạm Gầu",
+      "Ribeye Steak Bò Black Angus 250g",
+      "Filet Mignon Bò Úc Mềm Mọng"
+    ]
+  },
+  {
+    "qid": 82,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món ăn nào có chứa trứng gà ta ốp la lòng đào",
+    "target_bases": [
+      "Cơm Sườn Cây Nướng Mật Ong",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 83,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Các món có sườn heo nướng thơm phức",
+    "target_bases": [
+      "Cơm Sườn Cây Nướng Mật Ong",
+      "Cơm Sườn Bì Chả"
+    ]
+  },
+  {
+    "qid": 84,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món ăn làm từ thịt cua biển bóc nõn ngọt thịt",
+    "target_bases": [
+      "Bún Chả Nem Cua Bể Obama",
+      "Mỳ Ý Sốt Kem Cua"
+    ]
+  },
+  {
+    "qid": 85,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Tìm món có phô mai Burrata tươi mềm béo",
+    "target_bases": [
+      "Pizza Burrata Parma Ham"
+    ]
+  },
+  {
+    "qid": 86,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món chế biến từ thịt ba rọi heo cháy cạnh",
+    "target_bases": [
+      "Cơm Tấm Ba Rọi Nướng Giòn"
+    ]
+  },
+  {
+    "qid": 87,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món có hạt sen tươi ngọt bùi bổ dưỡng",
+    "target_bases": [
+      "Trà Sen Vàng Hạt Sen Củ Năng",
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 88,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món ăn làm từ thịt gà tươi ngon",
+    "target_bases": [
+      "Combo Gà Giòn Cay KFC",
+      "Bánh Mì Gà Xé Bơ Sốt Trứng"
+    ]
+  },
+  {
+    "qid": 89,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món nấu từ nấm hương tươi thanh khiết",
+    "target_bases": [
+      "Cao Lầu Chay Hội An",
+      "Canh Củ Sen Hầm Nấm Thanh Đạm"
+    ]
+  },
+  {
+    "qid": 90,
+    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
+    "query": "Món có phô mai kéo sợi thơm ngậy",
+    "target_bases": [
+      "Pizza 4 Cheeses Thượng Hạng"
+    ]
+  },
+  {
+    "qid": 91,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Tìm bánh ngọt hoặc kem tráng miệng sau bữa trưa",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone",
+      "Kem Trà Xanh Matcha Nhật Bản"
+    ]
+  },
+  {
+    "qid": 92,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Bánh tiramisu thơm nồng cà phê cacao béo ngậy mascarpone",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone"
+    ]
+  },
+  {
+    "qid": 93,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Kem trà xanh matcha thanh mát giải ngấy tức thì",
+    "target_bases": [
+      "Kem Trà Xanh Matcha Nhật Bản"
+    ]
+  },
+  {
+    "qid": 94,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Món ngọt ăn tráng miệng kiểu Ý sang trọng",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone"
+    ]
+  },
+  {
+    "qid": 95,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Kem tươi mát lạnh xua tan nóng bức",
+    "target_bases": [
+      "Kem Trà Xanh Matcha Nhật Bản"
+    ]
+  },
+  {
+    "qid": 96,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Món bánh ngọt mềm mịn tan ngay trong miệng",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone"
+    ]
+  },
+  {
+    "qid": 97,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Đồ ngọt vị matcha Nhật Bản không bị ngọt gắt",
+    "target_bases": [
+      "Kem Trà Xanh Matcha Nhật Bản"
+    ]
+  },
+  {
+    "qid": 98,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Món ăn nhẹ ngọt ngào kết thúc bữa tối lãng mạn",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone"
+    ]
+  },
+  {
+    "qid": 99,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Tráng miệng với kem béo dịu thơm hương trà xanh",
+    "target_bases": [
+      "Kem Trà Xanh Matcha Nhật Bản"
+    ]
+  },
+  {
+    "qid": 100,
+    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
+    "query": "Bánh ngọt tráng miệng cao cấp cho tín đồ phô mai",
+    "target_bases": [
+      "Bánh Tiramisu Ý Mascarpone"
+    ]
+  }
+]

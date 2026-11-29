@@ -34,13 +34,13 @@
         "Hit@k": 88.0,
         "Failed@k": 12.0,
         "MRR@k": 0.88,
-        "Recall@k": 80.42
+        "Recall@k": 81.5
       },
       "5": {
         "Hit@k": 88.0,
         "Failed@k": 12.0,
         "MRR@k": 0.88,
-        "Recall@k": 85.33
+        "Recall@k": 85.42
       }
     },
     "Hybrid_RRF": {
@@ -54,13 +54,13 @@
         "Hit@k": 98.0,
         "Failed@k": 2.0,
         "MRR@k": 0.91,
-        "Recall@k": 72.0
+        "Recall@k": 71.0
       },
       "5": {
         "Hit@k": 98.0,
         "Failed@k": 2.0,
         "MRR@k": 0.91,
-        "Recall@k": 75.33
+        "Recall@k": 74.33
       }
     }
   },

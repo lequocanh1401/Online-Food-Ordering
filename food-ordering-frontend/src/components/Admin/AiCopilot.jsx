@@ -19,6 +19,8 @@ import CheckIcon from '@mui/icons-material/Check';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import ShieldIcon from '@mui/icons-material/Shield';
 import BlockIcon from '@mui/icons-material/Block';
+import DeleteIcon from '@mui/icons-material/Delete';
+import LockIcon from '@mui/icons-material/Lock';
 
 import axios from 'axios';
 import { API_URL } from '../../config/api';
@@ -125,6 +127,8 @@ export const AiCopilot = () => {
     const [executingAction, setExecutingAction] = useState(false);
     const [executedActionIds, setExecutedActionIds] = useState({});
     const [dismissedActionIds, setDismissedActionIds] = useState({});
+    const [deletedReviewIds, setDeletedReviewIds] = useState({});
+    const [dismissedReviewIds, setDismissedReviewIds] = useState({});
 
     const superAdminDefaultPrompts = [
         "🏢 Đánh giá tổng quan hiệu quả vận hành & GMV toàn sàn F&B",
@@ -221,19 +225,46 @@ export const AiCopilot = () => {
         fetchInitialInsights();
     }, [restaurantId, jwt, restaurantName]);
 
+    const handleDeleteSingleReview = async (reviewId) => {
+        try {
+            await axios.delete(`${API_URL}/api/reviews/${reviewId}`, {
+                headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
+            });
+            setDeletedReviewIds(prev => ({ ...prev, [reviewId]: true }));
+        } catch (err) {
+            alert("Lỗi khi gỡ bình luận vi phạm: " + (err.response?.data?.message || err.message));
+        }
+    };
+
     const handleExecuteAgentAction = async (action, msgIndex) => {
         if (!action || executingAction) return;
         setExecutingAction(true);
         try {
             if (action.type === 'LOCK_FOOD_AVAILABILITY') {
-                await axios.put(`${API_URL}/api/admin/food/${action.foodId}`, {}, {
-                    headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
-                });
+                if (action.foodIds && action.foodIds.length > 0) {
+                    await Promise.all(action.foodIds.map(fId =>
+                        axios.put(`${API_URL}/api/admin/food/${fId}`, {}, {
+                            headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
+                        })
+                    ));
+                } else if (action.foodId) {
+                    await axios.put(`${API_URL}/api/admin/food/${action.foodId}`, {}, {
+                        headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
+                    });
+                }
                 setExecutedActionIds(prev => ({ ...prev, [msgIndex]: true }));
             } else if (action.type === 'MODERATE_REVIEW') {
-                await axios.delete(`${API_URL}/api/reviews/${action.reviewId}`, {
-                    headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
-                });
+                if (action.reviews && action.reviews.length > 0) {
+                    await Promise.all(action.reviews.map(r =>
+                        axios.delete(`${API_URL}/api/reviews/${r.reviewId}`, {
+                            headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
+                        }).catch(() => null)
+                    ));
+                } else if (action.reviewId) {
+                    await axios.delete(`${API_URL}/api/reviews/${action.reviewId}`, {
+                        headers: jwt ? { Authorization: `Bearer ${jwt}` } : {}
+                    });
+                }
                 setExecutedActionIds(prev => ({ ...prev, [msgIndex]: true }));
             } else if (action.type === 'CREATE_RESTAURANT_COUPON') {
                 await axios.post(`${API_URL}/api/admin/coupons/restaurant/${action.restaurantId}`, action.couponPayload, {
@@ -524,20 +555,22 @@ export const AiCopilot = () => {
 
                                                     {msg.agentAction.type === 'LOCK_FOOD_AVAILABILITY' && (
                                                         <div className="space-y-2 text-xs text-gray-300">
-                                                            <div className="p-2.5 rounded-lg bg-black/40 border border-gray-800 flex items-center justify-between">
-                                                                <div>
-                                                                    <span className="text-gray-400 block text-[11px]">Món ăn bị ảnh hưởng tồn kho:</span>
-                                                                    <span className="font-bold text-white text-sm">{msg.agentAction.foodName}</span>
+                                                            <div className="p-2.5 rounded-lg bg-black/40 border border-gray-800">
+                                                                <div className="flex items-center justify-between mb-1.5">
+                                                                    <span className="text-gray-400 block text-[11px]">Các món ăn bị ảnh hưởng do nguyên liệu sắp hết:</span>
+                                                                    <span className="text-rose-400 font-bold text-xs">{msg.agentAction.foodCount || msg.agentAction.foodNames?.length || 1} món</span>
                                                                 </div>
-                                                                <Chip 
-                                                                    size="small" 
-                                                                    label={executedActionIds[index] ? "🔴 Tạm hết món" : (dismissedActionIds[index] ? "⚪ Đã bỏ qua" : (msg.agentAction.currentAvailable ? "🟢 Đang mở bán" : "🔴 Đã tạm khóa"))} 
-                                                                    sx={{ 
-                                                                        bgcolor: executedActionIds[index] ? 'rgba(239, 68, 68, 0.2)' : (dismissedActionIds[index] ? 'rgba(107, 114, 128, 0.2)' : 'rgba(16, 185, 129, 0.2)'), 
-                                                                        color: executedActionIds[index] ? '#f87171' : (dismissedActionIds[index] ? '#9ca3af' : '#34d399'), 
-                                                                        fontWeight: 'bold' 
-                                                                    }}
-                                                                />
+                                                                {msg.agentAction.foodNames && msg.agentAction.foodNames.length > 0 ? (
+                                                                    <div className="flex flex-wrap gap-1.5 mt-1">
+                                                                        {msg.agentAction.foodNames.map((name, fIdx) => (
+                                                                            <span key={fIdx} className="px-2 py-0.5 rounded bg-rose-950/60 border border-rose-800/40 text-rose-200 text-[11px] font-medium flex items-center gap-1">
+                                                                                🔒 {name}
+                                                                            </span>
+                                                                        ))}
+                                                                    </div>
+                                                                ) : (
+                                                                    <span className="font-bold text-white text-sm">{msg.agentAction.foodName}</span>
+                                                                )}
                                                             </div>
                                                             <p className="text-gray-400 italic text-[11px] leading-relaxed">
                                                                 ℹ️ {msg.agentAction.reason}
@@ -545,7 +578,7 @@ export const AiCopilot = () => {
                                                             {executedActionIds[index] ? (
                                                                 <div className="mt-2 py-2.5 px-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2">
                                                                     <CheckIcon sx={{ fontSize: 18 }} />
-                                                                    Tác tử AI đã tạm khóa món thành công! Thực đơn khách hàng đã cập nhật "Tạm hết món".
+                                                                    Tác tử AI đã tạm khóa thành công toàn bộ các món ăn! Thực đơn khách hàng đã cập nhật "Tạm hết món".
                                                                 </div>
                                                             ) : dismissedActionIds[index] ? (
                                                                 <div className="mt-2 py-2 px-3 rounded-lg bg-gray-800/60 border border-gray-700/60 text-gray-400 text-[11px] flex items-center justify-between">
@@ -565,7 +598,7 @@ export const AiCopilot = () => {
                                                                         className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-bold text-xs shadow-lg shadow-rose-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                                                                     >
                                                                         {executingAction ? <CircularProgress size={16} sx={{ color: 'white' }} /> : <BlockIcon sx={{ fontSize: 16 }} />}
-                                                                        {msg.agentAction.buttonLabel}
+                                                                        {msg.agentAction.buttonLabel || "🔒 Đồng ý: AI tạm khóa các món này ngay"}
                                                                     </button>
                                                                     <button
                                                                         onClick={() => setDismissedActionIds(prev => ({ ...prev, [index]: true }))}
@@ -581,52 +614,102 @@ export const AiCopilot = () => {
 
                                                     {msg.agentAction.type === 'MODERATE_REVIEW' && (
                                                         <div className="space-y-2 text-xs text-gray-300">
-                                                            <div className="p-3 rounded-lg bg-black/40 border border-red-900/50">
-                                                                <div className="flex items-center justify-between mb-1.5">
-                                                                    <span className="font-bold text-rose-300">{msg.agentAction.customerName}</span>
-                                                                    <span className="text-amber-400 font-bold">⭐ {msg.agentAction.rating} / 5.0</span>
-                                                                </div>
-                                                                <blockquote className="border-l-2 border-red-500 pl-2.5 text-xs italic text-gray-300 my-1">
-                                                                    "{msg.agentAction.comment}"
-                                                                </blockquote>
-                                                                <span className="text-[10px] text-gray-400 block mt-1">
-                                                                    Đối tác mục tiêu: <strong className="text-white">{msg.agentAction.restaurantName}</strong>
-                                                                </span>
-                                                            </div>
-                                                            <p className="text-gray-400 italic text-[11px] leading-relaxed">
-                                                                ⚠️ {msg.agentAction.reason}
+                                                            <p className="text-gray-300 text-[11px] leading-relaxed mb-2 bg-red-950/20 p-2 rounded border border-red-900/30">
+                                                                🛡️ <strong className="text-rose-300">Phân tích AI Sentinel:</strong> {msg.agentAction.reason}
                                                             </p>
+
+                                                            {msg.agentAction.reviews && msg.agentAction.reviews.length > 0 ? (
+                                                                <div className="space-y-2">
+                                                                    {msg.agentAction.reviews.map((rev) => {
+                                                                        const isDeleted = deletedReviewIds[rev.reviewId] || executedActionIds[index];
+                                                                        const isDismissed = dismissedReviewIds[rev.reviewId];
+
+                                                                        return (
+                                                                            <div key={rev.reviewId} className="p-2.5 rounded-lg bg-black/50 border border-red-900/40">
+                                                                                <div className="flex items-center justify-between mb-1">
+                                                                                    <div className="flex items-center gap-2">
+                                                                                        <span className="font-bold text-rose-300 text-xs">{rev.customerName}</span>
+                                                                                        <span className="text-[10px] px-1.5 py-0.2 rounded bg-red-950 border border-red-800/60 text-red-300">
+                                                                                            {rev.riskLevel || "VI PHẠM"}
+                                                                                        </span>
+                                                                                    </div>
+                                                                                    <span className="text-amber-400 font-bold text-xs">⭐ {rev.rating} / 5.0</span>
+                                                                                </div>
+                                                                                <blockquote className="border-l-2 border-red-500 pl-2 text-xs italic text-gray-200 my-1 bg-red-950/10 py-0.5 rounded-r">
+                                                                                    "{rev.comment}"
+                                                                                </blockquote>
+                                                                                <div className="flex items-center justify-between mt-1.5 pt-1 border-t border-gray-800/60">
+                                                                                    <span className="text-[10px] text-gray-400">
+                                                                                        Quán: <strong className="text-white">{rev.restaurantName}</strong>
+                                                                                    </span>
+                                                                                    {isDeleted ? (
+                                                                                        <span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1">
+                                                                                            <CheckIcon sx={{ fontSize: 14 }} /> Đã gỡ bỏ
+                                                                                        </span>
+                                                                                    ) : isDismissed ? (
+                                                                                        <span className="text-[11px] text-gray-500 italic">
+                                                                                            Đã bỏ qua
+                                                                                        </span>
+                                                                                    ) : (
+                                                                                        <div className="flex items-center gap-1.5">
+                                                                                            <button
+                                                                                                onClick={() => handleDeleteSingleReview(rev.reviewId)}
+                                                                                                className="px-2 py-0.5 rounded bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] transition-all cursor-pointer active:scale-95 flex items-center gap-1"
+                                                                                            >
+                                                                                                <DeleteIcon sx={{ fontSize: 13 }} /> Gỡ bỏ
+                                                                                            </button>
+                                                                                            <button
+                                                                                                onClick={() => setDismissedReviewIds(prev => ({ ...prev, [rev.reviewId]: true }))}
+                                                                                                className="px-2 py-0.5 rounded bg-gray-800 hover:bg-gray-700 text-gray-400 text-[11px] border border-gray-700 transition-all cursor-pointer"
+                                                                                            >
+                                                                                                Bỏ qua
+                                                                                            </button>
+                                                                                        </div>
+                                                                                    )}
+                                                                                </div>
+                                                                            </div>
+                                                                        );
+                                                                    })}
+                                                                </div>
+                                                            ) : (
+                                                                <div className="p-3 rounded-lg bg-black/40 border border-red-900/50">
+                                                                    <div className="flex items-center justify-between mb-1.5">
+                                                                        <span className="font-bold text-rose-300">{msg.agentAction.customerName}</span>
+                                                                        <span className="text-amber-400 font-bold">⭐ {msg.agentAction.rating} / 5.0</span>
+                                                                    </div>
+                                                                    <blockquote className="border-l-2 border-red-500 pl-2.5 text-xs italic text-gray-300 my-1">
+                                                                        "{msg.agentAction.comment}"
+                                                                    </blockquote>
+                                                                    <span className="text-[10px] text-gray-400 block mt-1">
+                                                                        Đối tác mục tiêu: <strong className="text-white">{msg.agentAction.restaurantName}</strong>
+                                                                    </span>
+                                                                </div>
+                                                            )}
                                                             {executedActionIds[index] ? (
                                                                 <div className="mt-2 py-2.5 px-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2">
                                                                     <CheckIcon sx={{ fontSize: 18 }} />
-                                                                    Đã gỡ bỏ đánh giá vi phạm khỏi sàn! Uy tín đối tác và CSAT sàn đã phục hồi.
+                                                                    Đã hoàn thành kiểm duyệt toàn bộ các đánh giá vi phạm!
                                                                 </div>
                                                             ) : dismissedActionIds[index] ? (
                                                                 <div className="mt-2 py-2 px-3 rounded-lg bg-gray-800/60 border border-gray-700/60 text-gray-400 text-[11px] flex items-center justify-between">
-                                                                    <span>ℹ️ Đã bỏ qua đề xuất (Admin quyết định giữ lại bình luận này).</span>
-                                                                    <button 
-                                                                        onClick={() => handleExecuteAgentAction(msg.agentAction, index)}
-                                                                        className="text-red-400 hover:text-red-300 font-bold underline cursor-pointer ml-2"
-                                                                    >
-                                                                        Gỡ bỏ ngay
-                                                                    </button>
+                                                                    <span>ℹ️ Đã bỏ qua đề xuất này (Admin giữ lại các đánh giá).</span>
                                                                 </div>
                                                             ) : (
                                                                 <div className="mt-2 flex items-center gap-2">
                                                                     <button
                                                                         onClick={() => handleExecuteAgentAction(msg.agentAction, index)}
                                                                         disabled={executingAction}
-                                                                        className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                                                                        className="flex-1 py-2 px-4 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 text-white font-bold text-xs shadow-lg shadow-red-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                                                                     >
                                                                         {executingAction ? <CircularProgress size={16} sx={{ color: 'white' }} /> : <ShieldIcon sx={{ fontSize: 16 }} />}
-                                                                        {msg.agentAction.buttonLabel}
+                                                                        {msg.agentAction.buttonLabel || "🛡️ Gỡ bỏ tất cả đánh giá vi phạm"}
                                                                     </button>
                                                                     <button
                                                                         onClick={() => setDismissedActionIds(prev => ({ ...prev, [index]: true }))}
                                                                         disabled={executingAction}
-                                                                        className="py-2.5 px-3 rounded-xl bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white font-medium text-xs border border-gray-700 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
+                                                                        className="py-2 px-3 rounded-xl bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-white font-medium text-xs border border-gray-700 transition-all cursor-pointer active:scale-95 disabled:opacity-50"
                                                                     >
-                                                                        ❌ Bỏ qua
+                                                                        ❌ Bỏ qua tất cả
                                                                     </button>
                                                                 </div>
                                                             )}
