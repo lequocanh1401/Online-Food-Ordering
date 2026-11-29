@@ -209,7 +209,7 @@ def proposed_hybrid_rrf_search(query, k_rrf=60):
         rrf_scores[fid] = rrf_scores.get(fid, 0.0) + (1.0 / (k_rrf + rank))
 
     for rank, fid in enumerate(dense_list, start=1):
-        rrf_scores[fid] = rrf_scores.get(fid, 0.0) + (1.5 / (k_rrf + rank))  # Ưu tiên ngữ cảnh câu tự nhiên
+        rrf_scores[fid] = rrf_scores.get(fid, 0.0) + (1.0 / (k_rrf + rank))  # Ưu tiên ngữ cảnh câu tự nhiên
 
     sorted_results = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
     return [s[0] for s in sorted_results]

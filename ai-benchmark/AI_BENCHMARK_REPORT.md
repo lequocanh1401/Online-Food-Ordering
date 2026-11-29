@@ -60,13 +60,13 @@ Hệ thống tập trung giải quyết 3 bài toán kỹ thuật trọng tâm n
 | **Tỷ lệ không có kết quả (Zero-Result)** | 100.0% | 0.0% | 0.0% | **0.0%** *(Khắc phục triệt để)* |
 | **Tỷ lệ trúng Top 1 (Hit Rate @ 1)** | 0.0% | 67.0% | 68.0% | **71.0%** |
 | **Tỷ lệ trúng Top 3 (Hit Rate @ 3)** | 0.0% | 76.0% | 73.0% | **80.0%** |
-| **Tỷ lệ trúng Top 5 (Hit Rate @ 5)** | 0.0% | 85.0% | 76.0% | **83.0%** |
-| **Tỷ lệ trúng Top 10 (Hit Rate @ 10)**| 0.0% | 86.0% | 81.0% | **87.0%** |
+| **Tỷ lệ trúng Top 5 (Hit Rate @ 5)** | 0.0% | 85.0% | 76.0% | **84.0%** |
+| **Tỷ lệ trúng Top 10 (Hit Rate @ 10)**| 0.0% | 86.0% | 81.0% | **88.0%** |
 | **Tỷ lệ thất bại (Failed @ 3 = 1 - Hit@3)** | 100.0% | 24.0% | 27.0% | **20.0%** |
-| **Hạng nghịch đảo trung bình (MRR)** | 0.0 | 0.739 | 0.719 | **0.77** |
+| **Hạng nghịch đảo trung bình (MRR)** | 0.0 | 0.739 | 0.719 | **0.773** |
 | **Độ phủ món phù hợp (Recall @ 5)** | 0.0% | 5.7% | 1.5% | **3.7%** |
-| **Độ chuẩn xác (Precision @ 3)** | 0.0% | 60.7% | 67.7% | **72.0%** |
-| **Thời gian thực thi trung bình** | 0.29 ms | 3.63 ms | 2.92 ms | **6.48 ms** |
+| **Độ chuẩn xác (Precision @ 3)** | 0.0% | 60.7% | 67.7% | **69.7%** |
+| **Thời gian thực thi trung bình** | 0.28 ms | 3.64 ms | 2.8 ms | **6.5 ms** |
 
 ---
 
@@ -96,6 +96,6 @@ Hệ thống tập trung giải quyết 3 bài toán kỹ thuật trọng tâm n
 
 1. **Khẳng định tính ưu việt của AI thực nghiệm:** Cả 3 bài toán đều chứng minh bằng số liệu định lượng khách quan rằng phân hệ AI và thuật toán thông minh giải quyết triệt để các hạn chế của phương pháp truyền thống:
    * F1-Score kiểm duyệt nội dung đạt **91.1%** (vượt xa Blacklist truyền thống 42.52%).
-   * Triệt tiêu hoàn toàn **100% tỷ lệ rỗng (Zero-Result)** trong tìm kiếm ẩm thực; Hit Rate@3 đạt **80.0%** và MRR đạt **0.77** trên kho 1.000 món.
+   * Triệt tiêu hoàn toàn **100% tỷ lệ rỗng (Zero-Result)** trong tìm kiếm ẩm thực; Hit Rate@3 đạt **80.0%** và MRR đạt **0.773** trên kho 1.000 món.
    * Giúp khách hàng tiết kiệm thêm **+58.54%** tiền giảm giá và kích cầu doanh thu nhà hàng tăng thêm **+14,048đ/đơn**.
 2. **Hiệu năng cao và độ sẵn sàng 100%:** Toàn bộ thuật toán đều hoàn thành trong vòng vài mili-giây (3 đến 7 ms), sẵn sàng vận hành trên môi trường thương mại điện tử thực tế.
