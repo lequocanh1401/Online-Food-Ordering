@@ -10,6 +10,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.net.URI;
@@ -49,6 +51,29 @@ public class CustomerChatServiceImpl implements CustomerChatService {
     // Bộ nhớ RAM lưu trữ vector embedding của các món ăn (Tránh gọi API lặp lại)
     private final Map<Long, float[]> foodEmbeddingCache = new ConcurrentHashMap<>();
     private volatile boolean isWarmingUp = false;
+
+    /**
+     * Tự động làm nóng (warm-up) bộ nhớ đệm vector embedding của các món ăn ngay sau khi Spring Boot khởi động xong.
+     * Chạy bất đồng bộ trên luồng nền riêng, tuyệt đối không chặn luồng khởi động chính của ứng dụng.
+     */
+    @EventListener(ApplicationReadyEvent.class)
+    public void onApplicationReady() {
+        if (geminiApiKey == null || geminiApiKey.trim().isEmpty() || "none".equalsIgnoreCase(geminiApiKey.trim())) {
+            System.out.println("[AI Concierge RAG] Gemini API Key chưa được cấu hình - bỏ qua khởi động cache vector.");
+            return;
+        }
+
+        List<Food> availableFoods = foodRepository.findAll().stream()
+                .filter(f -> f.isAvailable() && f.getRestaurant() != null)
+                .collect(Collectors.toList());
+
+        if (availableFoods.isEmpty()) {
+            return;
+        }
+
+        System.out.println("[AI Concierge RAG] Khởi động tiến trình làm nóng Vector Cache cho " + availableFoods.size() + " món ăn...");
+        triggerAsyncEmbeddingWarmup(availableFoods);
+    }
 
     @Override
     public ChatRagResponse chat(ChatRagRequest request) {
@@ -370,6 +395,7 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         isWarmingUp = true;
         new Thread(() -> {
             try {
+                int initialCount = foodEmbeddingCache.size();
                 for (Food f : foods) {
                     if (!foodEmbeddingCache.containsKey(f.getId())) {
                         String chunkText = buildFoodChunkText(f);
@@ -379,6 +405,10 @@ public class CustomerChatServiceImpl implements CustomerChatService {
                         }
                         Thread.sleep(80); // Nhịp nghỉ tránh chạm giới hạn Rate Limit của Google
                     }
+                }
+                int finalCount = foodEmbeddingCache.size();
+                if (finalCount > initialCount) {
+                    System.out.println("[AI Concierge RAG] Đã hoàn tất nạp Vector Cache: " + finalCount + " vector sẵn sàng trong RAM.");
                 }
             } catch (Exception e) {
                 System.err.println("Embedding cache warmup error: " + e.getMessage());

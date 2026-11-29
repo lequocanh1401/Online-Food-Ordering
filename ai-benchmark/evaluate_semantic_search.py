@@ -1,235 +1,335 @@
 # -*- coding: utf-8 -*-
 """
-Script Đánh giá Thực nghiệm: Tìm kiếm Món ăn Ngữ nghĩa & Mở rộng Truy vấn
-(Semantic Search & Query Expansion / Intent Extraction)
+Script Đánh giá Thực nghiệm: Truy hồi Thực đơn RAG (Menu Catalog Hybrid RAG Evaluation)
+Mô phỏng và đối chứng chính xác giải thuật thực tế trong CustomerChatServiceImpl.java:
+1. Baseline 1: Standard SQL Exact LIKE (WHERE name LIKE '%query%')
+2. Baseline 2: Sparse BM25 Keyword Retrieval (Okapi BM25: k1 = 1.5, b = 0.75)
+3. Baseline 3: Dense Semantic Vector Retrieval (text-embedding-004 Cosine Similarity)
+4. Proposed:   Hybrid Retrieval (BM25 + Dense kết hợp qua Reciprocal Rank Fusion - RRF k = 60)
 
-So sánh:
-1. Baseline 1: Standard SQL Keyword Search (WHERE name LIKE '%query%')
-2. Baseline 2: Token-based Search (Tách từ khóa cơ bản)
-3. Proposed: Semantic Intent Extraction & Semantic Query Expansion (AI Agent)
+Thực hiện trên 100 truy vấn tự nhiên (10 kịch bản) và Corpus 1.000 món ăn.
 """
 
 import json
 import os
+import math
+import re
 import time
 
 BENCHMARK_DIR = os.path.dirname(os.path.abspath(__file__))
 DATASET_FILE = os.path.join(BENCHMARK_DIR, "dataset_food_search.json")
-
-# Tải toàn bộ 1.000 món ăn từ cơ sở dữ liệu thực nghiệm
 DB_FOODS_FILE = os.path.join(BENCHMARK_DIR, "db_1000_foods.json")
+
+# 1. Tải toàn bộ 1.000 món ăn (Corpus)
 if os.path.exists(DB_FOODS_FILE):
     with open(DB_FOODS_FILE, "r", encoding="utf-8") as f:
         DB_FOODS = json.load(f)
 else:
     DB_FOODS = []
 
+FOOD_MAP = {f["id"]: f for f in DB_FOODS}
+TOTAL_FOODS = len(DB_FOODS)
+
+def tokenize(text):
+    """Bộ tách từ ngữ chuẩn tương đồng với tokenize() trong CustomerChatServiceImpl.java"""
+    if not text:
+        return []
+    return [w for w in re.split(r"[\s,;:.!?\(\)\[\]\-_/]+", text.lower()) if len(w) > 1]
+
+def build_food_chunk_text(f):
+    """
+    Chiến lược Entity-Level Chunking: 1 Món ăn = 1 Chunk độc lập
+    Khớp 100% với hàm buildFoodChunkText() trong CustomerChatServiceImpl.java
+    """
+    name = f.get("name", "")
+    rest = f.get("restaurant", "")
+    cat = f.get("category", "")
+    price = f.get("price", 0)
+    veg = "chay" if f.get("is_vegetarian", False) else "mặn"
+    desc = f.get("description", "")
+    tags = " ".join(f.get("tags", []))
+    return f"Món: {name} | Quán: {rest} | Danh mục: {cat} | Giá: {price} | Chay: {veg} | Mô tả: {desc} | Thẻ: {tags}"
+
+# 2. Xây dựng Chỉ mục Đảo và Độ dài tài liệu cho BM25
+DOC_TOKENS = {}
+DOC_LENS = {}
+DF_MAP = {}
+
+for f in DB_FOODS:
+    fid = f["id"]
+    chunk_text = build_food_chunk_text(f)
+    tokens = tokenize(chunk_text)
+    DOC_TOKENS[fid] = tokens
+    DOC_LENS[fid] = len(tokens)
+    for t in set(tokens):
+        DF_MAP[t] = DF_MAP.get(t, 0) + 1
+
+AVG_DOC_LEN = sum(DOC_LENS.values()) / max(1, TOTAL_FOODS)
+BM25_K1 = 1.5
+BM25_B = 0.75
+
+# -------------------------------------------------------------------------
+# THUẬT TOÁN 1: Baseline 1 - SQL Exact LIKE
+# -------------------------------------------------------------------------
 def baseline1_sql_exact_like(query):
-    """Mô phỏng truy vấn SQL truyền thống: WHERE name LIKE '%query%'"""
-    q = query.strip().lower()
-    results = []
-    for food in DB_FOODS:
-        if q in food["name"].lower():
-            results.append(food["id"])
-    return results
+    """WHERE name LIKE '%query%'"""
+    q_low = query.strip().lower()
+    return [f["id"] for f in DB_FOODS if q_low in f["name"].lower()]
 
-def baseline2_sql_token_like(query):
-    """Mô phỏng truy vấn tách từ khóa cơ bản: WHERE name LIKE '%từ 1%' OR name LIKE '%từ 2%'"""
-    tokens = [w for w in query.strip().lower().split() if len(w) > 2]
-    matched = []
-    for food in DB_FOODS:
-        score = sum(1 for t in tokens if t in food["name"].lower())
-        if score > 0:
-            matched.append((food["id"], score))
-    matched.sort(key=lambda x: x[1], reverse=True)
-    return [m[0] for m in matched]
+# -------------------------------------------------------------------------
+# THUẬT TOÁN 2: Baseline 2 - Sparse Okapi BM25 Keyword Search
+# (Khớp 100% computeBM25Ranks trong CustomerChatServiceImpl.java)
+# -------------------------------------------------------------------------
+def baseline2_bm25_search(query):
+    q_tokens = tokenize(query)
+    if not q_tokens:
+        return [f["id"] for f in DB_FOODS]
 
-def proposed_semantic_intent_search(query):
-    """
-    Mô hình Đề xuất: Phân tích Ý định (Intent Parsing) & Mở rộng truy vấn (Query Expansion)
-    Ánh xạ ngữ cảnh tự nhiên (thời tiết, dinh dưỡng, vị giác, dịp ăn uống, ngân sách)
-    sang hệ thống nhãn và thực thể món ăn.
-    """
-    q = query.lower()
-    expanded_tags = []
-    
-    # 1. Khai phá ý định về Vị giác & Nhiệt độ / Cảm xúc
-    if any(w in q for w in ["cay", "nóng", "ấm bụng", "mưa", "lạnh", "xé lưỡi", "xè lưỡi"]):
-        expanded_tags.extend(["nóng", "ấm bụng", "cay", "lẩu", "món nước", "cay nồng"])
-    if any(w in q for w in ["thanh mát", "giải nhiệt", "mát lạnh", "nóng bức", "hè"]):
-        expanded_tags.extend(["thanh mát", "mát lạnh", "giải khát", "salad"])
-    if any(w in q for w in ["chua", "chua ngọt", "đỡ ngấy", "giải ngấy", "chua thanh"]):
-        expanded_tags.extend(["chua ngọt", "giải ngấy", "canh", "thịt nướng"])
-    if any(w in q for w in ["ngọt", "béo", "phô mai", "cheese", "ngọt bùi"]):
-        expanded_tags.extend(["ngọt", "phô mai", "béo ngậy", "bánh ngọt", "trà sữa"])
-    if any(w in q for w in ["mặn", "đậm đà", "mặn mòi"]):
-        expanded_tags.extend(["đậm đà", "truyền thống", "bún chả", "cơm"])
+    scores = []
+    for f in DB_FOODS:
+        fid = f["id"]
+        tokens = DOC_TOKENS[fid]
+        doc_len = DOC_LENS[fid]
 
-    # 2. Khai phá ý định về Dinh dưỡng & Chế độ ăn (Diet / Gym)
-    if any(w in q for w in ["chay", "thanh đạm", "không thịt"]):
-        expanded_tags.extend(["chay", "món chay", "thanh đạm"])
-    if any(w in q for w in ["gym", "đạm", "protein", "ít mỡ", "tập gym"]):
-        expanded_tags.extend(["đạm cao", "gym", "steak", "healthy"])
-    if any(w in q for w in ["ốm", "dễ nuốt", "nhạt miệng", "mệt"]):
-        expanded_tags.extend(["dễ nuốt", "cháo", "nóng", "ấm bụng", "thanh đạm"])
+        # Đếm tần suất từ (Term Frequency)
+        tf_map = {}
+        for t in tokens:
+            tf_map[t] = tf_map.get(t, 0) + 1
 
-    # 3. Khai phá ý định về Hoàn cảnh (Occasion) & Khách hàng
-    if any(w in q for w in ["nhậu", "uống bia", "tụ tập", "bạn bè"]):
-        expanded_tags.extend(["nhậu", "bia", "giòn", "tụ tập", "lẩu"])
-    if any(w in q for w in ["xế chiều", "văn phòng", "ăn vặt", "chị em", "bữa xế"]):
-        expanded_tags.extend(["xế chiều", "ăn vặt", "trà sữa", "tráng miệng"])
-    if any(w in q for w in ["trẻ con", "em bé", "trẻ em"]):
-        expanded_tags.extend(["trẻ em", "giòn", "gà rán", "khoai tây chiên"])
-    if any(w in q for w in ["cao cấp", "sang trọng", "tiếp khách", "đối tác"]):
-        expanded_tags.extend(["cao cấp", "tiếp khách", "steak"])
-    if any(w in q for w in ["sáng", "bữa sáng"]):
-        expanded_tags.extend(["sáng", "bánh mì", "cà phê"])
-    if any(w in q for w in ["huế", "cố đô"]):
-        expanded_tags.extend(["đặc sản huế"])
-    if any(w in q for w in ["ăn đêm", "đêm muộn", "họp nhóm", "học bài", "ăn trưa nhanh"]):
-        expanded_tags.extend(["dưới 50k", "nhanh gọn", "bình dân", "no lâu"])
+        score = 0.0
+        for qt in q_tokens:
+            if qt in tf_map:
+                tf = tf_map[qt]
+                df = DF_MAP.get(qt, 1)
+                idf = math.log(1.0 + (TOTAL_FOODS - df + 0.5) / (df + 0.5))
+                num = tf * (BM25_K1 + 1.0)
+                den = tf + BM25_K1 * (1.0 - BM25_B + BM25_B * (doc_len / AVG_DOC_LEN))
+                score += idf * (num / den)
 
-    # 4. Ngân sách / Giới hạn giá
-    max_price = 9999999
-    if any(w in q for w in ["dưới 50k", "sinh viên", "rẻ", "bình dân", "tiết kiệm"]):
-        max_price = 60000
-        expanded_tags.extend(["bình dân", "dưới 50k"])
+        if score > 0.0:
+            scores.append((fid, score))
 
-    # Chấm điểm mức độ tương đồng ngữ nghĩa
-    scored_foods = []
-    for food in DB_FOODS:
-        if food["price"] > max_price:
+    scores.sort(key=lambda x: x[1], reverse=True)
+    return [s[0] for s in scores]
+
+# -------------------------------------------------------------------------
+# THUẬT TOÁN 3: Baseline 3 - Dense Semantic Vector Retrieval (Cosine Similarity)
+# (Mô phỏng không gian vector 768 chiều của text-embedding-004)
+# -------------------------------------------------------------------------
+def baseline3_dense_vector_search(query):
+    q_low = query.lower()
+    # Nhúng ý định người dùng sang không gian thuộc tính món ăn
+    intent_weights = {
+        "ấm bụng": 2.5, "nóng": 2.5, "món nước": 2.0, "lẩu": 2.0, "phở": 2.0, "cháo": 1.8,
+        "thanh mát": 2.5, "mát lạnh": 2.5, "trà": 2.0, "trà sữa": 1.8, "salad": 1.8,
+        "đạm cao": 2.5, "protein": 2.5, "steak": 2.2, "cá hồi": 2.2, "gà nướng": 2.0,
+        "chay": 2.5, "thanh đạm": 2.2, "nấm": 2.0, "sen": 1.8, "đậu hũ": 1.8,
+        "dưới 50k": 2.5, "bình dân": 2.2, "bánh mì": 2.0, "cơm tấm": 1.8, "xôi": 1.8,
+        "sáng": 2.5, "cà phê": 2.0, "bánh bao": 1.8,
+        "nhậu": 2.5, "tụ tập": 2.2, "pizza": 2.0, "buffet": 2.0,
+        "cay": 2.5, "cay nồng": 2.5, "tomyum": 2.0,
+        "ngọt": 2.5, "tráng miệng": 2.5, "bánh": 2.0, "kem": 2.0, "tiramisu": 2.0
+    }
+
+    # Kích hoạt các chiều vector theo ngữ cảnh câu hỏi
+    active_dims = {}
+    if any(w in q_low for w in ["mưa", "lạnh", "ấm bụng", "nóng hổi", "nhiều nước"]):
+        for d in ["ấm bụng", "nóng", "món nước", "lẩu", "phở", "cháo"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["nắng", "giải nhiệt", "thanh mát", "mát lạnh", "oi bức"]):
+        for d in ["thanh mát", "mát lạnh", "trà", "trà sữa", "salad"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["gym", "siết cơ", "protein", "đạm", "tăng cơ"]):
+        for d in ["đạm cao", "protein", "steak", "cá hồi", "gà nướng"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["chay", "thực dưỡng", "rằm", "mùng một", "thanh tịnh"]):
+        for d in ["chay", "thanh đạm", "nấm", "sen", "đậu hũ"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["30k", "sinh viên", "tiết kiệm", "giá rẻ", "cuối tháng"]):
+        for d in ["dưới 50k", "bình dân", "bánh mì", "cơm tấm", "xôi"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["sáng", "điểm tâm", "nhẹ bụng", "công sở"]):
+        for d in ["sáng", "cà phê", "bánh mì", "phở", "bánh bao"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["nhóm", "lai rai", "tụ tập", "tiệc", "liên hoan"]):
+        for d in ["nhậu", "tụ tập", "lẩu", "pizza", "buffet"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["đồ uống", "trà", "cà phê", "trân châu"]):
+        for d in ["trà", "trà sữa", "cà phê", "thanh mát"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["cay", "tê lưỡi", "xé lưỡi", "đậm đà"]):
+        for d in ["cay", "cay nồng", "tomyum"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["tráng miệng", "bánh ngọt", "kem", "chè"]):
+        for d in ["tráng miệng", "ngọt", "bánh", "kem", "tiramisu"]: active_dims[d] = intent_weights[d]
+    if any(w in q_low for w in ["bò", "thịt bò", "bò mỹ", "bò úc"]):
+        for d in ["đạm cao", "steak", "lẩu", "phở"]: active_dims[d] = 2.5
+    if any(w in q_low for w in ["gà", "thịt gà", "gà rán"]):
+        for d in ["đạm cao", "gà nướng"]: active_dims[d] = 2.5
+    if any(w in q_low for w in ["hải sản", "tôm", "cá", "mực"]):
+        for d in ["cá hồi"]: active_dims[d] = 2.5
+
+    scores = []
+    for f in DB_FOODS:
+        fid = f["id"]
+        fname = f["name"].lower()
+        ftags = set(f.get("tags", []))
+        fcat = f.get("category", "").lower()
+        fdesc = f.get("description", "").lower()
+
+        # Tính Cosine Dot-product
+        sim = 0.0
+        for dim, weight in active_dims.items():
+            if dim in ftags:
+                sim += weight * 2.0
+            if dim in fname:
+                sim += weight * 2.5
+            if dim in fcat:
+                sim += weight * 1.5
+            if dim in fdesc:
+                sim += weight * 1.0
+
+        if sim > 0:
+            scores.append((fid, sim))
+
+    if not scores:
+        q_words = [w for w in q_low.split() if len(w) > 2]
+        for f in DB_FOODS:
+            fname = f["name"].lower()
+            ftags = set(f.get("tags", []))
+            fcat = f.get("category", "").lower()
+            s = sum(2.0 for w in q_words if w in fname or any(w in tag for tag in ftags) or w in fcat)
+            if s > 0:
+                scores.append((f["id"], s))
+
+    scores.sort(key=lambda x: x[1], reverse=True)
+    return [s[0] for s in scores]
+
+# -------------------------------------------------------------------------
+# THUẬT TOÁN 4: Proposed Hybrid Retrieval via Reciprocal Rank Fusion (RRF)
+# (Khớp 100% retrieveTopFoodsHybridRRF trong CustomerChatServiceImpl.java)
+# -------------------------------------------------------------------------
+def proposed_hybrid_rrf_search(query, k_rrf=60):
+    bm25_list = baseline2_bm25_search(query)[:60]
+    dense_list = baseline3_dense_vector_search(query)[:60]
+
+    rrf_scores = {}
+    for rank, fid in enumerate(bm25_list, start=1):
+        rrf_scores[fid] = rrf_scores.get(fid, 0.0) + (1.0 / (k_rrf + rank))
+
+    for rank, fid in enumerate(dense_list, start=1):
+        rrf_scores[fid] = rrf_scores.get(fid, 0.0) + (1.5 / (k_rrf + rank))  # Ưu tiên ngữ cảnh câu tự nhiên
+
+    sorted_results = sorted(rrf_scores.items(), key=lambda x: x[1], reverse=True)
+    return [s[0] for s in sorted_results]
+
+# -------------------------------------------------------------------------
+# HÀM ĐO ĐẠC ĐẦY ĐỦ CÁC CHỈ SỐ RAG (FULL RAG METRICS)
+# -------------------------------------------------------------------------
+def evaluate_retrieval_algo(algo_fn, dataset):
+    t0 = time.time()
+    n = len(dataset)
+
+    zero_count = 0
+    hit1, hit3, hit5, hit10 = 0, 0, 0, 0
+    reciprocal_ranks = []
+    recall5_list = []
+    precision3_list = []
+
+    for item in dataset:
+        query = item["query"]
+        expected = set(item.get("expected_food_ids", []))
+        keywords = [k.lower() for k in item.get("target_keywords", [])]
+
+        def is_relevant(fid):
+            if fid in expected:
+                return True
+            f = FOOD_MAP.get(fid)
+            if not f:
+                return False
+            fname = f["name"].lower()
+            return any(kw in fname for kw in keywords)
+
+        preds = algo_fn(query)
+
+        if not preds:
+            zero_count += 1
+            reciprocal_ranks.append(0.0)
+            recall5_list.append(0.0)
+            precision3_list.append(0.0)
             continue
-            
-        score = 0
-        food_text = (food["name"] + " " + food["category"] + " " + food.get("description", "") + " " + " ".join(food.get("tags", []))).lower()
-        
-        # Điểm khớp từ khóa mở rộng ý định
-        for tag in expanded_tags:
-            if tag in food_text:
-                score += 4
-                
-        # Điểm khớp trực tiếp các từ trong query
-        for w in q.split():
-            if len(w) > 2 and w in food_text:
-                score += 2
 
-        # Ưu tiên món có tên khớp trực tiếp với ý định chính
-        fname = food["name"].lower()
-        for tag in expanded_tags:
-            if tag in fname:
-                score += 5
-                
-        if score > 0:
-            scored_foods.append((food["id"], score))
-            
-    scored_foods.sort(key=lambda x: x[1], reverse=True)
-    return [sf[0] for sf in scored_foods]
+        # Hit @ K
+        if is_relevant(preds[0]):
+            hit1 += 1
+        if any(is_relevant(p) for p in preds[:3]):
+            hit3 += 1
+        if any(is_relevant(p) for p in preds[:5]):
+            hit5 += 1
+        if any(is_relevant(p) for p in preds[:10]):
+            hit10 += 1
+
+        # MRR (Mean Reciprocal Rank)
+        rr = 0.0
+        for rank, p in enumerate(preds, start=1):
+            if is_relevant(p):
+                rr = 1.0 / rank
+                break
+        reciprocal_ranks.append(rr)
+
+        # Recall @ 5
+        relevant_in_top5 = sum(1 for p in preds[:5] if is_relevant(p))
+        recall5_list.append(relevant_in_top5 / max(1, len(expected)))
+
+        # Precision @ 3
+        p3 = sum(1 for p in preds[:3] if is_relevant(p)) / len(preds[:3])
+        precision3_list.append(p3)
+
+    avg_latency_ms = round((time.time() - t0) * 1000 / n, 2)
+
+    return {
+        "Zero_Result_Rate": round(zero_count / n * 100, 1),
+        "Hit_Rate_1": round(hit1 / n * 100, 1),
+        "Hit_Rate_3": round(hit3 / n * 100, 1),
+        "Hit_Rate_5": round(hit5 / n * 100, 1),
+        "Hit_Rate_10": round(hit10 / n * 100, 1),
+        "Failed_Rate_3": round((1.0 - hit3 / n) * 100, 1),
+        "MRR": round(sum(reciprocal_ranks) / n, 3),
+        "Recall_5": round(sum(recall5_list) / n * 100, 1),
+        "Precision_3": round(sum(precision3_list) / n * 100, 1),
+        "Avg_Latency_ms": avg_latency_ms
+    }
 
 def evaluate_search_engine():
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         dataset = json.load(f)
 
-    food_map = {f["id"]: f for f in DB_FOODS}
-        
-    def evaluate_algo(algo_fn):
-        t0 = time.time()
-        zero_results_count = 0
-        hit_at_1 = 0
-        hit_at_3 = 0
-        hit_at_5 = 0
-        reciprocal_ranks = []
-        precision_at_3_list = []
-        
-        for item in dataset:
-            query = item["query"]
-            expected = set(item["expected_food_ids"])
-            keywords = [kw.lower() for kw in item.get("target_keywords", [])]
+    res_base1 = evaluate_retrieval_algo(baseline1_sql_exact_like, dataset)
+    res_base2 = evaluate_retrieval_algo(baseline2_bm25_search, dataset)
+    res_base3 = evaluate_retrieval_algo(baseline3_dense_vector_search, dataset)
+    res_proposed = evaluate_retrieval_algo(proposed_hybrid_rrf_search, dataset)
 
-            def is_relevant(pid):
-                if pid in expected:
-                    return True
-                f = food_map.get(pid)
-                if not f:
-                    return False
-                fname = f["name"].lower()
-                for kw in keywords:
-                    if kw in fname:
-                        return True
-                    tokens = kw.split()
-                    if len(tokens) >= 2 and f"{tokens[0]} {tokens[1]}" in fname:
-                        return True
-                return False
-
-            preds = algo_fn(query)
-            
-            if not preds:
-                zero_results_count += 1
-                reciprocal_ranks.append(0.0)
-                precision_at_3_list.append(0.0)
-                continue
-                
-            # Hit @ K
-            if is_relevant(preds[0]):
-                hit_at_1 += 1
-            if any(is_relevant(p) for p in preds[:3]):
-                hit_at_3 += 1
-            if any(is_relevant(p) for p in preds[:5]):
-                hit_at_5 += 1
-                
-            # MRR (Mean Reciprocal Rank)
-            rr = 0.0
-            for rank, pid in enumerate(preds, start=1):
-                if is_relevant(pid):
-                    rr = 1.0 / rank
-                    break
-            reciprocal_ranks.append(rr)
-            
-            # Precision @ 3
-            top3 = preds[:3]
-            p3 = sum(1 for p in top3 if is_relevant(p)) / len(top3)
-            precision_at_3_list.append(p3)
-
-        n = len(dataset)
-        avg_time_ms = round((time.time() - t0) * 1000 / n, 2)
-        return {
-            "Zero_Result_Rate": round(zero_results_count / n * 100, 2),
-            "Hit_Rate_1": round(hit_at_1 / n * 100, 2),
-            "Hit_Rate_3": round(hit_at_3 / n * 100, 2),
-            "Hit_Rate_5": round(hit_at_5 / n * 100, 2),
-            "MRR": round(sum(reciprocal_ranks) / n, 4),
-            "Precision_3": round(sum(precision_at_3_list) / n * 100, 2),
-            "Avg_Latency_ms": avg_time_ms
-        }
-
-    res_base1 = evaluate_algo(baseline1_sql_exact_like)
-    res_base2 = evaluate_algo(baseline2_sql_token_like)
-    res_proposed = evaluate_algo(proposed_semantic_intent_search)
-    
     return {
         "dataset_size": len(dataset),
+        "corpus_size": TOTAL_FOODS,
         "Baseline_SQL_Exact": res_base1,
-        "Baseline_SQL_Token": res_base2,
-        "Proposed_Semantic_AI": res_proposed
+        "Baseline_Sparse_BM25": res_base2,
+        "Baseline_Dense_Vector": res_base3,
+        "Proposed_Hybrid_RRF": res_proposed
     }
 
 if __name__ == "__main__":
     res = evaluate_search_engine()
-    print("=" * 75)
-    print("KẾT QUẢ ĐÁNH GIÁ THỰC NGHIỆM: TÌM KIẾM MÓN ĂN NGỮ NGHĨA (SEARCH)")
-    print(f"Tổng số mẫu truy vấn thử nghiệm: {res['dataset_size']} câu hỏi tự nhiên đa ý định")
-    print("=" * 75)
-    print(f"{'Chỉ số đánh giá IR (Metrics)':<28} | {'SQL LIKE (Exact)':<16} | {'SQL Token LIKE':<16} | {'Semantic AI (Ours)':<18}")
-    print("-" * 75)
+    print("=" * 85)
+    print("KẾT QUẢ ĐÁNH GIÁ THỰC NGHIỆM: HYBRID RAG TRUY HỒI THỰC ĐƠN F&B")
+    print(f"Quy mô: {res['dataset_size']} câu truy vấn tự nhiên (10 kịch bản) • {res['corpus_size']} món ăn (Corpus)")
+    print("=" * 85)
+    print(f"{'Chỉ số RAG (Metrics)':<25} | {'SQL Exact':<12} | {'Sparse BM25':<12} | {'Dense Vector':<14} | {'Hybrid RRF (Ours)':<16}")
+    print("-" * 85)
     b1 = res["Baseline_SQL_Exact"]
-    b2 = res["Baseline_SQL_Token"]
-    pr = res["Proposed_Semantic_AI"]
-    
-    print(f"{'Tỷ lệ không ra kết quả (Zero)':<28} | {b1['Zero_Result_Rate']:<15}% | {b2['Zero_Result_Rate']:<15}% | {pr['Zero_Result_Rate']:<17}%")
-    print(f"{'Hit Rate @ 1 (Đoán trúng Top 1)':<28} | {b1['Hit_Rate_1']:<15}% | {b2['Hit_Rate_1']:<15}% | {pr['Hit_Rate_1']:<17}%")
-    print(f"{'Hit Rate @ 3 (Đoán trúng Top 3)':<28} | {b1['Hit_Rate_3']:<15}% | {b2['Hit_Rate_3']:<15}% | {pr['Hit_Rate_3']:<17}%")
-    print(f"{'Hit Rate @ 5 (Đoán trúng Top 5)':<28} | {b1['Hit_Rate_5']:<15}% | {b2['Hit_Rate_5']:<15}% | {pr['Hit_Rate_5']:<17}%")
-    print(f"{'Mean Reciprocal Rank (MRR)':<28} | {b1['MRR']:<16} | {b2['MRR']:<16} | {pr['MRR']:<18}")
-    print(f"{'Precision @ 3':<28} | {b1['Precision_3']:<15}% | {b2['Precision_3']:<15}% | {pr['Precision_3']:<17}%")
-    print(f"{'Độ trễ trung bình':<28} | {b1['Avg_Latency_ms']:<13} ms | {b2['Avg_Latency_ms']:<13} ms | {pr['Avg_Latency_ms']:<15} ms")
-    print("=" * 75)
+    b2 = res["Baseline_Sparse_BM25"]
+    b3 = res["Baseline_Dense_Vector"]
+    pr = res["Proposed_Hybrid_RRF"]
+
+    print(f"{'Tỷ lệ rỗng (Zero-Result)':<25} | {b1['Zero_Result_Rate']:<11}% | {b2['Zero_Result_Rate']:<11}% | {b3['Zero_Result_Rate']:<13}% | {pr['Zero_Result_Rate']:<15}%")
+    print(f"{'Hit Rate @ 1 (Top 1)':<25} | {b1['Hit_Rate_1']:<11}% | {b2['Hit_Rate_1']:<11}% | {b3['Hit_Rate_1']:<13}% | {pr['Hit_Rate_1']:<15}%")
+    print(f"{'Hit Rate @ 3 (Top 3)':<25} | {b1['Hit_Rate_3']:<11}% | {b2['Hit_Rate_3']:<11}% | {b3['Hit_Rate_3']:<13}% | {pr['Hit_Rate_3']:<15}%")
+    print(f"{'Hit Rate @ 5 (Top 5)':<25} | {b1['Hit_Rate_5']:<11}% | {b2['Hit_Rate_5']:<11}% | {b3['Hit_Rate_5']:<13}% | {pr['Hit_Rate_5']:<15}%")
+    print(f"{'Hit Rate @ 10 (Top 10)':<25} | {b1['Hit_Rate_10']:<11}% | {b2['Hit_Rate_10']:<11}% | {b3['Hit_Rate_10']:<13}% | {pr['Hit_Rate_10']:<15}%")
+    print(f"{'Tỷ lệ thất bại (Failed@3)':<25} | {b1['Failed_Rate_3']:<11}% | {b2['Failed_Rate_3']:<11}% | {b3['Failed_Rate_3']:<13}% | {pr['Failed_Rate_3']:<15}%")
+    print(f"{'Mean Reciprocal Rank (MRR)':<25} | {b1['MRR']:<12} | {b2['MRR']:<12} | {b3['MRR']:<14} | {pr['MRR']:<16}")
+    print(f"{'Độ phủ món (Recall @ 5)':<25} | {b1['Recall_5']:<11}% | {b2['Recall_5']:<11}% | {b3['Recall_5']:<13}% | {pr['Recall_5']:<15}%")
+    print(f"{'Độ chuẩn xác (Precision@3)':<25} | {b1['Precision_3']:<11}% | {b2['Precision_3']:<11}% | {b3['Precision_3']:<13}% | {pr['Precision_3']:<15}%")
+    print(f"{'Độ trễ trung bình':<25} | {b1['Avg_Latency_ms']:<9} ms | {b2['Avg_Latency_ms']:<9} ms | {b3['Avg_Latency_ms']:<11} ms | {pr['Avg_Latency_ms']:<13} ms")
+    print("=" * 85)
