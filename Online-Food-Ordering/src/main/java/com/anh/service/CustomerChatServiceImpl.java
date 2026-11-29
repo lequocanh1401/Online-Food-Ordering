@@ -342,44 +342,46 @@ public class CustomerChatServiceImpl implements CustomerChatService {
     }
 
     /**
-     * Gọi Google Embedding API (hỗ trợ gemini-embedding-001 hoặc text-embedding-004)
+     * Gọi Google Gemini Embedding API (sử dụng mô hình chuẩn chủ lực gemini-embedding-001)
+     * Đảm bảo tính đồng nhất 100% của không gian vector (tránh Vector Space Mismatch giữa lúc warm-up và lúc query).
      */
     private float[] fetchEmbedding(String text, Duration timeout) {
         if (geminiApiKey == null || geminiApiKey.trim().isEmpty() || text == null || text.trim().isEmpty()) {
             return null;
         }
 
-        // Thử gemini-embedding-001 trước, nếu không được thử text-embedding-004
-        String[] candidateModels = {"gemini-embedding-001", "text-embedding-004"};
-        for (String modelName : candidateModels) {
-            try {
-                String url = "https://generativelanguage.googleapis.com/v1beta/models/" + modelName + ":embedContent?key=" + geminiApiKey.trim();
-                Map<String, Object> reqMap = Map.of(
-                        "model", "models/" + modelName,
-                        "content", Map.of("parts", List.of(Map.of("text", text)))
-                );
+        final String modelName = "gemini-embedding-001";
+        try {
+            String url = "https://generativelanguage.googleapis.com/v1beta/models/" + modelName + ":embedContent?key=" + geminiApiKey.trim();
+            Map<String, Object> reqMap = Map.of(
+                    "model", "models/" + modelName,
+                    "content", Map.of("parts", List.of(Map.of("text", text)))
+            );
 
-                String payload = objectMapper.writeValueAsString(reqMap);
-                HttpRequest request = HttpRequest.newBuilder()
-                        .uri(URI.create(url))
-                        .header("Content-Type", "application/json")
-                        .POST(HttpRequest.BodyPublishers.ofString(payload))
-                        .timeout(timeout)
-                        .build();
+            String payload = objectMapper.writeValueAsString(reqMap);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(url))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(payload))
+                    .timeout(timeout)
+                    .build();
 
-                HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
-                if (response.statusCode() == 200) {
-                    JsonNode root = objectMapper.readTree(response.body());
-                    JsonNode valuesNode = root.path("embedding").path("values");
-                    if (valuesNode.isArray() && valuesNode.size() > 0) {
-                        float[] vector = new float[valuesNode.size()];
-                        for (int i = 0; i < valuesNode.size(); i++) {
-                            vector[i] = (float) valuesNode.get(i).asDouble();
-                        }
-                        return vector;
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() == 200) {
+                JsonNode root = objectMapper.readTree(response.body());
+                JsonNode valuesNode = root.path("embedding").path("values");
+                if (valuesNode.isArray() && valuesNode.size() > 0) {
+                    float[] vector = new float[valuesNode.size()];
+                    for (int i = 0; i < valuesNode.size(); i++) {
+                        vector[i] = (float) valuesNode.get(i).asDouble();
                     }
+                    return vector;
                 }
-            } catch (Exception ignored) {}
+            } else {
+                System.err.println("Gemini Embedding API returned status " + response.statusCode() + ": " + response.body());
+            }
+        } catch (Exception e) {
+            System.err.println("Gemini Embedding API call failed: " + e.getMessage());
         }
         return null;
     }
