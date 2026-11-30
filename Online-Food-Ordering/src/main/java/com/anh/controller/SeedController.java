@@ -1281,13 +1281,34 @@ public class SeedController {
                     if (!allRests.isEmpty()) comTamRest = allRests.get(0);
                 }
                 if (toxicUser != null && comTamRest != null) {
-                    Review tr = new Review();
-                    tr.setCustomer(toxicUser);
-                    tr.setRestaurant(comTamRest);
-                    tr.setRating(1.0);
-                    tr.setComment("Đồ ăn như rác rưởi, sườn thiu thối mà vẫn đem bán, nhân viên thì mất dạy thách thức khách! Đề nghị tẩy chay quán lừa đảo này ngay lập tức!!!");
-                    tr.setCreatedAt(LocalDateTime.now().minusDays(1));
-                    reviewRepository.save(tr);
+                    // Review 1: Vu khống xúc phạm nhân phẩm (1.0 sao) -> Flagged HIGH RISK
+                    Review tr1 = new Review();
+                    tr1.setCustomer(toxicUser);
+                    tr1.setRestaurant(comTamRest);
+                    tr1.setRating(1.0);
+                    tr1.setComment("Đồ ăn như rác rưởi, sườn thiu thối mà vẫn đem bán, nhân viên thì mất dạy thách thức khách! Đề nghị tẩy chay quán lừa đảo này ngay lập tức!!!");
+                    tr1.setCreatedAt(LocalDateTime.now().minusDays(1));
+                    reviewRepository.save(tr1);
+                    newReviewsCreated++;
+
+                    // Review 2: Troll 5 sao lách luật (5.0 sao kèm chửi bới xúc phạm) -> Flagged TROLL 5 SAO
+                    Review tr2 = new Review();
+                    tr2.setCustomer(toxicUser);
+                    tr2.setRestaurant(comTamRest);
+                    tr2.setRating(5.0);
+                    tr2.setComment("Quán 5 sao đỉnh chóp, đồ ăn như c*t, nhân viên mất dạy vô học. Mọi người né gấp kẻo nhập viện rửa ruột!");
+                    tr2.setCreatedAt(LocalDateTime.now().minusHours(18));
+                    reviewRepository.save(tr2);
+                    newReviewsCreated++;
+
+                    // Review 3: Khiếu nại góp ý chân thành (1.0 sao nhưng thiện chí) -> SAFE (Được bảo vệ, KHÔNG bị gỡ bỏ)
+                    Review tr3 = new Review();
+                    tr3.setCustomer(toxicUser);
+                    tr3.setRestaurant(comTamRest);
+                    tr3.setRating(1.0);
+                    tr3.setComment("Cơm tấm sườn giao trễ 30 phút, canh bị nguội ngắt, mong quán cải thiện tốc độ chuẩn bị món.");
+                    tr3.setCreatedAt(LocalDateTime.now().minusHours(12));
+                    reviewRepository.save(tr3);
                     newReviewsCreated++;
                 }
             }
