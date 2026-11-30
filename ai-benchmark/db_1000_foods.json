@@ -23,8 +23,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -36,8 +35,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -97,7 +95,6 @@
     "price": 60000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -347,8 +344,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "thanh mát",
-      "dưới 50k"
+      "thanh mát"
     ]
   },
   {
@@ -386,8 +382,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -508,7 +503,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -532,8 +526,7 @@
     "price": 59000,
     "is_vegetarian": false,
     "tags": [
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -623,7 +616,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "bình dân"
     ]
   },
@@ -638,7 +630,6 @@
       "ấm bụng",
       "đạm cao",
       "ngọt",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -811,8 +802,7 @@
     "tags": [
       "ấm bụng",
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -835,8 +825,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -859,8 +848,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "thanh mát",
-      "dưới 50k"
+      "thanh mát"
     ]
   },
   {
@@ -884,8 +872,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -928,7 +915,6 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -1048,8 +1034,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1074,8 +1059,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1139,9 +1123,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -1189,7 +1171,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -1415,8 +1396,7 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1453,8 +1433,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1467,8 +1446,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -1481,7 +1459,6 @@
     "tags": [
       "đạm cao",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -1542,7 +1519,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -1595,7 +1571,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -1647,8 +1622,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1673,8 +1647,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -1687,7 +1660,6 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -1704,7 +1676,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -1732,8 +1703,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -1829,8 +1799,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -1843,8 +1812,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -1908,9 +1876,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -1924,7 +1890,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -1959,7 +1924,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -2198,8 +2162,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2223,8 +2186,7 @@
     "price": 52000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2237,8 +2199,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -2312,7 +2273,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -2365,7 +2325,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -2417,8 +2376,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2431,7 +2389,6 @@
     "tags": [
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -2444,8 +2401,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -2474,7 +2430,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -2502,8 +2457,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -2517,8 +2471,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -2530,8 +2483,7 @@
     "is_vegetarian": true,
     "tags": [
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2613,8 +2565,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2641,8 +2592,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -2679,7 +2629,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "dưới 50k",
       "bình dân"
@@ -2695,7 +2644,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -2708,7 +2656,6 @@
     "price": 60000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -2731,7 +2678,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -3009,8 +2955,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -3084,7 +3029,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -3137,7 +3081,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -3203,7 +3146,6 @@
     "tags": [
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -3273,8 +3215,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -3288,8 +3229,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -3315,8 +3255,7 @@
     "tags": [
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -3398,8 +3337,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -3412,8 +3350,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -3450,7 +3387,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "bình dân"
     ]
@@ -3465,7 +3401,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -3478,7 +3413,6 @@
     "price": 57000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -3501,7 +3435,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -3586,8 +3519,7 @@
     "price": 59000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -3854,7 +3786,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -3907,7 +3838,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -3972,7 +3902,6 @@
     "tags": [
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -4057,8 +3986,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -4084,8 +4012,7 @@
     "tags": [
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4100,8 +4027,7 @@
       "ấm bụng",
       "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4180,8 +4106,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4218,9 +4143,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -4246,7 +4169,6 @@
     "price": 54000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -4269,7 +4191,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -4533,8 +4454,7 @@
     "price": 58000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4621,7 +4541,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -4674,7 +4593,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -4726,8 +4644,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4782,7 +4699,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -4895,8 +4811,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4921,8 +4836,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -4986,9 +4900,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -5036,7 +4948,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -5262,8 +5173,7 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -5300,8 +5210,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -5314,8 +5223,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -5328,7 +5236,6 @@
     "tags": [
       "đạm cao",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -5389,7 +5296,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -5442,7 +5348,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -5494,8 +5399,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -5520,8 +5424,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -5534,7 +5437,6 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -5551,7 +5453,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -5579,8 +5480,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -5677,8 +5577,7 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -5692,8 +5591,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -5761,9 +5659,7 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -5778,7 +5674,6 @@
       "cay",
       "nóng",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -5817,7 +5712,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -6073,8 +5967,7 @@
     "tags": [
       "nóng",
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6100,8 +5993,7 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6115,8 +6007,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -6194,7 +6085,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -6249,7 +6139,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -6304,8 +6193,7 @@
     "tags": [
       "nóng",
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6319,7 +6207,6 @@
       "nóng",
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -6333,8 +6220,7 @@
     "tags": [
       "nóng",
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -6364,7 +6250,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -6394,8 +6279,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -6410,8 +6294,7 @@
       "nóng",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -6424,8 +6307,7 @@
     "tags": [
       "nóng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6511,8 +6393,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6540,8 +6421,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -6581,7 +6461,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "dưới 50k",
       "bình dân"
@@ -6598,7 +6477,6 @@
       "cay",
       "nóng",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -6612,7 +6490,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -6638,7 +6515,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -6936,8 +6812,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -7015,7 +6890,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -7070,7 +6944,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -7140,7 +7013,6 @@
       "nóng",
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -7214,8 +7086,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -7230,8 +7101,7 @@
       "nóng",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -7259,8 +7129,7 @@
       "nóng",
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -7343,8 +7212,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -7357,8 +7225,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -7395,7 +7262,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "bình dân"
     ]
@@ -7410,7 +7276,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -7423,7 +7288,6 @@
     "price": 57000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -7446,7 +7310,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -7531,8 +7394,7 @@
     "price": 59000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -7799,7 +7661,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -7852,7 +7713,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -7917,7 +7777,6 @@
     "tags": [
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -8002,8 +7861,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -8029,8 +7887,7 @@
     "tags": [
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8045,8 +7902,7 @@
       "ấm bụng",
       "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8125,8 +7981,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8163,9 +8018,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -8191,7 +8044,6 @@
     "price": 54000,
     "is_vegetarian": false,
     "tags": [
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -8214,7 +8066,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -8478,8 +8329,7 @@
     "price": 58000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8566,7 +8416,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -8619,7 +8468,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -8671,8 +8519,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8727,7 +8574,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -8840,8 +8686,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8866,8 +8711,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -8931,9 +8775,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -8981,7 +8823,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -9207,8 +9048,7 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -9245,8 +9085,7 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -9259,8 +9098,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -9273,7 +9111,6 @@
     "tags": [
       "đạm cao",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -9334,7 +9171,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -9387,7 +9223,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -9439,8 +9274,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -9465,8 +9299,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -9479,7 +9312,6 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -9496,7 +9328,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -9524,8 +9355,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -9621,8 +9451,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -9635,8 +9464,7 @@
     "tags": [
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -9700,9 +9528,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -9716,7 +9542,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -9751,7 +9576,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -9990,8 +9814,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10015,8 +9838,7 @@
     "price": 52000,
     "is_vegetarian": false,
     "tags": [
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10029,8 +9851,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -10104,7 +9925,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -10157,7 +9977,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -10209,8 +10028,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10223,7 +10041,6 @@
     "tags": [
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -10236,8 +10053,7 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -10266,7 +10082,6 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -10294,8 +10109,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -10309,8 +10123,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -10322,8 +10135,7 @@
     "is_vegetarian": true,
     "tags": [
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10408,8 +10220,7 @@
       "cay",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10437,8 +10248,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -10478,7 +10288,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "dưới 50k",
       "bình dân"
@@ -10494,7 +10303,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -10508,7 +10316,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -10534,7 +10341,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -10828,8 +10634,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -10907,7 +10712,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -10962,7 +10766,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -11033,7 +10836,6 @@
       "cay",
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -11105,8 +10907,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
-      "dưới 50k"
+      "chay"
     ]
   },
   {
@@ -11120,8 +10921,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -11149,8 +10949,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -11238,8 +11037,7 @@
       "nóng",
       "ấm bụng",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -11252,8 +11050,7 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -11293,7 +11090,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "bình dân"
     ]
@@ -11308,7 +11104,6 @@
     "tags": [
       "cay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -11322,7 +11117,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -11348,7 +11142,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -11438,8 +11231,7 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -11721,7 +11513,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -11776,7 +11567,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -11846,7 +11636,6 @@
       "cay",
       "thanh mát",
       "ngọt",
-      "dưới 50k",
       "nhậu"
     ]
   },
@@ -11933,8 +11722,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "đạm cao",
-      "dưới 50k"
+      "đạm cao"
     ]
   },
   {
@@ -11962,8 +11750,7 @@
       "cay",
       "ấm bụng",
       "chay",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -11979,8 +11766,7 @@
       "ấm bụng",
       "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12007,7 +11793,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12021,7 +11806,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12034,7 +11818,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12049,7 +11832,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12064,10 +11846,8 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12079,7 +11859,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12092,7 +11871,6 @@
     "price": 75000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu",
       "bình dân"
@@ -12107,9 +11885,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -12122,7 +11898,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "nhậu",
       "bình dân"
@@ -12136,9 +11911,7 @@
     "price": 54000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "nhậu",
       "bình dân"
     ]
@@ -12151,7 +11924,6 @@
     "price": 237000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -12164,7 +11936,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12177,7 +11948,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12191,7 +11961,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -12219,7 +11988,6 @@
     "price": 142000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12232,7 +12000,6 @@
     "price": 165000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -12244,7 +12011,6 @@
     "price": 128000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12257,7 +12023,6 @@
     "price": 71000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12270,7 +12035,6 @@
     "price": 124000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -12284,7 +12048,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12297,7 +12060,6 @@
     "price": 95000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "bình dân"
     ]
@@ -12311,7 +12073,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu",
@@ -12327,7 +12088,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12340,7 +12100,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12353,7 +12112,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -12368,7 +12126,6 @@
     "price": 35000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -12383,7 +12140,6 @@
     "price": 31000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -12398,7 +12154,6 @@
     "price": 41000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -12414,7 +12169,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k"
@@ -12429,7 +12183,6 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k"
@@ -12443,7 +12196,6 @@
     "price": 40000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k"
@@ -12457,10 +12209,8 @@
     "price": 58000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12473,7 +12223,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12485,7 +12234,6 @@
     "price": 39000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -12500,7 +12248,6 @@
     "price": 76000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12514,7 +12261,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12526,7 +12272,6 @@
     "price": 72000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12541,7 +12286,6 @@
     "tags": [
       "cay",
       "nóng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12555,7 +12299,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12571,7 +12314,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12583,7 +12325,6 @@
     "price": 159000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12596,7 +12337,6 @@
     "price": 132000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12612,7 +12352,6 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -12627,7 +12366,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -12640,7 +12378,6 @@
     "price": 477000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -12654,7 +12391,6 @@
     "price": 220000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12668,10 +12404,8 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12683,7 +12417,6 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -12698,7 +12431,6 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "chay",
       "đạm cao",
       "dưới 50k"
     ]
@@ -12712,7 +12444,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "đặc sản huế",
       "bình dân"
@@ -12729,9 +12460,7 @@
       "cay",
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "đặc sản huế",
       "bình dân"
     ]
@@ -12745,7 +12474,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "dưới 50k",
       "đặc sản huế"
@@ -12849,10 +12577,8 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12864,7 +12590,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -12877,10 +12602,8 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -12893,7 +12616,6 @@
     "tags": [
       "nóng",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12908,7 +12630,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12922,7 +12643,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -12935,7 +12655,6 @@
     "price": 72000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu",
       "bình dân"
@@ -12950,9 +12669,7 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao",
-      "dưới 50k",
       "bình dân"
     ]
   },
@@ -12965,7 +12682,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "nhậu",
       "bình dân"
@@ -12979,7 +12695,6 @@
     "price": 66000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu",
       "bình dân"
@@ -12993,7 +12708,6 @@
     "price": 234000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -13006,7 +12720,6 @@
     "is_vegetarian": false,
     "tags": [
       "ấm bụng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -13019,7 +12732,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -13033,7 +12745,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu"
@@ -13061,7 +12772,6 @@
     "price": 139000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -13074,7 +12784,6 @@
     "price": 162000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -13086,7 +12795,6 @@
     "price": 125000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "nhậu"
     ]
@@ -13099,7 +12807,6 @@
     "price": 68000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -13112,7 +12819,6 @@
     "price": 136000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao"
     ]
   },
@@ -13126,7 +12832,6 @@
     "tags": [
       "cay",
       "ấm bụng",
-      "chay",
       "đạm cao",
       "ngọt"
     ]
@@ -13139,7 +12844,6 @@
     "price": 92000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "bình dân"
     ]
@@ -13153,7 +12857,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao",
       "ngọt",
       "nhậu",
@@ -13169,7 +12872,6 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao"
     ]
   },
@@ -13182,7 +12884,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao"
     ]
   },
@@ -13195,7 +12896,6 @@
     "is_vegetarian": false,
     "tags": [
       "cay",
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -13210,7 +12910,6 @@
     "price": 32000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -13225,7 +12924,6 @@
     "price": 28000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -13240,7 +12938,6 @@
     "price": 38000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k",
@@ -13256,10 +12953,8 @@
     "is_vegetarian": false,
     "tags": [
       "nóng",
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   },
   {
@@ -13271,7 +12966,6 @@
     "is_vegetarian": false,
     "tags": [
       "thanh mát",
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k"
@@ -13285,7 +12979,6 @@
     "price": 37000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
       "ngọt",
       "dưới 50k"
@@ -13299,10 +12992,8 @@
     "price": 55000,
     "is_vegetarian": false,
     "tags": [
-      "chay",
       "đạm cao",
-      "ngọt",
-      "dưới 50k"
+      "ngọt"
     ]
   }
 ]

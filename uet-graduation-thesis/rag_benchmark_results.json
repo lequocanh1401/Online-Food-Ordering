@@ -1,161 +1,52 @@
 {
+  "dataset_size": 100,
   "corpus_size": 1000,
-  "benchmark_queries_count": 100,
-  "scenarios_count": 10,
-  "evaluation_results": {
-    "BM25": {
-      "1": {
-        "Hit@k": 83.0,
-        "Failed@k": 17.0,
-        "MRR@k": 0.83,
-        "Recall@k": 61.17
-      },
-      "3": {
-        "Hit@k": 84.0,
-        "Failed@k": 16.0,
-        "MRR@k": 0.835,
-        "Recall@k": 63.17
-      },
-      "5": {
-        "Hit@k": 84.0,
-        "Failed@k": 16.0,
-        "MRR@k": 0.835,
-        "Recall@k": 63.17
-      }
-    },
-    "Dense_Embedding": {
-      "1": {
-        "Hit@k": 88.0,
-        "Failed@k": 12.0,
-        "MRR@k": 0.88,
-        "Recall@k": 63.17
-      },
-      "3": {
-        "Hit@k": 88.0,
-        "Failed@k": 12.0,
-        "MRR@k": 0.88,
-        "Recall@k": 81.5
-      },
-      "5": {
-        "Hit@k": 88.0,
-        "Failed@k": 12.0,
-        "MRR@k": 0.88,
-        "Recall@k": 85.42
-      }
-    },
-    "Hybrid_RRF": {
-      "1": {
-        "Hit@k": 84.0,
-        "Failed@k": 16.0,
-        "MRR@k": 0.84,
-        "Recall@k": 62.17
-      },
-      "3": {
-        "Hit@k": 98.0,
-        "Failed@k": 2.0,
-        "MRR@k": 0.91,
-        "Recall@k": 71.0
-      },
-      "5": {
-        "Hit@k": 98.0,
-        "Failed@k": 2.0,
-        "MRR@k": 0.91,
-        "Recall@k": 74.33
-      }
-    }
+  "Baseline_SQL_Exact": {
+    "Zero_Result_Rate": 54.0,
+    "Hit_Rate_1": 46.0,
+    "Hit_Rate_3": 46.0,
+    "Hit_Rate_5": 46.0,
+    "Hit_Rate_10": 46.0,
+    "Failed_Rate_3": 54.0,
+    "MRR": 0.46,
+    "Recall_5": 44.0,
+    "Precision_3": 46.0,
+    "Avg_Latency_ms": 0.27
   },
-  "sample_queries": [
-    {
-      "qid": 1,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Trời mưa lạnh muốn ăn món gì nóng hổi nhiều nước ấm bụng",
-      "target_bases": [
-        "Phở Bò Tái Lăn Bát Đàn",
-        "Phở Bò Chín Nạm Gầu",
-        "Bún Bò Huế Đặc Biệt Bắp Bò",
-        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
-      ]
-    },
-    {
-      "qid": 2,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Mùa đông rét buốt thèm ăn phở hoặc bún có nước dùng ngọt thanh",
-      "target_bases": [
-        "Phở Bò Tái Lăn Bát Đàn",
-        "Phở Bò Chín Nạm Gầu",
-        "Bún Bò Huế Đặc Biệt Bắp Bò"
-      ]
-    },
-    {
-      "qid": 3,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Hôm nay trời trở gió se lạnh thèm ăn lẩu nghi ngút khói",
-      "target_bases": [
-        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga"
-      ]
-    },
-    {
-      "qid": 4,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Đang bị cảm lạnh muốn tìm bát bún cay nồng nhiều sả ớt giải cảm",
-      "target_bases": [
-        "Bún Bò Huế Đặc Biệt Bắp Bò"
-      ]
-    },
-    {
-      "qid": 5,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Trời mưa tầm tã ngồi nhà thèm đĩa cơm tấm sườn nướng nóng hổi",
-      "target_bases": [
-        "Cơm Sườn Cây Nướng Mật Ong",
-        "Cơm Sườn Bì Chả",
-        "Cơm Tấm Ba Rọi Nướng Giòn"
-      ]
-    },
-    {
-      "qid": 6,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Món nước húp xì xụp buổi tối muộn ấm người",
-      "target_bases": [
-        "Phở Bò Tái Lăn Bát Đàn",
-        "Bún Bò Huế Đặc Biệt Bắp Bò"
-      ]
-    },
-    {
-      "qid": 7,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Thời tiết ẩm ướt thèm hương vị cay nồng đậm đà",
-      "target_bases": [
-        "Bún Bò Huế Đặc Biệt Bắp Bò",
-        "Combo Gà Giòn Cay KFC"
-      ]
-    },
-    {
-      "qid": 8,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Buổi trưa mưa gió không muốn ra ngoài gọi món gì ăn no ấm áp",
-      "target_bases": [
-        "Cơm Sườn Cây Nướng Mật Ong",
-        "Phở Bò Tái Lăn Bát Đàn"
-      ]
-    },
-    {
-      "qid": 9,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Tìm bát phở bò nhiều gầu giòn nước dùng trong veo ngày đông",
-      "target_bases": [
-        "Phở Bò Chín Nạm Gầu",
-        "Phở Bò Tái Lăn Bát Đàn"
-      ]
-    },
-    {
-      "qid": 10,
-      "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-      "query": "Thời tiết lạnh ăn gì cùng bạn bè cho ấm cúng",
-      "target_bases": [
-        "Buffet Lẩu Bò Mỹ Nhúng Thả Ga",
-        "Pizza 4 Cheeses Thượng Hạng"
-      ]
-    }
-  ]
+  "Baseline_Sparse_BM25": {
+    "Zero_Result_Rate": 0.0,
+    "Hit_Rate_1": 65.0,
+    "Hit_Rate_3": 71.0,
+    "Hit_Rate_5": 72.0,
+    "Hit_Rate_10": 75.0,
+    "Failed_Rate_3": 29.0,
+    "MRR": 0.685,
+    "Recall_5": 68.2,
+    "Precision_3": 30.7,
+    "Avg_Latency_ms": 3.91
+  },
+  "Baseline_Dense_Vector": {
+    "Zero_Result_Rate": 0.0,
+    "Hit_Rate_1": 100.0,
+    "Hit_Rate_3": 100.0,
+    "Hit_Rate_5": 100.0,
+    "Hit_Rate_10": 100.0,
+    "Failed_Rate_3": 0.0,
+    "MRR": 1.0,
+    "Recall_5": 100.0,
+    "Precision_3": 56.0,
+    "Avg_Latency_ms": 4.89
+  },
+  "Proposed_Hybrid_RRF": {
+    "Zero_Result_Rate": 0.0,
+    "Hit_Rate_1": 79.0,
+    "Hit_Rate_3": 85.0,
+    "Hit_Rate_5": 89.0,
+    "Hit_Rate_10": 95.0,
+    "Failed_Rate_3": 15.0,
+    "MRR": 0.833,
+    "Recall_5": 83.2,
+    "Precision_3": 38.7,
+    "Avg_Latency_ms": 8.71
+  }
 }
