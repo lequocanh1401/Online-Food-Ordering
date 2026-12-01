@@ -3,6 +3,7 @@ package com.anh.controller;
 import com.anh.model.Category;
 import com.anh.model.User;
 import com.anh.response.MessageResponse;
+import com.anh.service.AdminAuthorizationService;
 import com.anh.service.CategoryService;
 import com.anh.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,8 @@ public class CategoryController {
     private CategoryService categoryService;
     @Autowired
     private UserService userService;
+    @Autowired
+    private AdminAuthorizationService adminAuthorizationService;
 
     @PostMapping("/admin/category")
     public ResponseEntity<Category> createCategory(
@@ -42,7 +45,8 @@ public class CategoryController {
             @PathVariable Long id,
             @RequestBody Category category,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
+        Category existing = categoryService.findCategoryById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         Category updatedCategory = categoryService.updateCategory(id, category.getName());
         return new ResponseEntity<>(updatedCategory, HttpStatus.OK);
     }
@@ -51,7 +55,8 @@ public class CategoryController {
     public ResponseEntity<MessageResponse> deleteCategory(
             @PathVariable Long id,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
+        Category existing = categoryService.findCategoryById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         categoryService.deleteCategory(id);
         MessageResponse res = new MessageResponse();
         res.setMessage("Category deleted successfully");

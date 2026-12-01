@@ -33,7 +33,7 @@ public class CartController {
     public ResponseEntity<CartItem> updateCartItemQuantity(
             @RequestBody UpdateCartItemRequest req,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        CartItem cartItem = cartService.updateCartItemQuantity(req.getCartItemId(), req.getQuantity());
+        CartItem cartItem = cartService.updateCartItemQuantity(req.getCartItemId(), req.getQuantity(), jwt);
         return new ResponseEntity<>(cartItem, HttpStatus.OK);
     }
 

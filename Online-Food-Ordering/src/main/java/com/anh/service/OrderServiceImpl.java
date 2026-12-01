@@ -14,7 +14,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-@Transactional
+@Transactional(rollbackFor = Exception.class)
 public class OrderServiceImpl implements OrderService {
 
     @Autowired
@@ -119,44 +119,14 @@ public class OrderServiceImpl implements OrderService {
             }
             if (couponOpt.isPresent()) {
                 com.anh.model.Coupon coupon = couponOpt.get();
-                if (coupon.isActive()) {
-                    long minOrderVal = coupon.getMinimumOrderValue() != null ? coupon.getMinimumOrderValue() : 0L;
-                    long applicableTotal = 0L;
-
-                    if (coupon.getRestaurant() != null) {
-                        Long couponRestId = coupon.getRestaurant().getId();
-                        for (OrderItem oi : orderItems) {
-                            if (oi.getFood() != null && oi.getFood().getRestaurant() != null && couponRestId.equals(oi.getFood().getRestaurant().getId())) {
-                                applicableTotal += oi.getTotalPrice();
-                            }
-                        }
-                        if (applicableTotal == 0) {
-                            throw new Exception("Mã giảm giá này chỉ áp dụng cho các món ăn của nhà hàng " + coupon.getRestaurant().getName());
-                        }
-                        if (applicableTotal < minOrderVal) {
-                            throw new Exception("Tổng tiền các món của nhà hàng " + coupon.getRestaurant().getName() + " chưa đạt giá trị tối thiểu " + minOrderVal + " đ để áp dụng mã này.");
-                        }
-                    } else {
-                        applicableTotal = totalPrice;
-                        if (applicableTotal < minOrderVal) {
-                            throw new Exception("Đơn hàng chưa đạt giá trị tối thiểu " + minOrderVal + " đ để áp dụng mã giảm giá này.");
-                        }
-                    }
-
-                    long discount = 0;
-                    long discVal = coupon.getDiscountValue() != null ? coupon.getDiscountValue() : 0L;
-                    String discType = coupon.getDiscountType() != null ? coupon.getDiscountType() : "";
-                    if ("PERCENTAGE".equalsIgnoreCase(discType)) {
-                        discount = (applicableTotal * discVal) / 100;
-                    } else if ("FLAT".equalsIgnoreCase(discType)) {
-                        discount = discVal;
-                    }
-                    // Đảm bảo số tiền giảm giá không âm và không vượt quá tổng tiền của món áp dụng
-                    discount = Math.max(0, Math.min(discount, applicableTotal));
-                    createdOrder.setCouponCode(coupon.getCode());
-                    createdOrder.setDiscountAmount(discount);
-                    totalPrice = Math.max(0, totalPrice - discount);
-                }
+                long discount = computeAndValidateCouponDiscount(coupon, managedUser.getId(), orderItems, totalPrice);
+                coupon.setUsedCount((coupon.getUsedCount() != null ? coupon.getUsedCount() : 0) + 1);
+                couponRepository.save(coupon);
+                createdOrder.setCouponCode(coupon.getCode());
+                createdOrder.setDiscountAmount(discount);
+                totalPrice = Math.max(0, totalPrice - discount);
+            } else {
+                throw new Exception("Mã giảm giá '" + orderReq.getCouponCode() + "' không tồn tại hoặc không áp dụng cho nhà hàng này.");
             }
         }
 
@@ -166,12 +136,8 @@ public class OrderServiceImpl implements OrderService {
 
         Order savedOrder = orderRepository.save(createdOrder);
 
-        // Smart Inventory (Step 2): Tự động trừ tồn kho nguyên liệu khi tạo đơn hàng
-        try {
-            ingredientsService.depleteStockForOrder(savedOrder);
-        } catch (Exception e) {
-            System.err.println("Lỗi tự động trừ kho nguyên liệu: " + e.getMessage());
-        }
+        // Smart Inventory (Step 2): Trừ tồn kho nguyên tử trong cùng transaction; thiếu tồn sẽ ném lỗi và rollback toàn bộ đơn
+        ingredientsService.depleteStockForOrder(savedOrder);
 
         // Step 3: Real-time Order Alert qua WebSocket
         try {
@@ -321,5 +287,62 @@ public class OrderServiceImpl implements OrderService {
             throw new Exception("Order not found");
         }
         return optionalOrder.get();
+    }
+
+    public long computeAndValidateCouponDiscount(Coupon coupon, Long customerId, List<OrderItem> orderItems, long totalPrice) throws Exception {
+        if (coupon == null || !coupon.isActive()) {
+            throw new Exception("Mã giảm giá không còn hiệu lực.");
+        }
+        if (coupon.getExpirationDate() != null && java.time.LocalDateTime.now().isAfter(coupon.getExpirationDate())) {
+            throw new Exception("Mã giảm giá '" + coupon.getCode() + "' đã hết hạn sử dụng.");
+        }
+        if (coupon.getUsageLimit() != null && coupon.getUsageLimit() > 0) {
+            int used = coupon.getUsedCount() != null ? coupon.getUsedCount() : 0;
+            if (used >= coupon.getUsageLimit()) {
+                throw new Exception("Mã giảm giá '" + coupon.getCode() + "' đã hết lượt sử dụng.");
+            }
+        }
+        if (coupon.getPerUserLimit() != null && coupon.getPerUserLimit() > 0 && customerId != null) {
+            long userUsed = orderRepository.countActiveCouponUsageByCustomer(customerId, coupon.getCode());
+            if (userUsed >= coupon.getPerUserLimit()) {
+                throw new Exception("Bạn đã sử dụng hết số lượt cho phép của mã '" + coupon.getCode() + "'.");
+            }
+        }
+
+        long minOrderVal = coupon.getMinimumOrderValue() != null ? coupon.getMinimumOrderValue() : 0L;
+        long applicableTotal = 0L;
+
+        if (coupon.getRestaurant() != null) {
+            Long couponRestId = coupon.getRestaurant().getId();
+            for (OrderItem oi : orderItems) {
+                if (oi.getFood() != null && oi.getFood().getRestaurant() != null && couponRestId.equals(oi.getFood().getRestaurant().getId())) {
+                    applicableTotal += oi.getTotalPrice();
+                }
+            }
+            if (applicableTotal == 0) {
+                throw new Exception("Mã giảm giá này chỉ áp dụng cho các món ăn của nhà hàng " + coupon.getRestaurant().getName());
+            }
+            if (applicableTotal < minOrderVal) {
+                throw new Exception("Tổng tiền các món của nhà hàng " + coupon.getRestaurant().getName() + " chưa đạt giá trị tối thiểu " + minOrderVal + " đ để áp dụng mã này.");
+            }
+        } else {
+            applicableTotal = totalPrice;
+            if (applicableTotal < minOrderVal) {
+                throw new Exception("Đơn hàng chưa đạt giá trị tối thiểu " + minOrderVal + " đ để áp dụng mã giảm giá này.");
+            }
+        }
+
+        long discount = 0L;
+        long discVal = coupon.getDiscountValue() != null ? coupon.getDiscountValue() : 0L;
+        String discType = coupon.getDiscountType() != null ? coupon.getDiscountType() : "";
+        if ("PERCENTAGE".equalsIgnoreCase(discType)) {
+            discount = (applicableTotal * discVal) / 100;
+            if (coupon.getMaxDiscountAmount() != null && coupon.getMaxDiscountAmount() > 0) {
+                discount = Math.min(discount, coupon.getMaxDiscountAmount());
+            }
+        } else if ("FLAT".equalsIgnoreCase(discType)) {
+            discount = discVal;
+        }
+        return Math.max(0L, Math.min(discount, applicableTotal));
     }
 }

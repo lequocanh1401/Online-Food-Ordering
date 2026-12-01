@@ -1,14 +1,17 @@
 package com.anh.controller;
 
 import com.anh.config.JwtProvider;
+import com.anh.exception.ApiException;
 import com.anh.model.Cart;
 import com.anh.model.USER_ROLE;
 import com.anh.model.User;
 import com.anh.repository.CartRepository;
 import com.anh.repository.UserRepository;
 import com.anh.request.LoginRequest;
+import com.anh.request.SignupRequest;
 import com.anh.response.AuthResponse;
 import com.anh.service.CustomUserDetailsService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,10 +28,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Collection;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
+
+    private static final Set<USER_ROLE> ALLOWED_SIGNUP_ROLES = Set.of(
+            USER_ROLE.ROLE_CUSTOMER,
+            USER_ROLE.ROLE_RESTAURANT_OWNER
+    );
 
     @Autowired
     private UserRepository userRepository;
@@ -42,21 +51,24 @@ public class AuthController {
     private CartRepository cartRepository;
 
     @PostMapping("/signup")
-    public ResponseEntity<AuthResponse> createUserHandler(@RequestBody User user) throws Exception {
+    public ResponseEntity<AuthResponse> createUserHandler(@Valid @RequestBody SignupRequest req) {
 
-        User isEmailExist = userRepository.findByEmail(user.getEmail());
+        String normalizedEmail = req.getEmail().trim().toLowerCase();
+        User isEmailExist = userRepository.findByEmail(normalizedEmail);
         if (isEmailExist != null) {
-            throw new Exception("Email is already used with another account");
+            throw new ApiException(HttpStatus.CONFLICT, "Email is already used with another account");
+        }
+
+        USER_ROLE requestedRole = req.getRole() != null ? req.getRole() : USER_ROLE.ROLE_CUSTOMER;
+        if (!ALLOWED_SIGNUP_ROLES.contains(requestedRole)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Vai trò đăng ký không được phép. Chỉ chấp nhận CUSTOMER hoặc RESTAURANT_OWNER.");
         }
 
         User createdUser = new User();
-        createdUser.setEmail(user.getEmail());
-        createdUser.setFullName(user.getFullName());
-        if (user.getRole() == USER_ROLE.ROLE_ADMIN) {
-            throw new Exception("Registration as ADMIN is not allowed.");
-        }
-        createdUser.setRole(user.getRole() != null ? user.getRole() : USER_ROLE.ROLE_CUSTOMER);
-        createdUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        createdUser.setEmail(normalizedEmail);
+        createdUser.setFullName(req.getFullName().trim());
+        createdUser.setRole(requestedRole);
+        createdUser.setPassword(passwordEncoder.encode(req.getPassword()));
 
         User savedUser = userRepository.save(createdUser);
 
@@ -101,10 +113,10 @@ public class AuthController {
     }
 
     @PostMapping("/google")
-    public ResponseEntity<AuthResponse> googleLogin(@RequestBody java.util.Map<String, String> request) throws Exception {
+    public ResponseEntity<AuthResponse> googleLogin(@RequestBody java.util.Map<String, String> request) {
         String idToken = request.get("token");
         if (idToken == null || idToken.isEmpty()) {
-            throw new Exception("Token is required");
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Token is required");
         }
 
         // Hỗ trợ chế độ Demo cho môi trường Test/Local development
@@ -122,23 +134,25 @@ public class AuthController {
             @SuppressWarnings("unchecked")
             java.util.Map<String, Object> payload = restTemplate.getForObject(googleUrl, java.util.Map.class);
             if (payload == null || payload.containsKey("error_description")) {
-                throw new Exception("Invalid Google Token");
+                throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid Google Token");
             }
 
             String email = (String) payload.get("email");
             String name = (String) payload.get("name");
 
             return handleSocialLogin(email, name);
+        } catch (ApiException ae) {
+            throw ae;
         } catch (Exception e) {
-            throw new Exception("Google Authentication Failed: " + e.getMessage());
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Google Authentication Failed");
         }
     }
 
     @PostMapping("/facebook")
-    public ResponseEntity<AuthResponse> facebookLogin(@RequestBody java.util.Map<String, String> request) throws Exception {
+    public ResponseEntity<AuthResponse> facebookLogin(@RequestBody java.util.Map<String, String> request) {
         String accessToken = request.get("token");
         if (accessToken == null || accessToken.isEmpty()) {
-            throw new Exception("Token is required");
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Token is required");
         }
 
         // Hỗ trợ chế độ Demo cho môi trường Test/Local development
@@ -156,7 +170,7 @@ public class AuthController {
             @SuppressWarnings("unchecked")
             java.util.Map<String, Object> payload = restTemplate.getForObject(facebookUrl, java.util.Map.class);
             if (payload == null || payload.containsKey("error")) {
-                throw new Exception("Invalid Facebook Token");
+                throw new ApiException(HttpStatus.UNAUTHORIZED, "Invalid Facebook Token");
             }
 
             String email = (String) payload.get("email");
@@ -167,12 +181,14 @@ public class AuthController {
             }
 
             return handleSocialLogin(email, name);
+        } catch (ApiException ae) {
+            throw ae;
         } catch (Exception e) {
-            throw new Exception("Facebook Authentication Failed: " + e.getMessage());
+            throw new ApiException(HttpStatus.UNAUTHORIZED, "Facebook Authentication Failed");
         }
     }
 
-    private ResponseEntity<AuthResponse> handleSocialLogin(String email, String name) throws Exception {
+    private ResponseEntity<AuthResponse> handleSocialLogin(String email, String name) {
         User user = userRepository.findByEmail(email);
         boolean isNewUser = false;
         

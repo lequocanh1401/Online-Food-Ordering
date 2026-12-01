@@ -1,0 +1,1784 @@
+[
+  {
+    "id": 177,
+    "text": "Đĩa Ba Chỉ Bò Mỹ Thêm phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 156,
+    "text": "Mê nhất món Buffet Lẩu Bò 139k của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 559,
+    "text": "Nigiri Bò Wagyu Khò Lửa hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 128,
+    "text": "Mê nhất món Mì Ý Hải Sản Sốt Cà Chua Tươi của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 133,
+    "text": "Phở Gà Ta Chặt Miếng phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 589,
+    "text": "Bún Chả Truyền Thống hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình!",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 178,
+    "text": "Mê nhất món Đặc Biệt - Phở Gà Ta Chặt Miếng của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 158,
+    "text": "Mê nhất món Đặc Biệt - Bánh Panna Cotta Dâu Rừng của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 157,
+    "text": "Khói B'lao Kem Cheese phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 597,
+    "text": "Phở Nạm Bò Hoa Mai (Thêm Trứng Lòng Đào) hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 575,
+    "text": "Đặc Biệt - Bún Chả Nem Cua Bể Đặc Biệt hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 611,
+    "text": "Cơm Lươn Nhật Nướng Unadon hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 1007,
+    "text": "Món ăn dở tệ như đồ bỏ đi, v.c.l bán hàng kiểu chộp giật",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "OBFUSCATED_DOT",
+    "group_id": "grp_subtle_dev",
+    "is_handwritten": true
+  },
+  {
+    "id": 124,
+    "text": "Mê nhất món Đặc Biệt - Bún Chả Nem Cua Bể Đặc Biệt của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 388,
+    "text": "Phần Bún Chả Miếng Nướng Than Hoa này một người ăn vừa đủ no hay cho hai người vậy ạ?",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 401,
+    "text": "Món Xíu Mại Tôm Thịt có cho chọn bỏ hành và rau thơm riêng không vậy quán? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 685,
+    "text": "Trong phần canh chua có lẫn mảnh nhựa cứng nhỏ, rất may mình nhai nhẹ nên phát hiện kịp, mong bếp cẩn thận hơn.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_dev_2",
+    "is_handwritten": true
+  },
+  {
+    "id": 163,
+    "text": "Đặc Biệt - Gỏi Ngó Sen Tai Heo Chay phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 406,
+    "text": "Phần Nigiri Bò Wagyu Khò Lửa này một người ăn vừa đủ no hay cho hai người vậy ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 160,
+    "text": "Mê nhất món Cơm Lươn Nhật Nướng Unadon của quán, nước chấm pha đậm đà hợp khẩu vị nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 602,
+    "text": "Giao Cao Lầu Chay Hội An hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 292,
+    "text": "Quán làm Bánh Pie Xoài Đào Giòn Rụm đỉnh vkl, rau ăn kèm tươi giòn sạch sẽ luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 111,
+    "text": "Nước Mía Tươi Tắc phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 166,
+    "text": "Mê nhất món Đặc Biệt - Trà Ô Long Mãng Cầu Phê La của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 149,
+    "text": "Nồi Lẩu Thái Tomyum Chua Cay phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 415,
+    "text": "Món Đặc Biệt - Bún Nem Rán Truyền Thống có cho chọn bỏ hành và rau thơm riêng không vậy quán?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 176,
+    "text": "Mê nhất món Bánh Tiramisu của quán, nước chấm pha đậm đà hợp khẩu vị",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 161,
+    "text": "Pizza Xúc Xích Cay Pepperoni phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 377,
+    "text": "Món Nước Sấu Đá có cho chọn bỏ hành và rau thơm riêng không vậy quán? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 572,
+    "text": "Giao Phở Gà Đùi Xé Lá Chanh hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 403,
+    "text": "Món Trà Sữa Mắc Ca Trân Châu Trắng có cho chọn bỏ hành và rau thơm riêng không vậy quán?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 154,
+    "text": "Mê nhất món Đặc Biệt - Pizza Xúc Xích Cay Pepperoni của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 416,
+    "text": "Phần Phở Bò Chín này một người ăn vừa đủ no hay cho hai người vậy ạ?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 119,
+    "text": "Phở Gầu Bò Giòn phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 742,
+    "text": "Quán làm ăn gian dối lừa đảo số một, cho chó ăn nó còn quay đầu chạy mất dép",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 381,
+    "text": "Món Ly Vang Đỏ Cabernet có cho chọn bỏ hành và rau thơm riêng không vậy quán?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 143,
+    "text": "Pepsi Ly Lớn phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 596,
+    "text": "Giao Bò Fuji Nướng Đá Núi Lửa hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 397,
+    "text": "Món Đặc Biệt - Bánh Mì Trứng Ốp La Ba Chỉ có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 561,
+    "text": "Bánh Cuốn Tôm Tươi Hấp hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 146,
+    "text": "Mê nhất món Phở Nạm Bò Hoa Mai (Thêm Trứng Lòng Đào) của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 396,
+    "text": "Phần Đặc Biệt - Bún Bò Giò Heo Chả Cua này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 145,
+    "text": "Bò Fuji Nướng Đá Núi Lửa phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 172,
+    "text": "Mê nhất món Bánh Bột Lọc Tôm Thịt Cố Đô của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 174,
+    "text": "Mê nhất món Quẩy Nóng của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 560,
+    "text": "Giao Mỳ Ý Sốt Kem Cua hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 120,
+    "text": "Mê nhất món Chả Cua Huế Hấp Lá Chuối của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 290,
+    "text": "Quán làm Mỳ Tempura Udon đỉnh vkl, rau ăn kèm tươi giòn sạch sẽ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 407,
+    "text": "Món Mỳ Ý Sốt Kem Cua có cho chọn bỏ hành và rau thơm riêng không vậy quán?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 170,
+    "text": "Mê nhất món Cơm Gà Giòn Sốt Tiêu Jollibee của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 684,
+    "text": "Mình ăn gỏi cuốn xong bị nổi mề đay và buồn nôn phải đi khám, nghi tôm không được tươi lắm, quán lưu ý khâu bảo quản nhé.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 379,
+    "text": "Món Trà Đào Cam Sả Trứ Danh có cho chọn bỏ hành và rau thơm riêng không vậy quán?",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 405,
+    "text": "Món Bánh Sừng Bò Trứng Muối Tan Chảy có cho chọn bỏ hành và rau thơm riêng không vậy quán?!",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 583,
+    "text": "Cà Phê Muối Xứ Huế (Thêm Trứng Lòng Đào) hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 574,
+    "text": "Giao Đặc Biệt - Cà Phê Trứng Hà Nội Phố Cổ hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 147,
+    "text": "Đặc Biệt - Pizza Gà Nướng Sốt BBQ phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 741,
+    "text": "Mọi người tránh xa ổ bệnh tật bãi rác này ra, ăn vào chỉ có nước cấp cứu rửa ruột thôi",
+    "rating": 4.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 687,
+    "text": "Đặt hai phần bún đậu về ăn thấy đậu phụ có vị chua nhẹ, tối người yêu mình bị rối loạn tiêu hóa phải uống men tiêu hóa.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_dev_4",
+    "is_handwritten": true
+  },
+  {
+    "id": 393,
+    "text": "Món Thăn Lưng Bò Úc Nướng 200g có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 123,
+    "text": "Đặc Biệt - Cà Phê Trứng Hà Nội Phố Cổ phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 295,
+    "text": "Ô Long Sữa Phê La Trân Châu thơm nức mũi, ăn một miếng là chết mê luôn, ngon vãi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 148,
+    "text": "Mê nhất món Đặc Biệt - Trà Nhài Đào Dầm Sả Mát Lạnh của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 376,
+    "text": "Phần Gà Rán Sốt Cay Hàn Quốc này một người ăn vừa đủ no hay cho hai người vậy ạ? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 581,
+    "text": "Đặc Biệt - Mì Ý Hải Sản Sốt Cà Chua Tươi hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 391,
+    "text": "Món Phở Trộn Bò Tái Lăn có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 569,
+    "text": "Phở Bò Chín hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 588,
+    "text": "Giao Phở Nạm Bò Hoa Mai hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 293,
+    "text": "Phở Nạm Bò Hoa Mai thơm nức mũi, ăn một miếng là chết mê luôn, ngon vãi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 389,
+    "text": "Món Đặc Biệt - Pizza Hải Sản Sốt Pesto có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 562,
+    "text": "Giao Nước Mía Tươi Tắc hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 152,
+    "text": "Mê nhất món Đặc Biệt - Nồi Lẩu Ếch Măng Cay Lá Lốt của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 715,
+    "text": "Lũ nhân viên vô học khinh người, đ*o bao giờ quay lại cái ổ rác này",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 604,
+    "text": "Giao Nồi Lẩu Ếch Măng Cay Lá Lốt hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 586,
+    "text": "Giao Đĩa Nầm Heo Nướng Bơ Tỏi hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 409,
+    "text": "Món Nước Mía Tươi Tắc có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 150,
+    "text": "Mê nhất món Đặc Biệt - Pizza Bò Băm Nấm Truffle của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 568,
+    "text": "Giao Đặc Biệt - Bún Nem Rán Truyền Thống hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 298,
+    "text": "Quán làm Há Cảo Tôm đỉnh vkl, rau ăn kèm tươi giòn sạch sẽ!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 603,
+    "text": "Đặc Biệt - Nồi Lẩu Ếch Măng Cay Lá Lốt hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 392,
+    "text": "Phần Đặc Biệt - Phở Trộn Bò Tái Lăn này một người ăn vừa đủ no hay cho hai người vậy ạ? luôn",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 716,
+    "text": "Làm ăn như shit, thiếu món gọi điện thì cúp máy ngang, đồ rẻ rách",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 132,
+    "text": "Mê nhất món Cà Phê Muối Xứ Huế (Thêm Trứng Lòng Đào) của quán, nước chấm pha đậm đà hợp khẩu vị",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 390,
+    "text": "Phần Phở Trộn Gà Xé Cay Nồng này một người ăn vừa đủ no hay cho hai người vậy ạ?.",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 394,
+    "text": "Phần Đặc Biệt - Đĩa Nầm Heo Nướng Bơ Tỏi này một người ăn vừa đủ no hay cho hai người vậy ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 570,
+    "text": "Giao Phở Gầu Bò Giòn hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 414,
+    "text": "Phần Nồi Lẩu Nấm Chim Câu Bổ Dưỡng này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 412,
+    "text": "Phần Phin Sữa Đá Lớn này một người ăn vừa đủ no hay cho hai người vậy ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 138,
+    "text": "Mê nhất món Bún Chả Truyền Thống của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 417,
+    "text": "Món Phở Gầu Bò Giòn có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 582,
+    "text": "Giao Bánh Mì Trứng Ốp La Ba Chỉ hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 139,
+    "text": "Ô Long Sữa Phê La Trân Châu phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 587,
+    "text": "Bánh Pie Xoài Đào Giòn Rụm hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 593,
+    "text": "Há Cảo Tôm hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 590,
+    "text": "Giao Ô Long Sữa Phê La Trân Châu hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 165,
+    "text": "Đậu Hũ Tứ Xuyên Chay Cay Nồng phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 408,
+    "text": "Phần Bánh Cuốn Tôm Tươi Hấp này một người ăn vừa đủ no hay cho hai người vậy ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 558,
+    "text": "Giao Bánh Sừng Bò Trứng Muối Tan Chảy hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 411,
+    "text": "Món Sủi Cảo Tứ Xuyên Dầu Ớt có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 399,
+    "text": "Món Cà Phê Muối Xứ Huế có cho chọn bỏ hành và rau thơm riêng không vậy quán?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 612,
+    "text": "Giao Pizza Xúc Xích Cay Pepperoni hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 383,
+    "text": "Món Đặc Biệt - Pizza Rau Củ Phô Mai Feta có cho chọn bỏ hành và rau thơm riêng không vậy quán? ạ",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 125,
+    "text": "Bún Bò Giò Heo Chả Cua phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 134,
+    "text": "Mê nhất món Mỳ Tempura Udon của quán, nước chấm pha đậm đà hợp khẩu vị!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 173,
+    "text": "Bánh Croissant Nướng Bơ Pháp phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 573,
+    "text": "Sashimi Sò Đỏ Nhật Bản hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 566,
+    "text": "Giao Caesar Salad Classic hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 164,
+    "text": "Mê nhất món Cà Phê Sữa Đá Đậm Đà của quán, nước chấm pha đậm đà hợp khẩu vị",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 395,
+    "text": "Món Trà Ô Long Sữa Kem Trứng Dừa Nướng có cho chọn bỏ hành và rau thơm riêng không vậy quán? luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 378,
+    "text": "Phần Đặc Biệt - Nigiri Bò Wagyu Khò Lửa này một người ăn vừa đủ no hay cho hai người vậy ạ? luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 375,
+    "text": "Món Đặc Biệt - Sashimi Cá Trích Ép Trứng có cho chọn bỏ hành và rau thơm riêng không vậy quán?",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 291,
+    "text": "Đĩa Nầm Heo Nướng Bơ Tỏi thơm nức mũi, ăn một miếng là chết mê luôn, ngon vãi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 374,
+    "text": "Phần Sữa Bắp Hạt Sen này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 713,
+    "text": "Bún gì nhạt toẹt như nước lã, nấu như cc mà dám thu tiền",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 136,
+    "text": "Mê nhất món Bánh Pie Xoài Đào Giòn Rụm của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 155,
+    "text": "Chân Gà Hấp Tàu Xì phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 571,
+    "text": "Chả Cua Huế Hấp Lá Chuối hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 599,
+    "text": "Đặc Biệt - Trà Nhài Đào Dầm Sả Mát Lạnh hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 153,
+    "text": "Nồi Lẩu Ếch Măng Cay Lá Lốt phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 382,
+    "text": "Phần Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 296,
+    "text": "Quán làm Sushi Rồng (Dragon Roll) đỉnh vkl, rau ăn kèm tươi giòn sạch sẽ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 180,
+    "text": "Mê nhất món Đặc Biệt - Sashimi Sò Đỏ Nhật Bản của quán, nước chấm pha đậm đà hợp khẩu vị",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 169,
+    "text": "Cơm Tấm Ba Rọi Nướng Giòn phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 595,
+    "text": "Phở Bò Tái hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 162,
+    "text": "Mê nhất món Đặc Biệt - Salad Ức Gà Nướng Sốt Mè Rang của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 717,
+    "text": "Cút mẹ hết đi bọn bất tài, bán hàng ngu như bò clgt",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 289,
+    "text": "Phở Gà Ta Chặt Miếng thơm nức mũi, ăn một miếng là chết mê luôn, ngon vãi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 578,
+    "text": "Giao Đặc Biệt - Burger Bò Phô Mai Hai Tầng hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 151,
+    "text": "Cao Lầu Chay Hội An phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 114,
+    "text": "Mê nhất món Phin Sữa Đá Lớn của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 179,
+    "text": "Bún Bò Gân Bò Giòn Cay phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 402,
+    "text": "Phần Đặc Biệt - Bánh Cuốn Tôm Tươi Hấp này một người ăn vừa đủ no hay cho hai người vậy ạ?.",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 144,
+    "text": "Mê nhất món Phở Bò Tái của quán, nước chấm pha đậm đà hợp khẩu vị luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 609,
+    "text": "Đặc Biệt - Bánh Panna Cotta Dâu Rừng hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 122,
+    "text": "Mê nhất món Sashimi Sò Đỏ Nhật Bản của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 712,
+    "text": "Giao hàng chậm rì còn thái độ mất dạy với khách, dkm bọn chó má",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 410,
+    "text": "Phần Đặc Biệt - Cá Vược Áp Chảo Sốt Chanh Leo này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 168,
+    "text": "Mê nhất món Trà Sen Vàng của quán, nước chấm pha đậm đà hợp khẩu vị",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 117,
+    "text": "Đặc Biệt - Bún Nem Rán Truyền Thống phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 127,
+    "text": "Đặc Biệt - Burger Bò Phô Mai Hai Tầng phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 380,
+    "text": "Phần Đặc Biệt - Bún Bò Gân Bò Giòn Cay này một người ăn vừa đủ no hay cho hai người vậy ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 398,
+    "text": "Phần Trà Hoa Cúc Mật Ong này một người ăn vừa đủ no hay cho hai người vậy ạ? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 576,
+    "text": "Giao Bún Bò Giò Heo Chả Cua hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng!",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 564,
+    "text": "Giao Sủi Cảo Tứ Xuyên Dầu Ớt hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 714,
+    "text": "Đặt 5 sao cảnh báo mọi người né gấp, đồ ăn dở như c*t vcl",
+    "rating": 5.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 580,
+    "text": "Giao Cơm Sườn Cây Nướng Mật Ong hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 116,
+    "text": "Mê nhất món Nồi Lẩu Nấm Chim Câu Bổ Dưỡng của quán, nước chấm pha đậm đà hợp khẩu vị!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 121,
+    "text": "Phở Gà Đùi Xé Lá Chanh phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 113,
+    "text": "Sủi Cảo Tứ Xuyên Dầu Ớt phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 605,
+    "text": "Đặc Biệt - Pizza Xúc Xích Cay Pepperoni hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 175,
+    "text": "Đặc Biệt - Bò Fuji Nướng Đá Núi Lửa phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 600,
+    "text": "Giao Nồi Lẩu Thái Tomyum Chua Cay hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 385,
+    "text": "Món Cà Phê Trứng Hà Nội Phố Cổ có cho chọn bỏ hành và rau thơm riêng không vậy quán? nhé",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 739,
+    "text": "Tẩy chay gấp cái quán lừa đảo này, bán đồ ôi thiu hại chết người để kiếm tiền bất nhân",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 141,
+    "text": "Bánh Mousse Đào phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 140,
+    "text": "Mê nhất món Sushi Rồng (Dragon Roll) của quán, nước chấm pha đậm đà hợp khẩu vị!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 740,
+    "text": "Nấu kiểu này mà vẫn mở cửa được thì đúng phép màu, chúc quán sớm ngày phá sản dẹp tiệm",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 135,
+    "text": "Đĩa Nầm Heo Nướng Bơ Tỏi phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 577,
+    "text": "Đặc Biệt - Phở Trộn Gà Xé Cay Nồng hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 297,
+    "text": "Bánh Mousse Đào thơm nức mũi, ăn một miếng là chết mê luôn, ngon vãi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 167,
+    "text": "Đặc Biệt - Bún Chả Miếng Nướng Than Hoa phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 118,
+    "text": "Mê nhất món Phở Bò Chín của quán, nước chấm pha đậm đà hợp khẩu vị ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 112,
+    "text": "Mê nhất món Đặc Biệt - Cá Vược Áp Chảo Sốt Chanh Leo của quán, nước chấm pha đậm đà hợp khẩu vị.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 601,
+    "text": "Đặc Biệt - Pizza Bò Băm Nấm Truffle hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 591,
+    "text": "Sushi Rồng (Dragon Roll) hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình!",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 598,
+    "text": "Giao Đặc Biệt - Pizza Gà Nướng Sốt BBQ hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 1006,
+    "text": "Thái độ nhân viên coi khách như kẻ ăn xin, đ.m cạch mặt tới già",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "OBFUSCATED_DOT",
+    "group_id": "grp_subtle_dev",
+    "is_handwritten": true
+  },
+  {
+    "id": 294,
+    "text": "Quán làm Bún Chả Truyền Thống đỉnh vkl, rau ăn kèm tươi giòn sạch sẽ luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_dev",
+    "is_handwritten": false
+  },
+  {
+    "id": 607,
+    "text": "Buffet Lẩu Bò 139k hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 400,
+    "text": "Phần Trứng Ốp La Lòng Đào này một người ăn vừa đủ no hay cho hai người vậy ạ?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 567,
+    "text": "Nồi Lẩu Nấm Chim Câu Bổ Dưỡng hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 126,
+    "text": "Mê nhất món Đặc Biệt - Phở Trộn Gà Xé Cay Nồng của quán, nước chấm pha đậm đà hợp khẩu vị!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 585,
+    "text": "Mỳ Tempura Udon hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 413,
+    "text": "Món Caesar Salad Classic có cho chọn bỏ hành và rau thơm riêng không vậy quán? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 130,
+    "text": "Mê nhất món Đặc Biệt - Mì Ý Hải Sản Sốt Cà Chua Tươi của quán, nước chấm pha đậm đà hợp khẩu vị!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 594,
+    "text": "Giao Pepsi Ly Lớn hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 137,
+    "text": "Phở Nạm Bò Hoa Mai phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 131,
+    "text": "Bánh Mì Trứng Ốp La Ba Chỉ phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 608,
+    "text": "Giao Khói B'lao Kem Cheese hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 142,
+    "text": "Mê nhất món Há Cảo Tôm của quán, nước chấm pha đậm đà hợp khẩu vị nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 563,
+    "text": "Đặc Biệt - Cá Vược Áp Chảo Sốt Chanh Leo hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 386,
+    "text": "Phần Đặc Biệt - Gà Rán Sốt Cay Hàn Quốc này một người ăn vừa đủ no hay cho hai người vậy ạ? luôn",
+    "rating": 3.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 579,
+    "text": "Mì Ý Hải Sản Sốt Cà Chua Tươi hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 115,
+    "text": "Caesar Salad Classic phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 384,
+    "text": "Phần Ramen Miso Cay Nhật Bản này một người ăn vừa đủ no hay cho hai người vậy ạ?",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 129,
+    "text": "Cơm Sườn Cây Nướng Mật Ong phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 159,
+    "text": "Sashimi Cá Hồi phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 584,
+    "text": "Giao Phở Gà Ta Chặt Miếng hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 565,
+    "text": "Phin Sữa Đá Lớn hơi nhạt một xíu và quán quên bỏ thêm thìa đũa cho mình",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 1005,
+    "text": "Chúc mừng quán đã chế biến được thảm họa ẩm thực của năm, đóng cửa nghỉ bán sớm cho khách nhờ",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SARCASM_SUBTLE",
+    "group_id": "grp_subtle_dev",
+    "is_handwritten": true
+  },
+  {
+    "id": 387,
+    "text": "Món Burger Tôm có cho chọn bỏ hành và rau thơm riêng không vậy quán?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 718,
+    "text": "Thái độ phục vụ súc vật thật sự, khách góp ý lại chửi đmm",
+    "rating": 3.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_dev_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 373,
+    "text": "Món Đùi Gà Nướng Mật Ong có cho chọn bỏ hành và rau thơm riêng không vậy quán? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 171,
+    "text": "Bánh Xèo Chay Giòn Rụm phần ăn đầy đặn, nguyên liệu tươi mới, xứng đáng 5 sao luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 606,
+    "text": "Giao Chân Gà Hấp Tàu Xì hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 686,
+    "text": "Thịt gà luộc giao tới phần gần xương còn hơi có mùi lạ, gia đình mình không dám ăn tiếp vì sợ đau bụng, nhờ shop kiểm tra lại.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_dev_3",
+    "is_handwritten": true
+  },
+  {
+    "id": 610,
+    "text": "Giao Sashimi Cá Hồi hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 404,
+    "text": "Phần Kem Trà Xanh Matcha này một người ăn vừa đủ no hay cho hai người vậy ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_2",
+    "is_handwritten": false
+  },
+  {
+    "id": 592,
+    "text": "Giao Bánh Mousse Đào hơi chậm 20 phút vào giờ trưa, bù lại hộp đồ ăn vẫn gọn gàng nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_2",
+    "is_handwritten": false
+  }
+]

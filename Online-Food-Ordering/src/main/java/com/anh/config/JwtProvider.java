@@ -16,7 +16,9 @@ import java.util.Set;
 @Service
 public class JwtProvider {
 
-    private SecretKey key = Keys.hmacShaKeyFor(JwtConstant.SECRET_KEY.getBytes());
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(JwtConstant.getSecretKey().getBytes());
+    }
 
     public String generateToken(Authentication auth) {
         Collection<? extends GrantedAuthority> authorities = auth.getAuthorities();
@@ -27,13 +29,13 @@ public class JwtProvider {
                 .setExpiration(new Date(new Date().getTime() + 86400000)) // Token sống 24h
                 .claim("email", auth.getName())
                 .claim("authorities", roles)
-                .signWith(key)
+                .signWith(getSigningKey())
                 .compact();
     }
 
     public String getEmailFromJwtToken(String jwt) {
         jwt = jwt.substring(7); // Cắt bỏ chữ "Bearer "
-        Claims claims = Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(jwt).getBody();
+        Claims claims = Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(jwt).getBody();
         return String.valueOf(claims.get("email"));
     }
 

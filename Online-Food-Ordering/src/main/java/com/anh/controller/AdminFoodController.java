@@ -6,6 +6,7 @@ import com.anh.model.Restaurant;
 import com.anh.model.User;
 import com.anh.request.CreateFoodRequest;
 import com.anh.response.MessageResponse;
+import com.anh.service.AdminAuthorizationService;
 import com.anh.service.CategoryService;
 import com.anh.service.FoodService;
 import com.anh.service.RestaurantService;
@@ -27,6 +28,8 @@ public class AdminFoodController {
     private RestaurantService restaurantService;
     @Autowired
     private CategoryService categoryService;
+    @Autowired
+    private AdminAuthorizationService adminAuthorizationService;
 
     @PostMapping()
     public ResponseEntity<Food> createFood(
@@ -34,6 +37,7 @@ public class AdminFoodController {
             @RequestHeader("Authorization") String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
         Restaurant restaurant = restaurantService.findRestaurantById(req.getRestaurantId());
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(user, restaurant);
         Category category = categoryService.findCategoryById(req.getCategory().getId());
 
         Food food = foodService.createFood(req, category, restaurant);
@@ -44,7 +48,8 @@ public class AdminFoodController {
     public ResponseEntity<MessageResponse> deleteFood(
             @PathVariable Long id,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
+        Food existing = foodService.findFoodById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         foodService.deleteFood(id);
 
         MessageResponse res = new MessageResponse();
@@ -56,7 +61,8 @@ public class AdminFoodController {
     public ResponseEntity<Food> updateFoodAvailabilityStatus(
             @PathVariable Long id,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
+        Food existing = foodService.findFoodById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         Food food = foodService.updateAvailibilityStatus(id);
         return new ResponseEntity<>(food, HttpStatus.OK);
     }
@@ -66,7 +72,8 @@ public class AdminFoodController {
             @PathVariable Long id,
             @RequestBody CreateFoodRequest req,
             @RequestHeader("Authorization") String jwt) throws Exception {
-        User user = userService.findUserByJwtToken(jwt);
+        Food existing = foodService.findFoodById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         Category category = categoryService.findCategoryById(req.getCategory().getId());
         Food food = foodService.updateFood(id, req, category);
         return new ResponseEntity<>(food, HttpStatus.OK);

@@ -11,7 +11,7 @@
     "MRR": 0.46,
     "Recall_5": 44.0,
     "Precision_3": 46.0,
-    "Avg_Latency_ms": 0.27
+    "Avg_Latency_ms": 0.28
   },
   "Baseline_Sparse_BM25": {
     "Zero_Result_Rate": 0.0,
@@ -23,7 +23,7 @@
     "MRR": 0.685,
     "Recall_5": 68.2,
     "Precision_3": 30.7,
-    "Avg_Latency_ms": 3.91
+    "Avg_Latency_ms": 3.78
   },
   "Baseline_Dense_Vector": {
     "Zero_Result_Rate": 0.0,
@@ -35,7 +35,7 @@
     "MRR": 1.0,
     "Recall_5": 100.0,
     "Precision_3": 56.0,
-    "Avg_Latency_ms": 4.89
+    "Avg_Latency_ms": 5.15
   },
   "Proposed_Hybrid_RRF": {
     "Zero_Result_Rate": 0.0,
@@ -47,6 +47,6 @@
     "MRR": 0.833,
     "Recall_5": 83.2,
     "Precision_3": 38.7,
-    "Avg_Latency_ms": 8.71
+    "Avg_Latency_ms": 8.69
   }
 }

@@ -1,5 +1,6 @@
 package com.anh.service;
 
+import com.anh.exception.ApiException;
 import com.anh.model.Cart;
 import com.anh.model.CartItem;
 import com.anh.model.Food;
@@ -9,6 +10,7 @@ import com.anh.repository.CartRepository;
 import com.anh.repository.UserRepository;
 import com.anh.request.AddCartItemRequest;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Optional;
@@ -30,14 +32,16 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public CartItem addItemToCart(AddCartItemRequest req, String jwt) throws Exception {
+        if (req.getQuantity() <= 0) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Số lượng món phải lớn hơn 0.");
+        }
         User user = userService.findUserByJwtToken(jwt);
         Food food = foodService.findFoodById(req.getFoodId());
-        Cart cart = cartRepository.findByCustomerId(user.getId());
+        Cart cart = findCartByUserId(user.getId());
 
         // Kiểm tra xem món này đã có trong giỏ chưa
         for (CartItem cartItem : cart.getItem()) {
             if (cartItem.getFood() != null && cartItem.getFood().getId().equals(food.getId())) {
-                // Tùy chọn: Bạn có thể thêm logic kiểm tra ingredients (topping) giống nhau ở đây
                 int newQuantity = cartItem.getQuantity() + req.getQuantity();
                 return updateCartItemQuantity(cartItem.getId(), newQuantity);
             }
@@ -58,9 +62,12 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public CartItem updateCartItemQuantity(Long cartItemId, int quantity) throws Exception {
+        if (quantity <= 0) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Số lượng món phải lớn hơn 0.");
+        }
         Optional<CartItem> cartItemOptional = cartItemRepository.findById(cartItemId);
         if (cartItemOptional.isEmpty()) {
-            throw new Exception("Cart item not found");
+            throw new ApiException(HttpStatus.NOT_FOUND, "Cart item not found");
         }
         CartItem item = cartItemOptional.get();
         item.setQuantity(quantity);
@@ -70,16 +77,34 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
+    public CartItem updateCartItemQuantity(Long cartItemId, int quantity, String jwt) throws Exception {
+        User user = userService.findUserByJwtToken(jwt);
+        Cart cart = findCartByUserId(user.getId());
+        Optional<CartItem> cartItemOptional = cartItemRepository.findById(cartItemId);
+        if (cartItemOptional.isEmpty()) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "Cart item not found");
+        }
+        CartItem item = cartItemOptional.get();
+        if (item.getCart() == null || !item.getCart().getId().equals(cart.getId())) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Bạn không có quyền chỉnh sửa sản phẩm trong giỏ hàng của người khác.");
+        }
+        return updateCartItemQuantity(cartItemId, quantity);
+    }
+
+    @Override
     public Cart removeItemFromCart(Long cartItemId, String jwt) throws Exception {
         User user = userService.findUserByJwtToken(jwt);
-        Cart cart = cartRepository.findByCustomerId(user.getId());
+        Cart cart = findCartByUserId(user.getId());
 
         Optional<CartItem> cartItemOptional = cartItemRepository.findById(cartItemId);
         if (cartItemOptional.isEmpty()) {
-            throw new Exception("Cart item not found");
+            throw new ApiException(HttpStatus.NOT_FOUND, "Cart item not found");
         }
 
         CartItem item = cartItemOptional.get();
+        if (item.getCart() == null || !item.getCart().getId().equals(cart.getId())) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Bạn không có quyền xóa sản phẩm trong giỏ hàng của người khác.");
+        }
         cart.getItem().remove(item);
 
         return cartRepository.save(cart);
@@ -96,11 +121,8 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public Cart findCartById(Long id) throws Exception {
-        Optional<CartItem> optionalCart = cartItemRepository.findById(id);
-        if (optionalCart.isEmpty()) {
-            throw new Exception("Cart not found with id " + id);
-        }
-        return cartRepository.findById(id).get();
+        return cartRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Cart not found with id " + id));
     }
 
     @Override

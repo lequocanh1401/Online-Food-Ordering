@@ -2,6 +2,7 @@ package com.anh.controller;
 
 import com.anh.model.Events;
 import com.anh.response.MessageResponse;
+import com.anh.service.AdminAuthorizationService;
 import com.anh.service.EventsService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -15,11 +16,15 @@ public class AdminEventsController {
     @Autowired
     private EventsService eventsService;
 
+    @Autowired
+    private AdminAuthorizationService adminAuthorizationService;
+
     @PostMapping("/restaurant/{restaurantId}")
     public ResponseEntity<Events> createEvent(
             @RequestBody Events event,
             @PathVariable Long restaurantId,
-            @RequestHeader("Authorization") String jwt) throws Exception {
+            @RequestHeader(value = "Authorization", required = false) String jwt) throws Exception {
+        adminAuthorizationService.requireRestaurantOwnerOrAdminById(jwt, restaurantId);
         Events createdEvent = eventsService.createEvent(event, restaurantId);
         return new ResponseEntity<>(createdEvent, HttpStatus.CREATED);
     }
@@ -27,7 +32,9 @@ public class AdminEventsController {
     @DeleteMapping("/{id}")
     public ResponseEntity<MessageResponse> deleteEvent(
             @PathVariable Long id,
-            @RequestHeader("Authorization") String jwt) throws Exception {
+            @RequestHeader(value = "Authorization", required = false) String jwt) throws Exception {
+        Events existing = eventsService.findEventById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         eventsService.deleteEvent(id);
         MessageResponse res = new MessageResponse();
         res.setMessage("Event deleted successfully");
@@ -38,7 +45,9 @@ public class AdminEventsController {
     public ResponseEntity<Events> updateEvent(
             @PathVariable Long id,
             @RequestBody Events event,
-            @RequestHeader("Authorization") String jwt) throws Exception {
+            @RequestHeader(value = "Authorization", required = false) String jwt) throws Exception {
+        Events existing = eventsService.findEventById(id);
+        adminAuthorizationService.requireRestaurantOwnerOrAdmin(jwt, existing.getRestaurant());
         Events updatedEvent = eventsService.updateEvent(id, event);
         return new ResponseEntity<>(updatedEvent, HttpStatus.OK);
     }

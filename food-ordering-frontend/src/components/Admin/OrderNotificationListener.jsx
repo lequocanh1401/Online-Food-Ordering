@@ -26,7 +26,7 @@ export const OrderNotificationListener = () => {
     const alertTimeoutRef = useRef(null);
 
     useEffect(() => {
-        if (!restaurantId) return;
+        if (!restaurantId || !jwt) return;
 
         let socket = null;
         let pingInterval = null;
@@ -36,8 +36,8 @@ export const OrderNotificationListener = () => {
         const connect = () => {
             try {
                 const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-                // Backend runs on port 5454
-                const wsUrl = `${protocol}//${window.location.hostname}:5454/ws/orders`;
+                // Backend runs on port 5454, truyền JWT qua query param cho HandshakeInterceptor
+                const wsUrl = `${protocol}//${window.location.hostname}:5454/ws/orders?token=${encodeURIComponent(jwt)}`;
                 
                 socket = new WebSocket(wsUrl);
                 wsRef.current = socket;

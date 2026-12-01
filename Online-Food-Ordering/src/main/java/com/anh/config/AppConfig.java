@@ -1,5 +1,6 @@
 package com.anh.config;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -15,10 +16,14 @@ import org.springframework.http.HttpMethod;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
 public class AppConfig {
+
+    @Value("${app.cors.allowed-origins:http://localhost:5173}")
+    private String allowedOrigins;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -33,11 +38,12 @@ public class AppConfig {
                         .requestMatchers(HttpMethod.GET, "/api/food/restaurant/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/food/search").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/chat/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/admin/ingredients/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/stripe/webhook").permitAll()
+                        .requestMatchers("/public/seed/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/admin/coupons/global").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.DELETE, "/api/admin/restaurants/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/order/*/complete-payment").permitAll()
                         .requestMatchers("/api/admin/users/**").hasRole("ADMIN")
-                        .requestMatchers("/api/admin/ai/**").authenticated()
+                        .requestMatchers("/api/admin/ai/**").hasAnyRole("RESTAURANT_OWNER", "ADMIN")
                         .requestMatchers("/api/admin/**").hasAnyRole("RESTAURANT_OWNER", "ADMIN")
                         .requestMatchers("/api/**").authenticated()
                         .anyRequest().permitAll()
@@ -55,7 +61,11 @@ public class AppConfig {
             @Override
             public CorsConfiguration getCorsConfiguration(HttpServletRequest request) {
                 CorsConfiguration cfg = new CorsConfiguration();
-                cfg.setAllowedOrigins(Arrays.asList("http://localhost:5173"));
+                List<String> origins = Arrays.stream(allowedOrigins.split(","))
+                        .map(String::trim)
+                        .filter(s -> !s.isEmpty())
+                        .toList();
+                cfg.setAllowedOrigins(origins);
                 cfg.setAllowedMethods(Collections.singletonList("*"));
                 cfg.setAllowCredentials(true);
                 cfg.setAllowedHeaders(Collections.singletonList("*"));

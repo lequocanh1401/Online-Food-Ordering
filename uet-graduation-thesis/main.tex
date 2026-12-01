@@ -116,23 +116,23 @@ Cuối cùng, em xin dành tình cảm biết ơn vô hạn tới gia đình, ch
 % TÓM TẮT KHÓA LUẬN
 % =========================================================================
 \begin{preamble}{Tóm tắt khóa luận}
-Trong bối cảnh nền kinh tế số và thương mại điện tử phát triển vượt bậc, ngành dịch vụ ẩm thực (F\&B) đang trải qua quá trình chuyển đổi số mạnh mẽ. Các nền tảng đặt đồ ăn trực tuyến (Food Delivery Platforms) đã trở thành giải pháp thiết yếu kết nối giữa khách hàng có nhu cầu ẩm thực đa dạng với mạng lưới các nhà hàng ăn uống. Tuy nhiên, việc xây dựng một hệ thống phân phối ẩm thực đa bên (Multi-tenant Platform) hoàn chỉnh đòi hỏi phải giải quyết đồng thời nhiều thách thức phức tạp về mặt công nghệ: phân quyền truy cập đa tầng nghiêm ngặt (Khách hàng, Chủ nhà hàng, Quản trị viên sàn), tích hợp cổng thanh toán trực tuyến bảo mật theo chuẩn quốc tế, xử lý ràng buộc khuyến mãi động tránh xung đột dữ liệu biên, và đặc biệt là bài toán tối ưu vận hành quản trị thông minh thời gian thực nhằm khắc phục độ trễ tiếp nhận đơn hàng cũng như hỗ trợ phân tích dữ liệu kinh doanh cho chủ cơ sở.
+Trong bối cảnh thương mại điện tử phát triển mạnh mẽ, ngành dịch vụ ăn uống và ẩm thực (F\&B) đang đẩy nhanh quá trình chuyển đổi số. Các nền tảng đặt đồ ăn trực tuyến (Food Delivery Platforms) đóng vai trò kết nối trực tiếp giữa khách hàng có nhu cầu đa dạng với mạng lưới nhà hàng đối tác. Tuy nhiên, việc xây dựng một hệ thống phân phối ẩm thực đa bên (Multi-tenant Platform) hoàn chỉnh đòi hỏi giải quyết đồng thời nhiều bài toán kỹ thuật: phân quyền truy cập đa tầng và chống truy cập chéo dữ liệu giữa các nhà hàng (Cross-tenant IDOR), tích hợp cổng thanh toán trực tuyến an toàn, kiểm soát ràng buộc khuyến mãi tránh sai số biên, đồng thời giảm độ trễ điều phối đơn hàng thời gian thực và hỗ trợ ra quyết định vận hành từ dữ liệu kinh doanh.
 
-Khóa luận này tập trung nghiên cứu, thiết kế và phát triển toàn diện hệ thống \textbf{``Online Food Ordering''} -- một nền tảng web ứng dụng Full-Stack hiện đại phục vụ việc đặt và quản lý đồ ăn trực tuyến tích hợp các công nghệ quản trị thông minh tiên tiến:
+Khóa luận này theo hướng kỹ nghệ hệ thống phần mềm hoàn chỉnh (End-to-End System Engineering), tập trung thiết kế và phát triển hệ thống \textbf{``Online Food Ordering''} -- một nền tảng web ứng dụng Full-Stack phục vụ đặt và quản lý đồ ăn trực tuyến tích hợp các mô-đun AI ứng dụng thiết thực:
 \begin{itemize}
-    \item \textbf{Phía Backend:} Được xây dựng trên nền tảng Java 17 với framework Spring Boot 3.4.0. Hệ thống hiện thực cơ chế bảo mật xác thực phi trạng thái (Stateless Authentication) thông qua Spring Security kết hợp JSON Web Token (JWT), hỗ trợ duyệt thực đơn tự do cho khách vãng lai (Guest Browsing) nhưng bảo vệ nghiêm ngặt phân hệ giao dịch và quản trị; áp dụng cơ chế kiểm soát vai trò chặn triệt để leo thang đặc quyền (\texttt{ROLE\_ADMIN}). Cơ sở dữ liệu quan hệ MySQL 8.x (\texttt{anh\_food\_yt}) được quản trị qua Spring Data JPA và Hibernate ORM gồm 21 thực thể chuẩn 3NF (với bộ dữ liệu mẫu chuẩn thực tiễn gồm 16 nhà hàng thuộc 3 khu vực Hà Nội, TP.HCM, Quảng Nam và 82 món ăn đặc trưng), đảm bảo tính toàn vẹn ACID.
-    \item \textbf{Động cơ khuyến mãi nâng cao \& Đồng bộ Sự kiện:} Triển khai giải pháp tính toán mã giảm giá linh hoạt (theo tỷ lệ phần trăm hoặc số tiền cố định) với cơ chế kiểm tra ngưỡng đơn hàng tối thiểu. Thuật toán kiểm soát an toàn ngoại lệ (Null-safe Bounds Checking) ở Backend kết hợp cơ chế tự động gỡ mã (Auto-removal) ở Frontend giúp ngăn ngừa gian lận; đồng thời tự động đồng bộ mã ưu đãi khi Chủ quán khởi tạo sự kiện khuyến mãi (\texttt{Events} $\to$ \texttt{Coupon}).
-    \item \textbf{Thanh toán Đa phương thức (Stripe Checkout \& COD) kèm Hóa đơn Điện tử:} Hỗ trợ song song thanh toán trực tuyến qua cổng quốc tế Stripe (Checkout Session tuân thủ chuẩn PCI DSS, mở khóa cơ chế callback \texttt{complete-payment} ổn định) và thanh toán tiền mặt khi nhận hàng (COD), kết hợp Máy trạng thái đơn hàng (Order State Guard) chặt chẽ và xuất hóa đơn điện tử chi tiết.
-    \item \textbf{Truyền thông đơn hàng thời gian thực qua WebSocket \& Chuông thuật toán (Real-time Alerts):} Khắc phục triệt để nhược điểm của HTTP Polling, hệ thống triển khai kênh WebSocket hai chiều chuyên biệt (\texttt{/ws/orders}) với \texttt{TextWebSocketHandler} quản lý phiên đồng thời đa nhà hàng. Sự kiện đơn hàng mới (luôn sắp xếp mới nhất lên đầu) được phát sóng tức thời trong vòng mili-giây kèm chuông cảnh báo 3 âm sắc điều chế bằng Web Audio API.
-    \item \textbf{Trợ lý AI Copilot Đa vai trò \& Tác tử AI Hành động (Dual-Persona Agentic AI) kết hợp Chatbot Menu Catalog RAG:} Tích hợp mô hình \textbf{Google Gemini 2.5 Flash} cùng Động cơ Heuristic DSS dự phòng hai tầng, phân tách hai vai trò chuyên biệt cho Chủ nhà hàng (giám sát doanh thu, cảnh báo kho, tự động đề xuất nút tác tử \textbf{tạm khóa món cạn kho 1-Click}) và Super Admin (theo dõi GMV toàn sàn, chỉ số CSAT và \textbf{AI Sentinel gỡ bỏ đánh giá vi phạm 1-Click}). Đối với khách hàng, hệ thống cung cấp Widget \textbf{AI Concierge} ứng dụng kỹ thuật \textbf{Menu Catalog RAG} gợi ý món bán chạy, mã giảm giá và điều hướng trực tiếp tới món ăn đích.
-    \item \textbf{Quản lý Kho nguyên liệu Thông minh \& Tự động Trừ/Hoàn Tồn kho (Smart Inventory Tracking):} Định lượng tồn kho (\texttt{quantity}), đơn vị đo (\texttt{unit}) và ngưỡng cảnh báo an toàn (\texttt{minThreshold}) cho từng nguyên liệu; tự động khấu trừ khi tạo đơn, tự động hoàn trả khi đơn bị hủy (bao gồm cả lúc chủ quán chuyển trạng thái sang \texttt{CANCELLED}) và lưu vết nhật ký xuất nhập kho (\texttt{InventoryLog}).
-    \item \textbf{Phía Frontend:} Được phát triển bằng React 19 và Vite 8, quản lý trạng thái tập trung qua Redux Toolkit và Redux Thunk. Giao diện thiết kế theo phong cách Dark Mode đồng bộ với lưới khám phá nhà hàng 4 cột thích ứng, thanh điều hướng hài hòa giữa khách hàng và quản trị, carousel tương tác ``Hôm nay ăn gì?'', đánh giá theo từng món ăn/nhà hàng và tự động cuộn trang (\texttt{ScrollToTop}).
+    \item \textbf{Phía Backend:} Được xây dựng trên nền tảng Java 17 và Spring Boot 3.4.0. Hệ thống hiện thực cơ chế xác thực phi trạng thái (Stateless Authentication) thông qua Spring Security và JSON Web Token (JWT), hỗ trợ duyệt thực đơn cho khách vãng lai (Guest Browsing), đồng thời bổ sung dịch vụ \texttt{AdminAuthorizationService} thực thi kiểm soát truy cập theo vai trò (RBAC) và xác minh quyền sở hữu tài nguyên nhằm ngăn chặn leo thang đặc quyền (\texttt{ROLE\_ADMIN}) và lỗ hổng IDOR chéo nhà hàng. Cơ sở dữ liệu quan hệ MySQL 8.x (\texttt{anh\_food\_yt}) được quản trị qua Spring Data JPA và Hibernate ORM gồm 21 thực thể chuẩn 3NF (dữ liệu vận hành gồm 16 nhà hàng tại Hà Nội, TP.HCM, Quảng Nam và 82 món ăn khởi tạo, bên cạnh tập ngữ liệu thử nghiệm truy hồi 1.000 món ăn), bảo đảm tính toàn vẹn giao dịch ACID.
+    \item \textbf{Động cơ khuyến mãi \& Đồng bộ Sự kiện:} Triển khai cơ chế tính mã giảm giá linh hoạt (theo tỷ lệ phần trăm hoặc số tiền cố định) có kiểm tra ngưỡng đơn tối thiểu, xử lý an toàn biên (Null-safe Bounds Checking) ở Backend, tự động gỡ mã (Auto-removal) ở Frontend khi tổng tiền giảm dưới ngưỡng, và đồng bộ mã ưu đãi từ sự kiện khuyến mãi (\texttt{Events} $\to$ \texttt{Coupon}).
+    \item \textbf{Thanh toán Đa phương thức (Stripe Checkout \& COD) kèm Hóa đơn Điện tử:} Hỗ trợ song song thanh toán thẻ qua Stripe Checkout Session (tuân thủ chuẩn PCI DSS, xác thực chữ ký Stripe Webhook và bảo vệ endpoint \texttt{complete-payment} bằng JWT + kiểm tra chủ đơn + đối soát trạng thái phiên Stripe) và thanh toán tiền mặt (COD), đi kèm máy trạng thái đơn hàng (Order State Guard), tác vụ tự động hủy đơn Stripe quá hạn (\texttt{OrderExpirationJob}) và xuất hóa đơn điện tử.
+    \item \textbf{Truyền thông đơn hàng thời gian thực qua WebSocket:} Khắc phục độ trễ thăm dò của HTTP Polling bằng kênh WebSocket hai chiều (\texttt{/ws/orders}) kết hợp bộ lọc xác thực JWT tại bước bắt tay (\texttt{WebSocketJwtHandshakeInterceptor}) và kiểm tra quyền sở hữu nhà hàng, phát sóng tức thời đơn hàng mới kèm chuông báo 3 âm sắc qua Web Audio API.
+    \item \textbf{Phân hệ AI Hỗ trợ Vận hành Đa vai trò, Kiểm duyệt 2 tầng \& Weighted Hybrid RAG:} Tích hợp \textbf{Google Gemini 2.5 Flash} cùng tầng dự phòng Heuristic DSS cục bộ hoạt động ngoại tuyến và cơ chế gợi ý thẻ hành động có cấu trúc (\texttt{<<<AGENT\_ACTION>>>}) được xác thực lại với CSDL trước khi người quản trị xác nhận thi hành (Human-in-the-Loop): hỗ trợ Chủ quán khóa món phòng ngừa theo nguyên liệu sắp cạn và đề xuất voucher theo ngưỡng $\text{AOV} \times 1,25$; hỗ trợ Super Admin vận hành hàng đợi \textbf{AI Sentinel Kiểm duyệt 2 tầng (2-Stage Cascade)} tách biệt lọc thuần văn bản Tầng 1 và Gemini Batch Judge Tầng 2 nhằm bảo vệ khiếu nại vệ sinh thực phẩm thật. Phía khách hàng tích hợp \textbf{AI Concierge} sử dụng \textbf{Weighted Hybrid RAG (0,20 BM25 + 0,80 Dense Vector qua Reciprocal Rank Fusion $k=60$)}, đồng bộ làm mới/xóa vector cache khi thực đơn thay đổi, kiểm soát \textbf{Strict Grounding} mã món và có tầng dự phòng xếp hạng trọng số (\textbf{WSM}) ở Client.
+    \item \textbf{Quản lý Kho nguyên liệu Nguyên tử (Atomic Inventory Tracking):} Định lượng tồn kho (\texttt{quantity}), đơn vị đo (\texttt{unit}) và ngưỡng cảnh báo (\texttt{minThreshold}); sắp xếp thứ tự khóa bằng \texttt{TreeMap} tránh deadlock và khấu trừ nguyên tử qua truy vấn SQL có điều kiện (\texttt{atomicDepleteStock}), tự động hoàn trả khi hủy đơn, tự khóa món cạn kho và lưu vết \texttt{InventoryLog}.
+    \item \textbf{Phía Frontend:} Phát triển bằng React 19 và Vite 8, quản lý trạng thái tập trung qua Redux Toolkit và Redux Thunk trên giao diện Dark Mode, lưới khám phá nhà hàng 4 cột, carousel món ăn, đánh giá theo món/nhà hàng và thanh điều hướng phân quyền ẩn giỏ hàng/tìm kiếm với tài khoản quản trị.
 \end{itemize}
 
-Kết quả thực nghiệm trên hệ thống cho thấy toàn bộ các luồng nghiệp vụ cốt lõi -- từ duyệt thực đơn (Guest Browsing), tư vấn AI Menu RAG, tùy chọn nguyên liệu, áp dụng ưu đãi, thanh toán Stripe/COD, cảnh báo đơn hàng WebSocket thời gian thực, quản lý kho tự động cho đến Tác tử AI hành động -- đều vận hành chính xác, mượt mà với độ trễ thấp và độ tin cậy cao. Khóa luận đóng góp một mô hình mẫu hoàn chỉnh về mặt kỹ thuật công nghệ phần mềm ứng dụng trong lĩnh vực thương mại điện tử ẩm thực.
+Kết quả triển khai và kiểm chứng cho thấy toàn bộ \textbf{24/24 ca kiểm thử tự động Maven} trên 6 bộ test tích hợp (RBAC/IDOR, thanh toán Stripe/Webhook, WebSocket JWT, trừ kho đồng thời 100 luồng, đồng bộ cache RAG và chống bịa đặt mã món) đều vượt qua không lỗi. Trên hai bài toán AI định lượng thực nghiệm trực tiếp: cơ chế kiểm duyệt 2 tầng trên tập Test 250 mẫu (20 mẫu vi phạm) đạt \textbf{Violation $F_1 = 94,7\%$}, \textbf{Macro-$F_1 = 87,2\%$}, chỉ đẩy \textbf{27,2\%} mẫu lên LLM (giảm từ 13 xuống 4 HTTP batch calls để vận hành ổn định trong hạn mức 20 request/ngày) và \textbf{0/6} ca xóa oan khiếu nại vệ sinh; trong khi phân hệ Weighted Hybrid RAG trên kho 1.000 món ăn loại bỏ hoàn toàn tỷ lệ trả về rỗng (0,0\% so với 54,0\% của SQL Exact LIKE), đạt \textbf{Hit@5 = 72,0\%} và \textbf{nDCG@5 = 0,738}.
 
 \vspace{0.5cm}
-\textbf{Từ khóa:} Online Food Ordering, Spring Boot 3, React 19, JWT Authentication, Redux Toolkit, Stripe Payment Gateway, COD, Coupon Constraint Engine, WebSocket Real-time, Agentic AI Copilot, Menu Catalog RAG, Smart Inventory, MySQL.
+\textbf{Từ khóa:} Online Food Ordering, Spring Boot 3, React 19, JWT \& RBAC/IDOR, Redux Toolkit, Stripe Payment Gateway, WebSocket Real-time, AI Decision Support Copilot, Two-Stage Content Moderation, Weighted Hybrid RAG (BM25 + RRF), Weighted Sum Fallback, Atomic Inventory, MySQL.
 \end{preamble}
 
 % =========================================================================
@@ -161,7 +161,14 @@ Kết quả thực nghiệm trên hệ thống cho thấy toàn bộ các luồn
 \textbf{WS} & WebSocket Protocol & Giao thức truyền thông hai chiều thời gian thực \\
 \textbf{LLM} & Large Language Model & Mô hình ngôn ngữ lớn trí tuệ nhân tạo \\
 \textbf{RAG} & Retrieval-Augmented Generation & Kỹ thuật truy xuất ngữ cảnh tăng cường cho trợ lý AI \\
+\textbf{BM25} & Best Matching 25 & Thuật toán xếp hạng truy hồi từ khóa thưa theo xác suất \\
+\textbf{RRF} & Reciprocal Rank Fusion & Thuật toán hợp nhất đa bảng xếp hạng nghịch đảo thứ hạng \\
+\textbf{WSM} & Weighted Sum Model & Mô hình xếp hạng tổng trọng số đa tiêu chí \\
+\textbf{RBAC} & Role-Based Access Control & Kiểm soát truy cập dựa trên vai trò \\
+\textbf{IDOR} & Insecure Direct Object Reference & Lỗ hổng tham chiếu trực tiếp đối tượng thiếu kiểm tra quyền \\
 \textbf{DSS} & Decision Support System & Hệ thống hỗ trợ ra quyết định kinh doanh \\
+\textbf{AOV} & Average Order Value & Giá trị đơn hàng trung bình \\
+\textbf{nDCG} & Normalized Discounted Cumulative Gain & Độ đo chất lượng xếp hạng có trọng số vị trí \\
 \textbf{COD} & Cash On Delivery & Phương thức thanh toán tiền mặt khi nhận hàng \\
 \textbf{GMV} & Gross Merchandise Value & Tổng giá trị giao dịch hàng hóa trên toàn sàn \\
 \textbf{CSAT} & Customer Satisfaction Score & Chỉ số đo lường mức độ hài lòng của khách hàng \\
@@ -195,7 +202,7 @@ Nhu cầu này đòi hỏi sự ra đời của các nền tảng công nghệ �
 Tuy nhiên, việc nghiên cứu và triển khai một hệ thống phân phối ẩm thực hoàn chỉnh trong thực tế đặt ra nhiều bài toán kỹ thuật phức tạp:
 \begin{itemize}
     \item \textbf{Tính toàn vẹn và xung đột nghiệp vụ trong giỏ hàng và khuyến mãi:} Khi một đơn hàng có sự tham gia của các mã giảm giá có điều kiện ràng buộc khắt khe (ví dụ: giá trị đơn tối thiểu, giới hạn theo tỷ lệ phần trăm hoặc theo số tiền mặt cố định), hệ thống cần đảm bảo tính toán chính xác tuyệt đối. Hiện tượng gian lận ưu đãi hoặc các lỗi biên phần mềm (như việc khách hàng cố tình giảm số lượng món sau khi đã áp mã để trục lợi, hoặc lỗi tính toán ra số tiền âm) là nguy cơ trực tiếp gây thất thoát tài chính cho nhà bán hàng.
-    \item \textbf{An toàn bảo mật thanh toán số:} Việc thanh toán bằng thẻ tín dụng quốc tế đòi hỏi sự tuân thủ nghiêm ngặt các tiêu chuẩn an ninh thanh toán (tiêu chuẩn PCI DSS). Việc lưu trữ trực tiếp số thẻ tín dụng trên hệ thống máy chủ ứng dụng thông thường tiềm ẩn rủi ro rò rỉ dữ liệu nghiêm trọng. Do đó, việc tích hợp giải pháp thanh toán trung gian quốc tế đạt chứng chỉ bảo mật cao cấp (như Stripe Checkout) thông qua cơ chế mã hóa token và xử lý chuyển hướng phiên là một yêu cầu cấp bách.
+    \item \textbf{An toàn bảo mật thanh toán số:} Việc thanh toán bằng thẻ tín dụng quốc tế đòi hỏi tuân thủ các tiêu chuẩn an ninh thanh toán (tiêu chuẩn PCI DSS). Việc lưu trữ trực tiếp số thẻ tín dụng trên máy chủ ứng dụng thông thường tiềm ẩn rủi ro rò rỉ dữ liệu. Do đó, việc tích hợp giải pháp thanh toán trung gian đạt chứng chỉ bảo mật cao (như Stripe Checkout) thông qua cơ chế token hóa và đối soát phiên/Webhook là một yêu cầu thiết yếu.
     \item \textbf{Kiến trúc phân quyền và bảo mật dữ liệu người dùng:} Ứng dụng quản trị kết hợp thương mại đòi hỏi sự phân tách rõ ràng giữa các phân hệ chức năng. Việc lơ là kiểm soát phân quyền ở tầng máy chủ (API Endpoints) có thể dẫn tới việc người dùng bình thường tự nâng quyền lên Quản trị viên (Privilege Escalation), gây nguy hại tới toàn bộ hệ thống.
     \item \textbf{Độ trễ thông tin trong điều phối đơn hàng và hạn chế của HTTP Polling:} Trong môi trường F\&B với áp lực thời gian phục vụ tính bằng phút, việc phụ thuộc vào cơ chế kéo dữ liệu định kỳ (HTTP Polling) truyền thống khiến máy chủ chịu tải vô ích và gây trễ tiếp nhận đơn hàng. Việc ứng dụng giao thức truyền thông hai chiều thời gian thực (Full-duplex WebSocket) với chuông cảnh báo tương tác là đòi hỏi bắt buộc để đảm bảo tốc độ điều phối đơn hàng tức thời.
     \item \textbf{Khoảng trống trong hỗ trợ ra quyết định thông minh và quản lý tồn kho nguyên liệu:} Đa phần các hệ thống quản trị F\&B hiện nay chỉ dừng lại ở việc lưu trữ dữ liệu thô mà chưa tận dụng được sức mạnh của Trí tuệ nhân tạo (AI/LLM) để biến dữ liệu thành tri thức hành động (Business Insights). Chủ nhà hàng thường lúng túng trong việc phân tích món ăn bán chạy/ế ẩm, dự báo nguyên liệu thiếu hụt hoặc thiết lập chiến lược khuyến mãi. Song song đó, việc thiếu cơ chế định lượng và tự động khấu trừ kho nguyên liệu theo từng món ăn đặt mua dễ dẫn đến thất thoát hoặc đứt gãy khâu chuẩn bị bếp.
@@ -204,17 +211,17 @@ Tuy nhiên, việc nghiên cứu và triển khai một hệ thống phân phố
 Xuất phát từ những đòi hỏi thực tiễn và thách thức công nghệ trên, đề tài khóa luận \textbf{``Nghiên cứu và phát triển nền tảng thương mại điện tử F\&B tích hợp quản trị thông minh''} được thực hiện nhằm đề xuất và triển khai một giải pháp công nghệ toàn diện, an toàn và hiện đại.
 
 \section{Mục tiêu nghiên cứu}
-Khóa luận hướng tới việc thực hiện các mục tiêu cụ thể sau:
+Khóa luận được triển khai theo hướng kỹ nghệ hệ thống phần mềm hoàn chỉnh (End-to-End System Engineering) tích hợp các mô-đun AI ứng dụng, hướng tới các mục tiêu cụ thể sau:
 \begin{enumerate}
-    \item \textbf{Nghiên cứu kiến trúc phần mềm Full-Stack hiện đại:} Nắm vững và làm chủ mô hình Client-Server phân tầng, kiến trúc RESTful API phi trạng thái (Stateless), cơ chế tiêm phụ thuộc (IoC/DI) của framework Spring Boot 3 và cơ chế quản lý trạng thái tập trung trong React 19.
-    \item \textbf{Thiết kế hệ thống phân quyền đa tầng, bảo mật dữ liệu và duyệt mở (Guest Browsing):} Hiện thực hóa hệ thống xác thực an toàn dựa trên chuẩn JSON Web Token (JWT) và Spring Security; áp dụng thuật toán băm mật khẩu một chiều BCrypt; thiết kế cơ chế chặn đăng ký trái phép quyền Admin (Role Sanitization) ngay từ tầng Controller; đồng thời tối ưu \texttt{JwtTokenValidator} để cho phép khách vãng lai (Guest) tự do duyệt nhà hàng, tìm món và tham vấn Chatbot ngay cả khi chưa đăng nhập hoặc token hết hạn.
-    \item \textbf{Nghiên cứu và phát triển Động cơ kiểm soát mã giảm giá (Coupon Constraint Engine) \& Đồng bộ Sự kiện:} Thiết kế và hiện thực thuật toán kiểm tra tính hợp lệ của mã khuyến mãi đa cấp độ (mã riêng của nhà hàng và mã ưu đãi toàn sàn), áp dụng cơ chế tự động gỡ mã (Auto-removal) khi tổng giá trị giỏ hàng suy giảm dưới ngưỡng tối thiểu, xử lý an toàn ngoại lệ (Null-safe Bounds Checking), và tự động đồng bộ mã giảm giá khi Chủ quán tạo sự kiện (\texttt{Events} $\to$ \texttt{Coupon}).
-    \item \textbf{Tích hợp Thanh toán Đa phương thức (Stripe Checkout \& COD) kèm Kiểm soát Máy trạng thái Đơn hàng:} Nghiên cứu cơ chế vận hành của Stripe Checkout Session với Stripe Java SDK, mở khóa luồng callback tự động cập nhật trạng thái (\texttt{PAID}), hỗ trợ song song thanh toán tiền mặt khi nhận hàng (COD), xuất hóa đơn điện tử chi tiết cho khách hàng, và cài đặt bộ lọc chuyển trạng thái đơn hàng chặt chẽ (Order State Guard).
-    \item \textbf{Hiện thực hóa truyền thông đơn hàng thời gian thực (Real-time WebSocket Alerts):} Xây dựng kênh liên lạc hai chiều bằng Spring WebSocket kết hợp bộ tổng hợp âm thanh điều chế Web Audio API, giúp chủ cơ sở nhận thông báo và chuông báo đơn hàng mới tức khắc với danh sách luôn ưu tiên đơn mới nhất lên đầu.
-    \item \textbf{Nghiên cứu và phát triển Trợ lý AI Copilot Đa vai trò (Dual-Persona Agentic AI) \& Chatbot Menu Catalog RAG:} Xây dựng trợ lý quản trị tích hợp \textbf{Google Gemini 2.5 Flash} kết hợp động cơ suy luận Heuristic dự phòng hai tầng (cho cả Chủ quán và Super Admin), trang bị \textbf{Bộ 4 Tác tử AI Hành động 1-Click} (\texttt{LOCK\_FOOD\_AVAILABILITY} - tạm khóa món cạn kho trên menu; \texttt{CREATE\_RESTAURANT\_COUPON} - phát hành voucher tri ân khách hàng \texttt{TRIAN\_AI}; \texttt{MODERATE\_REVIEW} - \textbf{AI Sentinel} gỡ bỏ đánh giá vi phạm chuẩn mực; \texttt{CREATE\_GLOBAL\_COUPON} - kích hoạt chiến dịch Mega Sale freeship \texttt{FREESHIP\_AI} toàn sàn); kết hợp cơ chế tự phục hồi dữ liệu mẫu vi phạm (\textbf{Self-healing Demo Data Sentinel}) phục vụ trình diễn và cơ chế cập nhật lặp không xung đột (Idempotent Coupon Upsert); đồng thời tích hợp \textbf{Trợ lý Ẩm thực Khách hàng (AI Concierge)} ứng dụng kỹ thuật \textbf{Menu Catalog RAG} để gợi ý món bán chạy và mã ưu đãi trực tiếp kèm liên kết sâu.
-    \item \textbf{Phát triển phân hệ Quản lý Kho nguyên liệu Tự động (Smart Inventory Tracking):} Xây dựng mô hình định lượng tồn kho theo đơn vị đo lường, cơ chế tự động khấu trừ nguyên liệu khi phát sinh đơn hàng, tự động hoàn trả khi khách hoặc chủ quán hủy đơn và lưu nhật ký xuất nhập kho minh bạch.
-    \item \textbf{Xây dựng giao diện người dùng tương tác cao và Cơ chế Bảo vệ Điều hướng Phân quyền:} Phát triển ứng dụng Single Page Application (SPA) với React 19, Material-UI (MUI v9), Recharts và TailwindCSS; triển khai chủ đề Dark Mode đồng bộ; lưới 4 cột khám phá 16 nhà hàng cùng Carousel ``Hôm nay ăn gì?''; tích hợp cơ chế bảo vệ thanh điều hướng (Role-based Navbar Guard) tự động ẩn giỏ hàng/tìm kiếm đối với tài khoản Chủ quán và Admin, điều hướng logo thông minh về bảng quản trị, cùng hệ thống cảnh báo trạng thái xác thực trực quan (Visual Auth Alerts).
-    \item \textbf{Nghiên cứu và Đánh giá Thực nghiệm Học thuật Chuyên sâu (CS AI Benchmarks):} Xây dựng 3 bộ dữ liệu thử nghiệm độc lập (\texttt{dataset\_toxic\_reviews.json} gồm 200 mẫu, \texttt{dataset\_food\_search.json} gồm 60 truy vấn đa chiều, \texttt{dataset\_voucher\_cases.json} gồm 40 kịch bản giỏ hàng thực tế) nhằm đo đạc khoa học và đối chiếu định lượng giữa mô hình AI/Thuật toán đề xuất so với các phương pháp Baseline truyền thống (Keyword Blacklist, SQL Exact LIKE, SQL Token LIKE, Random Pick, First-Fit Greedy) trên các chỉ số chuẩn của ngành Khoa học Máy tính ($F_1$-Score, Recall, Hit Rate@K, MRR, Tỷ lệ tối ưu hóa, và Doanh thu kích cầu AOV Lift).
+    \item \textbf{Xây dựng kiến trúc phần mềm Full-Stack phân tầng:} Hiện thực mô hình Client-Server phân tầng, kiến trúc RESTful API phi trạng thái (Stateless), cơ chế tiêm phụ thuộc (IoC/DI) của Spring Boot 3 và quản lý trạng thái tập trung trong React 19.
+    \item \textbf{Thiết kế hệ thống phân quyền đa tầng, chống IDOR và duyệt mở (Guest Browsing):} Hiện thực hóa xác thực JWT kết hợp Spring Security và băm mật khẩu BCrypt; chặn đăng ký trái phép quyền Admin ngay từ tầng Controller; triển khai lớp kiểm tra quyền sở hữu tài nguyên (\texttt{AdminAuthorizationService}) chặn truy cập chéo dữ liệu giữa các nhà hàng (Cross-tenant IDOR); đồng thời thiết kế \texttt{JwtTokenValidator} theo hướng suy giảm an toàn để khách vãng lai (Guest) tự do duyệt nhà hàng, tìm món và hỏi Chatbot.
+    \item \textbf{Phát triển Động cơ kiểm soát mã giảm giá (Coupon Constraint Engine) \& Đồng bộ Sự kiện:} Hiện thực kiểm tra tính hợp lệ của mã khuyến mãi hai cấp độ (mã riêng nhà hàng và mã toàn sàn), tự động gỡ mã ở giao diện khi giỏ hàng giảm dưới ngưỡng tối thiểu, kiểm tra an toàn biên (Null-safe Bounds Checking) ở máy chủ và đồng bộ mã ưu đãi khi Chủ quán tạo sự kiện (\texttt{Events} $\to$ \texttt{Coupon}).
+    \item \textbf{Tích hợp Thanh toán Đa phương thức (Stripe Checkout \& COD) kèm Máy trạng thái Đơn hàng:} Kết nối Stripe Checkout Session với Stripe Java SDK, xác thực chữ ký Webhook (\texttt{Stripe-Signature}), bảo vệ endpoint \texttt{complete-payment} bằng JWT + kiểm tra chủ đơn + đối soát phiên thanh toán Stripe, hỗ trợ song song COD, tự động hủy đơn Stripe quá hạn (\texttt{OrderExpirationJob}) và cài đặt bộ lọc chuyển trạng thái đơn hàng (Order State Guard).
+    \item \textbf{Hiện thực hóa truyền thông đơn hàng thời gian thực (Real-time WebSocket Alerts):} Xây dựng kênh liên lạc hai chiều qua Spring WebSocket có xác thực JWT ngay tại bước bắt tay và kiểm tra quyền sở hữu nhà hàng, kết hợp bộ tổng hợp âm thanh Web Audio API giúp chủ quán nhận thông báo đơn mới tức thời.
+    \item \textbf{Phát triển Trợ lý AI Copilot Đa vai trò, Kiểm duyệt 2 tầng \& Chatbot Weighted Hybrid RAG:} Xây dựng trợ lý hỗ trợ ra quyết định tích hợp \textbf{Google Gemini 2.5 Flash} cùng tầng dự phòng Heuristic DSS cục bộ, hỗ trợ bóc tách thẻ hành động có cấu trúc (\texttt{<<<AGENT\_ACTION>>>}) được xác thực lại với CSDL trước khi quản trị viên bấm xác nhận (Human-in-the-Loop): \texttt{LOCK\_FOOD\_AVAILABILITY} (khóa món phòng ngừa theo nguyên liệu sắp cạn), \texttt{CREATE\_RESTAURANT\_COUPON} (đề xuất ngưỡng động theo $\text{AOV} \times 1,25$), \texttt{MODERATE\_REVIEW} (\textbf{AI Sentinel 2 tầng}: Tầng 1 sàng lọc thuần văn bản bằng Char 3-gram + Regex Semantic Guardrail, Tầng 2 Gemini Batch Judge phân 4 nhãn bảo vệ khiếu nại vệ sinh thật), và \texttt{CREATE\_GLOBAL\_COUPON} (khuyến mãi toàn sàn theo $\text{AOV} \times 1,30$). Phía khách hàng tích hợp \textbf{AI Concierge} sử dụng \textbf{Weighted Hybrid RAG (0,20 BM25 + 0,80 Dense Vector \texttt{gemini-embedding-001} qua RRF $k=60$)}, đồng bộ làm mới/xóa cache vector khi thực đơn thay đổi, kiểm soát \textbf{Strict Grounding} mã món và tầng dự phòng xếp hạng trọng số \textbf{WSM} ở Client.
+    \item \textbf{Phát triển phân hệ Quản lý Kho nguyên liệu Nguyên tử (Atomic Inventory Tracking):} Xây dựng mô hình định lượng tồn kho theo đơn vị đo lường, sắp xếp khóa theo thứ tự ID bằng \texttt{TreeMap} tránh deadlock, khấu trừ tồn kho nguyên tử bằng truy vấn SQL có điều kiện (\texttt{atomicDepleteStock}), tự động hoàn trả khi hủy đơn, tự khóa món khi cạn nguyên liệu và lưu nhật ký biến động kho (\texttt{InventoryLog}).
+    \item \textbf{Xây dựng giao diện tương tác và Bảo vệ Điều hướng Phân quyền:} Phát triển ứng dụng SPA bằng React 19, Material-UI (MUI v9), Recharts và TailwindCSS theo chủ đề Dark Mode; lưới 4 cột khám phá 16 nhà hàng cùng Carousel ``Hôm nay ăn gì?''; cơ chế Role-based Navbar Guard ẩn giỏ hàng/tìm kiếm đối với tài khoản quản trị và hiển thị cảnh báo lỗi xác thực trực quan.
+    \item \textbf{Kiểm thử tích hợp và Đánh giá Thực nghiệm Định lượng Minh bạch:} Xác minh tính đúng đắn qua \textbf{24 ca kiểm thử tự động Maven} (RBAC/IDOR, Stripe Webhook, WebSocket JWT, ACID 100 luồng đồng thời, cache RAG) và đánh giá thực nghiệm trên 2 bài toán AI trọng tâm: (1) Bộ kiểm duyệt bình luận 759 mẫu chia theo \texttt{group\_id} (Train 311 / Dev 198 / Test 250 gồm 20 mẫu vi phạm và 6 mẫu khiếu nại vệ sinh viết tay) đo trực tiếp trên Java kèm đối chiếu Python Baselines và phân tích giới hạn quota API miễn phí; (2) Bộ truy hồi thực đơn 100 truy vấn (46 khớp tên món, 54 mô tả tự nhiên) trên 1.000 món ăn (\texttt{db\_1000\_foods.json}) đồng bộ tokenizer với Java, báo cáo nDCG@3/5, MRR, Hit@1/3/5/10, khoảng tin cậy Bootstrap 95\% và phân tích thẳng cả điểm mạnh lẫn sự đánh đổi của Weighted RRF.
 \end{enumerate}
 
 \section{Đối tượng và Phạm vi nghiên cứu}
@@ -233,32 +240,31 @@ Khóa luận áp dụng phương pháp luận kỹ nghệ phần mềm theo quy 
 \end{itemize}
 
 \section{Đóng góp của khóa luận}
-Khóa luận đạt được những kết quả đóng góp thiết thực cả về mặt lý thuyết kỹ thuật lẫn tính ứng dụng thực tiễn:
+Đứng ở góc độ một đồ án xây dựng hệ thống phần mềm hoàn chỉnh, khóa luận đạt được các kết quả đóng góp kỹ thuật và thực tiễn sau:
 \begin{itemize}
-    \item \textbf{Về mặt kỹ thuật:}
+    \item \textbf{Về mặt kỹ thuật hệ thống:}
     \begin{itemize}
-        \item Xây dựng hoàn chỉnh một giải pháp Full-Stack có độ gắn kết cao nhưng phân tách lỏng lẻo (Loose Coupling) giữa Frontend (React 19 SPA) và Backend (Spring Boot REST API \& WebSocket Server), hỗ trợ trải nghiệm duyệt quán không cần đăng nhập (Guest Browsing) và cơ chế tự dọn dẹp token hết hạn ở phía Client.
-        \item Đề xuất và hiện thực thành công \textbf{Động cơ kiểm soát mã giảm giá có điều kiện ràng buộc (Coupon Constraint Engine)} kết hợp cơ chế tự động đồng bộ mã ưu đãi từ phân hệ Sự kiện nhà hàng (\texttt{Events}), giải quyết triệt để vấn đề gian lận khuyến mãi và xử lý an toàn dữ liệu biên (Null-safe logic).
-        \item Tích hợp thành công cơ chế thanh toán đa phương thức gồm \textbf{Stripe Checkout Session} (chuẩn PCI DSS, tối ưu callback xác nhận tự động) và \textbf{Thanh toán khi nhận hàng (COD)}, đi kèm \textbf{Máy trạng thái đơn hàng (Order State Guard)} chống nhảy cóc trạng thái thanh toán và xuất Hóa đơn điện tử.
-        \item Hiện thực hóa thành công \textbf{Hệ thống cảnh báo đơn hàng thời gian thực qua WebSocket} kết hợp chuông báo tương tác điều chế từ Web Audio API, giảm độ trễ tiếp nhận đơn hàng xuống dưới 50ms mà không làm tăng tải CPU máy chủ.
-        \item Thiết kế và triển khai \textbf{Trợ lý AI Copilot Đa vai trò \& Bộ 4 Tác tử AI Hành động (Dual-Persona Agentic AI)} dựa trên \textbf{Google Gemini 2.5 Flash + Heuristic Fallback Engine}, tích hợp nút thực thi 1-Click đa dạng (\textit{Tạm khóa món cạn kho} \texttt{LOCK\_FOOD\_AVAILABILITY} và \textit{Tạo mã tri ân khách hàng} \texttt{CREATE\_RESTAURANT\_COUPON} cho Chủ quán; \textit{AI Sentinel gỡ bỏ đánh giá vi phạm} \texttt{MODERATE\_REVIEW} và \textit{Kích hoạt Mega Sale toàn sàn} \texttt{CREATE\_GLOBAL\_COUPON} cho Super Admin); bổ sung cơ chế tự phục hồi dữ liệu mẫu vi phạm (\textbf{Self-healing Demo Data Sentinel}) phục vụ bảo vệ đồ án và cơ chế cập nhật lặp Idempotent trong dịch vụ mã ưu đãi; cùng \textbf{Chatbot AI Concierge (Menu Catalog RAG)} phục vụ khách hàng.
-        \item Phát triển \textbf{Cơ chế Quản lý Kho nguyên liệu Tự động (Smart Stock Depletion Engine)}, tự động khấu trừ và hoàn trả tồn kho nguyên liệu khi đơn phát sinh hoặc bị hủy (bao gồm cả thao tác hủy từ phía nhà hàng), lưu trữ nhật ký biến động kho minh bạch.
-        \item Hoàn thiện \textbf{Cơ chế Phân quyền Giao diện và Kiểm soát Điều hướng (Role-based Navbar Guard \& Visual Auth Alerts)}, tự động cô lập trải nghiệm nghiệp vụ của Chủ quán và Admin khỏi giao diện mua sắm của khách, bảo vệ giỏ hàng và điều hướng logo chuẩn mực.
-        \item Xây dựng và thực hiện \textbf{Bộ Đánh giá Thực nghiệm Chuẩn Khoa học Máy tính (CS Benchmark Suite)} với 3 bộ dữ liệu độc lập, chứng minh định lượng tính ưu việt vượt trội của giải pháp AI/Thuật toán đề xuất so với các phương pháp Baseline truyền thống trên 3 bài toán trọng điểm: Kiểm duyệt bình luận độc hại ($F_1$-score đạt 91.10\% so với 42.52\% của Blacklist), Tìm kiếm món ăn ngữ nghĩa (triệt tiêu 100\% tỷ lệ rỗng kết quả, Hit Rate@3 đạt 96.67\%, MRR đạt 0.851), và Tối ưu hóa mã giảm giá (100\% chọn đúng phương án tối ưu, tăng tiết kiệm cho khách +58.54\%, kích cầu đơn hàng đạt tỷ lệ 52.5\% và tăng AOV thêm 14.048đ/đơn).
-        \item Triển khai cơ chế nạp và sao lưu dữ liệu mẫu chuẩn thực tiễn (Database Seeding \& SQL Snapshot) với \textbf{16 nhà hàng} trải dài 3 tỉnh thành (Hà Nội, TP. Hồ Chí Minh, Quảng Nam), \textbf{82 món ăn} hình ảnh thực tế, \textbf{8 mã giảm giá}, \textbf{4 sự kiện}, kết hợp cơ chế khóa bảo vệ các endpoint seed tránh ghi đè dữ liệu tùy chỉnh và chặn leo thang đặc quyền công khai.
+        \item Xây dựng hoàn chỉnh giải pháp Full-Stack tách biệt lỏng lẻo giữa Frontend (React 19 SPA) và Backend (Spring Boot REST API \& WebSocket Server), hỗ trợ duyệt quán cho khách vãng lai (Guest Browsing), tự dọn dẹp token hết hạn ở Client và bổ sung kiểm soát phân quyền chéo tenant (\texttt{AdminAuthorizationService}) nhằm ngăn chặn lỗ hổng IDOR.
+        \item Hiện thực \textbf{Động cơ kiểm soát mã giảm giá ràng buộc (Coupon Constraint Engine)} kết hợp đồng bộ mã ưu đãi từ phân hệ Sự kiện (\texttt{Events}), xử lý kiểm tra an toàn biên (Null-safe logic) và tự động gỡ mã ở giao diện khi đơn giảm dưới ngưỡng tối thiểu.
+        \item Tích hợp thanh toán đa phương thức gồm \textbf{Stripe Checkout Session} (xác thực chữ ký Stripe Webhook, bảo vệ endpoint \texttt{complete-payment} bằng JWT + đối soát phiên thanh toán và tự động hủy đơn quá hạn) và \textbf{Thanh toán khi nhận hàng (COD)}, đi kèm \textbf{Order State Guard} và xuất Hóa đơn điện tử.
+        \item Hiện thực hóa \textbf{Hệ thống cảnh báo đơn hàng thời gian thực qua WebSocket} với xác thực JWT tại bước bắt tay (\texttt{WebSocketJwtHandshakeInterceptor}), kiểm tra quyền sở hữu nhà hàng và chuông báo Web Audio API.
+        \item Triển khai \textbf{Trợ lý AI Copilot Đa vai trò} dựa trên \textbf{Google Gemini 2.5 Flash + Heuristic Fallback Engine}, bóc tách thẻ hành động có cấu trúc (\texttt{<<<AGENT\_ACTION>>>}) được kiểm chứng DB trước khi quản trị viên xác nhận 1-Click: khóa món phòng ngừa theo nguyên liệu sắp cạn (\texttt{LOCK\_FOOD\_AVAILABILITY}), phát hành mã tri ân theo $\text{AOV}$ động (\texttt{CREATE\_RESTAURANT\_COUPON}), hàng đợi kiểm duyệt 2 tầng (\texttt{MODERATE\_REVIEW}) và khuyến mãi toàn sàn (\texttt{CREATE\_GLOBAL\_COUPON}); cùng \textbf{Chatbot AI Concierge (Weighted Hybrid RAG: 0,20 BM25 + 0,80 Dense RRF + WSM Fallback)} đồng bộ làm mới/xóa cache vector theo thực đơn.
+        \item Phát triển \textbf{Cơ chế Quản lý Kho nguyên liệu Nguyên tử (Atomic Stock Depletion Engine)}, sắp xếp khóa chống deadlock bằng \texttt{TreeMap} và trừ/hoàn kho bằng truy vấn SQL điều kiện nguyên tử, tự khóa món khi nguyên liệu về 0 và lưu nhật ký biến động kho (\texttt{InventoryLog}).
+        \item Kiểm chứng bằng \textbf{24/24 ca kiểm thử tự động Maven} và hai bộ thực nghiệm AI đo trên mã nguồn Java/Python thật: mô-đun kiểm duyệt 2 tầng trên tập Test 250 mẫu đạt \textbf{Violation $F_1 = 94,7\%$}, \textbf{Macro-$F_1 = 87,2\%$}, giảm từ 13 xuống 4 HTTP batch calls (tiết kiệm 72,8\% lượng mẫu gửi LLM) và \textbf{0/6} ca xóa oan khiếu nại vệ sinh; mô-đun Weighted Hybrid RAG trên 100 truy vấn $\times$ 1.000 món ăn loại bỏ hoàn toàn tỷ lệ rỗng (0,0\% so với 54,0\% của SQL Exact), đạt \textbf{Hit@5 = 72,0\%} và \textbf{nDCG@5 = 0,738}.
+        \item Triển khai bộ dữ liệu mẫu thực tiễn với \textbf{16 nhà hàng} tại 3 tỉnh thành (Hà Nội, TP. Hồ Chí Minh, Quảng Nam), \textbf{82 món ăn} khởi tạo trong ứng dụng (cùng kho 1.000 món thử nghiệm RAG), \textbf{8 mã giảm giá}, \textbf{4 sự kiện}, bảo vệ endpoint seed bằng quyền Admin/chỉ định xác nhận và loại bỏ mật khẩu khởi tạo mặc định khỏi mã nguồn.
     \end{itemize}
-    \item \textbf{Về mặt thực tiễn:} Cung cấp một sản phẩm phần mềm hoàn chỉnh, giao diện Dark Mode đẹp mắt, hiện đại, tích hợp công nghệ trí tuệ nhân tạo và truyền thông thời gian thực, sẵn sàng phục vụ triển khai thực tế cho các chuỗi nhà hàng hoặc các mô hình sàn thương mại ẩm thực số.
+    \item \textbf{Về mặt thực tiễn:} Cung cấp một sản phẩm phần mềm hoàn chỉnh với giao diện Dark Mode hiện đại, tích hợp AI ứng dụng và truyền thông thời gian thực, sẵn sàng làm nền tảng triển khai thử nghiệm cho mô hình đặt món của nhà hàng hoặc sàn ẩm thực quy mô nhỏ và vừa.
 \end{itemize}
 
 \section{Bố cục của khóa luận}
 Khóa luận tốt nghiệp được cấu trúc thành 6 chương chính như sau:
 \begin{itemize}
-    \item \textbf{Chương 1: Giới thiệu} -- Trình bày bối cảnh thực tiễn, tính cấp thiết của đề tài, các mục tiêu nghiên cứu, phạm vi, phương pháp triển khai và những đóng góp chính của khóa luận.
-    \item \textbf{Chương 2: Cơ sở lý thuyết và Nền tảng công nghệ} -- Khái quát các nền tảng công nghệ được ứng dụng trong dự án, bao gồm kiến trúc Client-Server, Spring Boot 3, Spring Security, JWT, Spring Data JPA, React 19, Redux Toolkit, MySQL, Stripe Payment Gateway, giao thức truyền tin thời gian thực WebSocket, cùng các mô hình ngôn ngữ lớn LLM/DSS, xử lý ngôn ngữ tự nhiên NLP và thuật toán tối ưu hóa ràng buộc trong F\&B.
-    \item \textbf{Chương 3: Phân tích và Thu thập yêu cầu} -- Xác định bài toán nghiệp vụ, phân tích chi tiết yêu cầu chức năng, yêu cầu phi chức năng, xây dựng biểu đồ ca sử dụng và các bảng đặc tả ca sử dụng tiêu biểu (bao gồm ca sử dụng AI Copilot, cảnh báo đơn hàng thời gian thực, tìm kiếm ngữ nghĩa và tối ưu hóa ưu đãi).
-    \item \textbf{Chương 4: Phân tích và Thiết kế hệ thống} -- Trình bày kiến trúc tổng thể của hệ thống, sơ đồ kiến trúc các phân hệ AI và thuật toán thông minh, sơ đồ triển khai, các biểu đồ tuần tự cho các luồng nghiệp vụ cốt lõi, mô hình dữ liệu thực thể liên kết (ERD) 21 bảng và từ điển dữ liệu chi tiết kèm bảng nhật ký tồn kho.
-    \item \textbf{Chương 5: Xây dựng, Thực nghiệm và Triển khai hệ thống} -- Mô tả môi trường phát triển, cài đặt các chức năng trọng yếu kèm mã nguồn minh họa chi tiết; trình bày kết quả đánh giá thực nghiệm học thuật chuyên sâu và đo đạc hiệu năng định lượng (độ trễ WebSocket, khả năng chịu tải trừ kho ACID, độ sẵn sàng của AI Copilot, bộ ba thực nghiệm kiểm duyệt NLP, tìm kiếm ngữ nghĩa Semantic Search và tối ưu hóa voucher); và giới thiệu giao diện các màn hình chính của ứng dụng.
-    \item \textbf{Chương 6: Kết luận và Hướng phát triển} -- Tổng kết những thành quả đã đạt được, chỉ ra các mặt hạn chế còn tồn tại và đề xuất định hướng mở rộng, nâng cấp hệ thống trong tương lai.
+    \item \textbf{Chương 1: Giới thiệu} -- Trình bày bối cảnh thực tiễn, tính cấp thiết của đề tài, mục tiêu, phạm vi, phương pháp triển khai và những đóng góp chính của khóa luận.
+    \item \textbf{Chương 2: Cơ sở lý thuyết và Nền tảng công nghệ} -- Khái quát các nền tảng công nghệ ứng dụng trong dự án, bao gồm kiến trúc Client-Server, Spring Boot 3, Spring Security, JWT, Spring Data JPA, React 19, Redux Toolkit, MySQL, Stripe Payment Gateway, WebSocket, cùng các kỹ thuật LLM, phân loại văn bản 2 tầng và truy hồi ngữ nghĩa Hybrid RAG.
+    \item \textbf{Chương 3: Phân tích và Thu thập yêu cầu} -- Xác định bài toán nghiệp vụ, phân tích yêu cầu chức năng, yêu cầu phi chức năng, biểu đồ ca sử dụng và các bảng đặc tả ca sử dụng tiêu biểu.
+    \item \textbf{Chương 4: Phân tích và Thiết kế hệ thống} -- Trình bày kiến trúc tổng thể, sơ đồ triển khai, sơ đồ kiến trúc phân hệ AI, các biểu đồ tuần tự, mô hình ERD 21 bảng và từ điển dữ liệu.
+    \item \textbf{Chương 5: Xây dựng, Thực nghiệm và Triển khai hệ thống} -- Mô tả môi trường phát triển, cài đặt mã nguồn trọng yếu; trình bày kết quả kiểm thử tự động tích hợp/bảo mật/đồng thời (24 tests Maven), kết quả hai bộ thực nghiệm AI định lượng (Kiểm duyệt 2 tầng trên Java và Weighted Hybrid RAG trên 1.000 món) kèm phân tích thẳng thắn các giới hạn thực nghiệm; và minh họa giao diện chính của ứng dụng.
+    \item \textbf{Chương 6: Kết luận và Hướng phát triển} -- Tổng kết thành quả, nhìn nhận hạn chế kỹ thuật còn tồn tại và đề xuất hướng phát triển trong tương lai.
 \end{itemize}
 
 % =========================================================================
@@ -301,7 +307,7 @@ Spring Data JPA nâng cao hơn nữa năng suất phát triển bằng việc cu
 \subsection{React 19, Kiến trúc Component-based và Virtual DOM}
 React là một thư viện JavaScript mã nguồn mở được phát triển bởi Facebook (Meta), đóng vai trò nền tảng trong việc xây dựng các giao diện người dùng tương tác cho ứng dụng web hiện đại. React hoạt động theo mô hình \textit{Component-based}, trong đó toàn bộ giao diện phức tạp được phân rã thành các thành phần nhỏ, độc lập và có khả năng tái sử dụng cao.
 
-Điểm đột phá của React là cơ chế \textbf{Virtual DOM (Mô hình đối tượng tài liệu ảo)}. Thay vì thao tác trực tiếp trên cây DOM thật của trình duyệt (vốn là một thao tác tốn kém về mặt hiệu năng tính toán), React duy trì một bản sao ảo của cây DOM trong bộ nhớ. Khi trạng thái (state) của một thành phần thay đổi, React sẽ tính toán sự sai khác giữa cây Virtual DOM mới và cũ thông qua thuật toán so sánh Diffing Algorithm, sau đó chỉ cập nhật những phần tử thực sự thay đổi trên DOM thật. Cơ chế này đảm bảo ứng dụng đạt tốc độ kết xuất hình ảnh cực nhanh và mang lại trải nghiệm mượt mà cho người dùng.
+Đặc trưng kỹ thuật cốt lõi của React là cơ chế \textbf{Virtual DOM (Mô hình đối tượng tài liệu ảo)}. Thay vì thao tác trực tiếp trên cây DOM thật của trình duyệt (vốn là một thao tác tốn kém về mặt hiệu năng tính toán), React duy trì một bản sao ảo của cây DOM trong bộ nhớ. Khi trạng thái (state) của một thành phần thay đổi, React sẽ tính toán sự sai khác giữa cây Virtual DOM mới và cũ thông qua thuật toán so sánh Diffing Algorithm, sau đó chỉ cập nhật những phần tử thực sự thay đổi trên DOM thật. Cơ chế này giúp ứng dụng đạt tốc độ kết xuất mượt mà và dễ bảo trì theo từng thành phần.
 
 \subsection{Quản lý Trạng thái Tập trung với Redux Toolkit và Redux Thunk}
 Khi quy mô ứng dụng thương mại điện tử mở rộng với hàng chục màn hình và nhiều luồng dữ liệu tương tác qua lại (thông tin người dùng đăng nhập, giỏ hàng, danh sách nhà hàng, kết quả tìm kiếm, thông báo hệ thống), việc truyền dữ liệu thủ công giữa các component cha -- con (prop drilling) trở nên cồng kềnh và khó kiểm soát.
@@ -330,7 +336,7 @@ MySQL là một trong những hệ quản trị cơ sở dữ liệu quan hệ n
 \section{Cổng Thanh toán Trực tuyến Stripe và Tiêu chuẩn Bảo mật PCI DSS}
 Stripe là một trong những nền tảng hạ tầng tài chính và cổng thanh toán điện tử hàng đầu thế giới, hỗ trợ thanh toán thẻ quốc tế (Visa, MasterCard, American Express) với quy trình tích hợp hiện đại.
 
-Việc tích hợp Stripe vào hệ thống mang lại các lợi thế kỹ thuật vượt trội:
+Việc tích hợp Stripe vào hệ thống mang lại nhiều lợi thế kỹ thuật thiết thực:
 \begin{itemize}
     \item \textbf{Mô hình Stripe Checkout Session:} Thay vì máy chủ tự thu thập số thẻ ngân hàng của khách hàng (yêu cầu phải kiểm định tiêu chuẩn bảo mật PCI DSS Cấp độ 1 vô cùng tốn kém), ứng dụng khởi tạo một phiên thanh toán an toàn tại máy chủ Stripe, sau đó chuyển hướng trình duyệt của khách hàng tới trang thanh toán bảo vệ độc quyền của Stripe. Toàn bộ thông tin thẻ được token hóa trực tiếp trên hạ tầng bảo mật của Stripe.
     \item \textbf{Xử lý Chuyển hướng An toàn:} Sau khi hoàn tất giao dịch hoặc người dùng bấm hủy, Stripe sẽ tự động chuyển hướng người dùng trở lại các đường dẫn đã được cấu hình trước tại hệ thống frontend: \texttt{/payment/success/:id} hoặc \texttt{/payment/fail}, kèm theo cơ chế xác thực cập nhật trạng thái đơn hàng tại backend.
@@ -360,56 +366,57 @@ Khi có đơn hàng mới phát sinh hoặc có sự thay đổi trạng thái g
 
 \section{Mô hình Ngôn ngữ Lớn (LLM) và Hệ thống Hỗ trợ Ra Quyết định (DSS) trong Quản trị F\&B}
 \subsection{Tổng quan về Mô hình Ngôn ngữ Lớn và API Google Gemini 2.5 Flash}
-Sự phát triển đột phá của các mô hình ngôn ngữ lớn (Large Language Models -- LLM) dựa trên kiến trúc Transformer đã mở ra kỷ nguyên mới cho việc tự động hóa phân tích dữ liệu và tư vấn chiến lược doanh nghiệp. Khác với các thuật toán thống kê truyền thống vốn chỉ cung cấp các bảng số liệu rời rạc, LLM có năng lực thấu hiểu ngữ cảnh nghiệp vụ sâu sắc, tổng hợp dữ liệu định lượng và diễn đạt thành các bản tóm tắt chiến lược mạch lạc bằng ngôn ngữ tự nhiên.
+Sự phát triển mạnh mẽ của các mô hình ngôn ngữ lớn (Large Language Models -- LLM) dựa trên kiến trúc Transformer đã mở ra nhiều hướng ứng dụng hiệu quả cho bài toán tổng hợp dữ liệu và hỗ trợ phân tích vận hành doanh nghiệp. Khác với các báo cáo thống kê tĩnh chỉ trình bày bảng số liệu rời rạc, LLM hỗ trợ diễn đạt các chỉ số tổng hợp thành khuyến nghị mạch lạc bằng ngôn ngữ tự nhiên.
 
-Trong đề tài khóa luận này, hệ thống tích hợp API thế hệ mới \textbf{Google Gemini 2.5 Flash} (endpoint \texttt{v1beta/models/gemini-2.5-flash}). Đây là mô hình trí tuệ nhân tạo được tối ưu hóa đặc biệt về tốc độ suy luận nhanh, chi phí vận hành thấp và khả năng tiếp nhận ngữ cảnh có cấu trúc lớn. Gemini được tích hợp vào hệ thống thông qua giao diện lập trình hướng dịch vụ RESTful với cơ chế xác thực API Key cấu hình qua biến môi trường, đóng vai trò là khối óc phân tích trực tuyến cho trợ lý quản trị \textbf{AI Copilot}.
+Trong đề tài khóa luận này, hệ thống tích hợp \textbf{Google Gemini 2.5 Flash} (endpoint \texttt{v1beta/models/gemini-2.5-flash}) thông qua REST API với API Key cấu hình qua biến môi trường, đóng vai trò lớp xử lý ngôn ngữ tự nhiên cho trợ lý quản trị \textbf{AI Copilot}, kết hợp tầng dự phòng cục bộ để bảo đảm tính ổn định khi API đám mây bị gián đoạn hoặc chạm giới hạn tần suất.
 
-\subsection{Kiến trúc Phòng thủ Hai tầng, Bộ 4 Tác tử AI Hành động (Agentic AI) và Menu Catalog RAG}
-Một trong những thách thức sống còn khi triển khai các dịch vụ AI đám mây trong môi trường quản trị sản xuất (Production) là rủi ro về tính sẵn sàng (Availability): các sự cố nghẽn kết nối, suy giảm tốc độ mạng, hoặc hiện tượng chạm ngưỡng giới hạn tần suất yêu cầu (Rate Limiting HTTP 429) có thể làm tê liệt chức năng trợ lý ảo.
+\subsection{Kiến trúc Hỗ trợ Ra Quyết định Hai tầng, Thẻ Hành động Có Kiểm soát và Weighted Hybrid RAG}
+Khi triển khai LLM trong một hệ thống vận hành thực tế, ba thách thức phổ biến nhất gồm: độ sẵn sàng khi mất kết nối hoặc vượt hạn mức API miễn phí, tính chính xác của đề xuất gắn với dữ liệu nghiệp vụ, và nguy cơ sinh thông tin sai lệch (Hallucination). Khóa luận giải quyết bài toán kỹ thuật này bằng ba thành phần chính:
 
-Để khắc phục rủi ro này và nâng tầm trợ lý ảo từ ``hệ thống hỏi-đáp thụ động'' thành ``hệ thống hỗ trợ điều hành chủ động'', khóa luận đề xuất và hiện thực hóa kiến trúc kết hợp các trụ cột công nghệ:
 \begin{enumerate}
-    \item \textbf{Chiến lược phòng thủ hai tầng (Two-tier Resilient DSS Architecture):}
+    \item \textbf{Chiến lược dự phòng hai tầng (Two-tier Resilient DSS Architecture):}
     \begin{itemize}
-        \item \textit{Tầng 1 -- Trí tuệ AI Đám mây (Primary Cloud LLM Engine):} Hệ thống tổng hợp chỉ số kinh doanh thực tế từ CSDL (tổng doanh thu/GMV, số đơn hoàn thành/hủy, Top 5 món bán chạy, món bán chậm, nguyên liệu cạn kho, điểm hài lòng CSAT) đóng gói vào System Prompt thích ứng theo vai trò (\textbf{Dual-Persona}: Chủ nhà hàng vs. Ban quản trị toàn sàn Super Admin) và gửi tới Google Gemini 2.5 Flash.
-        \item \textit{Tầng 2 -- Động cơ Heuristic DSS Cục bộ Dự phòng (Fallback Local DSS Engine):} Khi tiến trình gọi API đám mây bị quá thời gian chờ, chưa cấu hình API Key hoặc gặp lỗi mạng, hệ thống tự động kích hoạt Động cơ suy luận quy tắc Heuristic cục bộ bằng Java để trả về phân tích định lượng chính xác 100\% tức thì trong thời gian dưới 5 mili-giây.
+        \item \textit{Tầng 1 -- Google Gemini 2.5 Flash Cloud API:} Hệ thống tổng hợp chỉ số kinh doanh thực tế từ CSDL (tổng doanh thu/GMV, AOV động, số đơn hoàn thành/hủy, Top món bán chạy, nguyên liệu chạm ngưỡng an toàn, điểm CSAT) vào System Prompt phân tách theo vai trò (Chủ quán vs. Super Admin) gửi tới API Gemini.
+        \item \textit{Tầng 2 -- Động cơ Quy tắc Cục bộ Dự phòng (Fallback Heuristic DSS Engine):} Khi gọi API quá thời gian chờ, chưa cấu hình API Key hoặc gặp giới hạn tần suất (HTTP 429), hệ thống tự động chuyển sang bộ quy tắc Java nội bộ sử dụng trực tiếp số liệu SQL thực tế và vẫn trả về cấu trúc \texttt{agentAction} hợp lệ.
     \end{itemize}
-    \item \textbf{Động cơ Bộ 4 Tác tử AI Hành động (4-Action Agentic Action Decision Engine):} Sau khi phân tích ngữ cảnh, hệ thống tự động sinh cấu trúc \texttt{agentAction} kèm giao diện tương tác 1-Click cho phép người quản trị thực thi trực tiếp thay đổi xuống CSDL ngay trong luồng hội thoại:
+    \item \textbf{Gợi ý Hành động Có Cấu trúc (Structured Action Parsing, Human-in-the-Loop):} Thay vì cho phép mô hình tự ý ghi sửa CSDL, mô hình Gemini chỉ được gắn thẻ hành động gợi ý \texttt{<<<AGENT\_ACTION>>>}; hàm \texttt{parseGeminiAgentAction()} phía Backend kiểm tra lại điều kiện hợp lệ trên CSDL trước khi hiển thị nút bấm xác nhận cho quản trị viên:
     \begin{itemize}
-        \item \textit{Chủ nhà hàng 1 (\texttt{LOCK\_FOOD\_AVAILABILITY}):} Tự động phát hiện nguyên liệu chạm ngưỡng an toàn và đề xuất nút \textit{``Tạm khóa món ăn trên Menu''} để tránh đơn hàng bị hủy do thiếu món.
-        \item \textit{Chủ nhà hàng 2 (\texttt{CREATE\_RESTAURANT\_COUPON}):} Phân tích doanh số và tỷ lệ giữ chân khách, đề xuất nút \textit{``Kích hoạt Voucher Tri Ân''} (mã \texttt{TRIAN\_AI}: giảm 15\% cho đơn từ 150.000đ) với 1 cú nhấp chuột.
-        \item \textit{Super Admin 1 (\texttt{MODERATE\_REVIEW}):} Bộ giám sát \textit{AI Content Moderation Sentinel} tự động quét toàn sàn, phát hiện đánh giá độc hại/mất an toàn thực phẩm và đề xuất nút \textit{``Gỡ bỏ đánh giá \& Phục hồi uy tín đối tác''}.
-        \item \textit{Super Admin 2 (\texttt{CREATE\_GLOBAL\_COUPON}):} Phân tích GMV và lưu lượng toàn sàn, đề xuất nút \textit{``Kích hoạt Chiến dịch Voucher Toàn sàn''} (mã \texttt{FREESHIP\_AI}: Freeship 15.000đ cho đơn từ 100.000đ) để kích cầu tăng trưởng.
+        \item \textit{Chủ nhà hàng 1 (\texttt{LOCK\_FOOD\_AVAILABILITY}):} Gom nhóm các món ăn chịu ảnh hưởng bởi nguyên liệu chạm ngưỡng \texttt{minThreshold} và gợi ý khóa bán phòng ngừa trên thực đơn.
+        \item \textit{Chủ nhà hàng 2 (\texttt{CREATE\_RESTAURANT\_COUPON}):} Dựa trên giá trị đơn trung bình thực tế ($\text{AOV}$) của quán, đề xuất mã kích cầu với ngưỡng động $\text{AOV} \times 1,25$ cùng cơ chế cập nhật lặp Idempotent tại \texttt{CouponServiceImpl}.
+        \item \textit{Super Admin 1 (\texttt{MODERATE\_REVIEW}):} Hệ thống \textit{AI Sentinel} chạy quy trình kiểm duyệt 2 tầng, trả về hàng đợi các bình luận vi phạm hoặc cần xem xét (\texttt{TOXIC}, \texttt{MALICIOUS}, \texttt{PENDING\_REVIEW}) để quản trị viên duyệt gỡ từng mục.
+        \item \textit{Super Admin 2 (\texttt{CREATE\_GLOBAL\_COUPON}):} Tính toán $\text{AOV}$ toàn sàn và đề xuất chiến dịch khuyến mãi liên nhà hàng theo ngưỡng động ($\text{AOV} \times 1,30$).
     \end{itemize}
-    \item \textbf{Cơ chế Tự phục hồi Mẫu Sentinel (Self-healing Demo Data Sentinel) và Khả năng cập nhật lặp Idempotent:} Nhằm phục vụ quy trình đánh giá, bảo vệ khóa luận và vận hành thực tế không bị gián đoạn, phương thức \texttt{getOrCreateToxicReview()} tự động tái tạo một bản ghi đánh giá vi phạm mẫu khi CSDL bị xóa sạch bởi các lượt kiểm duyệt trước đó, triệt tiêu 100\% rủi ro rỗng dữ liệu khi demo. Đồng thời, tầng dịch vụ \texttt{CouponServiceImpl} triển khai cơ chế cập nhật lặp Idempotent: nếu mã voucher đã tồn tại, hệ thống tự động cập nhật lại các thông số chiết khấu và kích hoạt trạng thái hiệu lực thay vì ném ngoại lệ dừng luồng.
-    \item \textbf{Kỹ thuật Truy xuất Tăng cường Danh mục Thực đơn (Menu Catalog RAG):} Phía ứng dụng khách hàng (\texttt{Chatbot.jsx}), Trợ lý Ẩm thực \textbf{AI Concierge} tự động truy vấn trước danh mục món bán chạy (\texttt{/api/food/popular}) và mã giảm giá hiệu lực (\texttt{/api/coupons}) để ghép ngữ cảnh thực tế vào câu trả lời, kết xuất thẻ món ăn kèm ảnh thật, giá tiền, mã ưu đãi và liên kết sâu (\texttt{?foodId=...}) giúp khách hàng bấm đặt món chỉ với một thao tác.
+    \item \textbf{Truy xuất Tăng cường Lai có Trọng số cho Khách hàng (Weighted Hybrid RAG):} Phía Backend (\texttt{CustomerChatServiceImpl}), mỗi món ăn được biểu diễn thành văn bản thực thể (loại bỏ giá số để tránh nhiễu tần suất từ), lập chỉ mục song song bằng \textbf{Okapi BM25} (có dấu và bỏ dấu Unicode NFC) và \textbf{Dense Vector} (\texttt{gemini-embedding-001}, tự động làm mới/xóa cache khi thực đơn thay đổi qua \texttt{FoodServiceImpl}), hợp nhất qua \textbf{Weighted Reciprocal Rank Fusion (Weighted RRF)} để chọn Top 12 món đưa vào Prompt với quy tắc \textbf{Strict Grounding} mã món (\texttt{dishId}). Phía Client (\texttt{Chatbot.jsx}) trang bị tầng dự phòng xếp hạng trọng số \textbf{WSM} khi ngoại tuyến.
 \end{enumerate}
 
-\subsection{Xử lý Ngôn ngữ Tự nhiên (NLP) trong Kiểm duyệt Đánh giá và Tìm kiếm Ngữ nghĩa}
-Trong môi trường thương mại điện tử F\&B, các phương pháp lọc văn bản truyền thống dựa trên danh sách từ cấm (Blacklist Regex) và so khớp chuỗi SQL chính xác (\texttt{WHERE name LIKE '\%...\%'}) bộc lộ hai nhược điểm chí mạng:
+\subsection{Kiểm duyệt Nội dung 2 Tầng và Truy hồi Ngữ nghĩa Lai (Weighted RRF + WSM)}
+Trong bài toán kiểm duyệt đánh giá và tìm kiếm thực đơn F\&B, các phương pháp tĩnh truyền thống bộc lộ hai hạn chế lớn:
 \begin{enumerate}
-    \item \textbf{Hạn chế của bộ lọc từ khóa tĩnh:} Người dùng mạng xã hội thường sử dụng teencode, biến thể ký tự (như \textit{d!t}, \textit{nhu c*t}, \textit{vcl}), lối nói mỉa mai châm biếm (sarcasm) hoặc phản ánh nguy cơ dị vật, ngộ độc vệ sinh an toàn thực phẩm mà không dùng từ ngữ thô tục. Bộ lọc từ khóa tĩnh bỏ sót tới hơn 70\% các trường hợp vi phạm thực tế. Việc ứng dụng mô hình NLP phân tích ngữ cảnh (Semantic Context Analysis) cho phép hiểu trọn vẹn ngữ nghĩa câu văn, phân biệt chính xác giữa lời phê bình mang tính xây dựng và sự phỉ báng độc hại.
-    \item \textbf{Hạn chế của truy vấn SQL so khớp chuỗi:} Khách hàng có xu hướng tìm kiếm theo ngôn ngữ tự nhiên biểu đạt tâm trạng, thời tiết, chế độ dinh dưỡng (như \textit{``trời lạnh thèm ăn lẩu ấm cay''}, \textit{``món giàu đạm cho người tập gym''}). Truy vấn chuỗi chính xác dẫn tới tỷ lệ không ra kết quả (Zero-Result Rate) lên tới 100\%. Giải pháp Semantic Search kết hợp Intent Parsing (bóc tách thực thể khẩu vị, nhiệt độ, ngân sách) và Query Expansion (sinh từ khóa đồng nghĩa và nhãn ẩm thực) giúp nâng cao vượt bậc tỷ lệ truy hồi món ăn phù hợp.
+    \item \textbf{Kiến trúc Kiểm duyệt 2 Tầng (Two-Stage Semantic Cascade) thay cho Blacklist \& Thiên vị Số sao:} Các bộ lọc thô như \texttt{Rating <= 2} dễ xóa oan khiếu nại vệ sinh an toàn thực phẩm thật (ví dụ khách đánh giá 1 sao phản ánh ngộ độc/dị vật), còn Blacklist Regex bỏ sót teencode, biến thể ký tự và ngôn từ mỉa mai. Đề tài thiết kế bộ lọc Tầng 1 chấm điểm nghi vấn \emph{thuần văn bản} (không sử dụng số sao) thông qua độ tương đồng cosine trên \textbf{Character 3-gram + Word N-gram} với các mẫu đối chứng (Toxic vs. Benign Prototypes) kết hợp quy tắc bảo vệ từ lóng tích cực và phản ánh vệ sinh:
+    \begin{equation}
+    S_{\text{stage1}}(x) = \text{clip}_{[0,1]}\Big(\alpha \cdot \Delta_{\text{local}}(x) + \gamma \cdot \Delta_{\text{emb}}(x) + w_{\text{lex}}(x) - w_{\text{safe}}(x)\Big)
+    \end{equation}
+    Chỉ các đánh giá vượt ngưỡng chọn lọc trên tập Dev ($\tau = 0,05$) mới được leo thang lên Tầng 2 (\textbf{Gemini 2.5 Flash Batch Judge}) để phân loại vào 4 nhãn tường minh: \texttt{CLEAN}, \texttt{CONSTRUCTIVE} (góp ý xây dựng và khiếu nại vệ sinh thật), \texttt{TOXIC} và \texttt{MALICIOUS}. Khi mất kết nối hoặc vượt hạn mức API, các ca phản ánh vệ sinh được chuyển an toàn vào trạng thái chờ duyệt (\texttt{PENDING\_REVIEW}) thay vì kết tội tự động.
+    \item \textbf{Truy hồi Lai Weighted RRF (Sparse BM25 + Dense Vector) và Tầng Dự phòng Xếp hạng Trọng số WSM:} Để khắc phục tỷ lệ trả về rỗng cao của truy vấn \texttt{SQL LIKE} khi khách tìm món theo mô tả tự nhiên, Backend kết hợp điểm thưa \textbf{Okapi BM25} ($k_1 = 1,5$, $b = 0,75$, lập chỉ mục kép có dấu và không dấu tiếng Việt) cùng xếp hạng cosine trên không gian nhúng đặc \cite{robertson2009, lewis2020}, sau đó hợp nhất thứ hạng bằng công thức \textbf{Weighted RRF} ưu tiên nhánh ngữ nghĩa ($w_{\text{Dense}} = 0,80$, $w_{\text{BM25}} = 0,20$) nhằm hạn chế nhiễu khớp từ khóa chung \cite{cormack2009}:
+    \begin{equation}
+    \text{Score}_{\text{Weighted-RRF}}(d) = \frac{w_{\text{BM25}}}{k + \text{rank}_{\text{BM25}}(d)} + \frac{w_{\text{Dense}}}{k + \text{rank}_{\text{Dense}}(d)}, \quad k = 60,\ w_{\text{BM25}} = 0,20,\ w_{\text{Dense}} = 0,80
+    \end{equation}
+    Khi API đám mây không khả dụng, Frontend kích hoạt hàm xếp hạng tổng trọng số (\textbf{Weighted Sum Model -- WSM}) \cite{triantaphyllou2000}:
+    \begin{equation}
+    S_{\text{WSM}}(d) = 0,60 \cdot \text{TextMatch}(d) + 0,25 \cdot \text{PriceFit}(d) + 0,15 \cdot \text{Popularity}(d)
+    \end{equation}
 \end{enumerate}
 
-\subsection{Thuật toán Tối ưu hóa Ràng buộc Tổ hợp và Phân tích Khoảng cách Ngưỡng Kích cầu Giỏ hàng}
-Bài toán áp dụng mã ưu đãi trong các hệ thống F\&B hiện đại không còn đơn thuần là chọn một mã giảm giá ngẫu nhiên, mà là một bài toán \textbf{Tối ưu hóa Ràng buộc Tổ hợp (Combinatorial Constraint Optimization)}:
-\begin{equation}
-\max_{c \in \mathcal{C}_{\text{valid}}} \text{Discount}(c, \text{CartTotal}) \quad \text{với} \quad \mathcal{C}_{\text{valid}} = \{ c \in \mathcal{C} \mid \text{CartTotal} \ge \text{MinOrder}(c) \land \text{IsActive}(c) \}
-\end{equation}
-Trong đó hàm chiết khấu thực tế phải xét tới giá trị giảm trần tối đa (Discount Cap):
-\begin{equation}
-\text{Discount}(c, V) = 
-\begin{cases} 
-\min(V \times r_c, \text{Cap}_c) & \text{nếu } c \text{ là giảm phần trăm} \\
-v_c & \text{nếu } c \text{ là giảm số tiền cố định}
-\end{cases}
-\end{equation}
-Bên cạnh đó, đề tài xây dựng thuật toán \textbf{Phân tích Khoảng cách Ngưỡng (Upsell Gap Analysis)}:
-\begin{equation}
-\Delta_{\text{gap}} = \min_{c \in \mathcal{C} \setminus \mathcal{C}_{\text{valid}}} (\text{MinOrder}(c) - \text{CartTotal}) \quad \text{sao cho} \quad \Delta_{\text{gap}} \le \text{Threshold}
-\end{equation}
-Khi khách hàng chỉ còn thiếu một khoảng tiền nhỏ ($\Delta_{\text{gap}} \le 30.000$đ) để đạt ngưỡng hưởng một mã giảm giá có giá trị lớn hơn nhiều, hệ thống chủ động gợi ý bổ sung các món ăn kèm (Side dishes, nước uống) có giá trị xấp xỉ $\Delta_{\text{gap}}$. Cơ chế này mang lại lợi ích kép: khách hàng nhận thêm món ăn với chi phí thực tế gần như tương đương, trong khi nhà hàng gia tăng đáng kể giá trị đơn hàng trung bình (Average Order Value -- AOV).
+\subsection{Kiểm soát Khuyến mãi Ràng buộc và Định giá Ngưỡng Kích cầu Động (Dynamic AOV)}
+Bài toán khuyến mãi trong hệ thống được giải quyết ở hai mức bổ trợ nhau:
+\begin{itemize}
+    \item \textbf{Tối ưu hóa & An toàn Ràng buộc trong Giỏ hàng:} Tại thời điểm thanh toán, máy chủ xác thực chặt chẽ phạm vi hiệu lực (toàn sàn hoặc nhà hàng cụ thể), kiểm tra ngưỡng đơn tối thiểu $\text{CartTotal} \ge \text{MinOrder}(c)$ và giới hạn mức khấu trừ trong đoạn an toàn $[0, V_{\text{applicable}}]$ (kết hợp Auto-removal ở phía Client khi tổng giỏ suy giảm).
+    \item \textbf{Định giá Ngưỡng Kích cầu Giỏ hàng Động (Dynamic AOV Upsell Pricing):} Thay vì gán cứng ngưỡng mã giảm giá, Tác tử AI tính trực tiếp $\text{AOV}$ hiện tại từ các đơn hoàn thành trong CSDL và thiết lập ngưỡng kích cầu giỏ hàng theo nguyên lý Quản trị Doanh thu (Revenue Management \cite{talluri2004}):
+    \begin{equation}
+    T_{\min} = \max\left(50.000,\ \text{round}_{10.000}(\text{AOV} \times 1,25)\right), \quad D = \max\left(10.000,\ \text{round}_{5.000}(\text{AOV} \times 0,15)\right)
+    \end{equation}
+    Cách tiếp cận này khuyến khích khách hàng bổ sung thêm món phụ hoặc đồ uống (+25\% giá trị giỏ) để chạm ngưỡng ưu đãi, đồng thời giới hạn mức chiết khấu quanh 15\% nhằm bảo toàn biên lợi nhuận cho nhà bán hàng.
+\end{itemize}
 
 
 % =========================================================================
@@ -463,7 +470,7 @@ Hệ thống được chia thành các phân hệ chức năng tương ứng v�
         \item Xem danh sách toàn bộ người dùng trong hệ thống và khóa/mở hoặc phân quyền tài khoản.
         \item Xem danh sách các nhà hàng trên toàn hệ thống và thực hiện xóa các nhà hàng vi phạm chính sách sàn.
         \item Kiểm duyệt danh sách đánh giá theo từng nhà hàng được chọn và xóa bỏ các bài viết có nội dung phản cảm, vi phạm chuẩn mực.
-        \item Tương tác với \textbf{Platform Executive AI Copilot \& AI Content Moderation Sentinel}: giám sát tổng GMV toàn sàn, phân tích chỉ số hài lòng CSAT và kích hoạt các quyết định tác tử 1-Click: (i) Gỡ bỏ đánh giá vi phạm chuẩn mực cộng đồng hoặc an toàn thực phẩm (\texttt{MODERATE\_REVIEW}) với sự hỗ trợ của cơ chế tự phục hồi dữ liệu mẫu (\textbf{Self-healing Demo Data Sentinel}); (ii) Kích hoạt chiến dịch Mega Sale toàn sàn phát hành mã giảm giá quy mô lớn (\texttt{CREATE\_GLOBAL\_COUPON}: mã \texttt{FREESHIP\_AI} tài trợ 15.000đ vận chuyển).
+        \item Tương tác với \textbf{Platform Executive AI Copilot \& AI Sentinel Kiểm duyệt 2 tầng}: giám sát tổng GMV toàn sàn, phân tích chỉ số hài lòng CSAT và kích hoạt các quyết định tác tử 1-Click: (i) Duyệt hàng đợi đánh giá vi phạm từ bộ lọc 2 tầng bảo vệ khiếu nại vệ sinh thật (\texttt{MODERATE\_REVIEW}); (ii) Kích hoạt chiến dịch khuyến mãi toàn sàn theo $\text{AOV}$ động $\times 1,30$ (\texttt{CREATE\_GLOBAL\_COUPON}).
         \item Khởi tạo các mã giảm giá áp dụng toàn sàn (Global Coupons) với điều kiện ràng buộc giá trị đơn tối thiểu.
         \item Báo cáo thống kê doanh thu toàn sàn, tổng quan mạng lưới nhà hàng đối tác và biểu đồ tăng trưởng.
     \end{itemize}
@@ -476,10 +483,10 @@ Hệ thống được chia thành các phân hệ chức năng tương ứng v�
 
 \subsection{Yêu cầu Phi Chức năng}
 \begin{itemize}
-    \item \textbf{Hiệu năng và Tốc độ phản hồi:} Thời gian phản hồi của các thao tác truy vấn dữ liệu thông thường (lấy danh sách nhà hàng, tải thực đơn) phải đạt dưới 500ms trong điều kiện tải mạng trung bình. Độ trễ phát sóng sự kiện qua kênh WebSocket đạt dưới 50ms.
-    \item \textbf{Bảo mật và An toàn thông tin:} Toàn bộ mật khẩu của người dùng phải được mã hóa một chiều bằng thuật toán BCrypt với Salt ngẫu nhiên trước khi lưu trữ vào cơ sở dữ liệu. Mọi liên lạc trao đổi dữ liệu định danh đều sử dụng JWT được ký bảo mật. Cơ chế thanh toán phải tuân thủ chuẩn an toàn PCI DSS thông qua Stripe.
-    \item \textbf{Tính sẵn sàng và Toàn vẹn dữ liệu:} Hệ thống phải đảm bảo các giao dịch đặt hàng và thanh toán hoạt động theo nguyên lý ACID. Nếu xảy ra sự cố trong quá trình ghi dữ liệu, cơ sở dữ liệu phải được hoàn tác trọn vẹn, không để xảy ra hiện tượng đơn hàng bị trừ tiền nhưng không có bản ghi trong hệ thống. Động cơ AI có cơ chế dự phòng Heuristic DSS đảm bảo tính sẵn sàng 100\%.
-    \item \textbf{Tính khả dụng và Trải nghiệm người dùng (UI/UX):} Giao diện được tối ưu hóa cho phong cách Dark Mode, hình ảnh món ăn sắc nét, font chữ hiện đại, tương thích tốt trên các trình duyệt phổ biến (Google Chrome, Firefox, Safari, Microsoft Edge) và hỗ trợ giao diện co giãn trên nhiều kích thước màn hình.
+    \item \textbf{Hiệu năng và Tốc độ phản hồi:} Thời gian phản hồi của các thao tác truy vấn dữ liệu thông thường (lấy danh sách nhà hàng, tải thực đơn) hướng tới ngưỡng dưới 500ms ở tải trung bình; thông báo đơn hàng qua kênh WebSocket truyền đẩy tức thời theo sự kiện thay vì phải chờ hết chu kỳ thăm dò HTTP Polling.
+    \item \textbf{Bảo mật và An toàn thông tin:} Toàn bộ mật khẩu người dùng được mã hóa một chiều bằng thuật toán BCrypt trước khi lưu trữ. Các API quản trị và giao dịch được bảo vệ bằng JWT, kiểm soát phân quyền RBAC và kiểm tra quyền sở hữu tài nguyên (\texttt{AdminAuthorizationService}) chống IDOR chéo nhà hàng; kết nối WebSocket xác thực JWT ở bước bắt tay; thanh toán thẻ tuân thủ chuẩn PCI DSS qua Stripe kèm xác thực chữ ký Webhook.
+    \item \textbf{Tính sẵn sàng và Toàn vẹn dữ liệu:} Giao dịch đặt hàng và trừ kho tuân thủ nguyên lý ACID. Khi xảy ra lỗi trừ kho, giao dịch được rollback hoàn toàn tránh sai lệch dữ liệu; động cơ AI có cơ chế dự phòng Heuristic DSS cục bộ khi mất API đám mây.
+    \item \textbf{Tính khả dụng và Trải nghiệm người dùng (UI/UX):} Giao diện Dark Mode sắc nét, tương thích trên các trình duyệt phổ biến (Chrome, Firefox, Safari, Edge) và co giãn đa kích thước màn hình.
 \end{itemize}
 
 \clearpage
@@ -638,13 +645,13 @@ Lỗi cú pháp ký tự đặc biệt trong mã: Đã được xử lý triệt
 3. Nếu chọn Stripe: Hệ thống gọi Stripe SDK tạo Session thanh toán theo số tiền thực tế (đã trừ khuyến mãi) và chuyển hướng khách tới Stripe Checkout.\newline
 4. Khách hàng nhập thông tin thẻ hợp lệ và xác nhận thanh toán.\newline
 5. Stripe xử lý giao dịch thành công và chuyển hướng người dùng về \texttt{/payment/success/:id}.\newline
-6. Phía Client kích hoạt API callback \texttt{PUT /api/order/\{id\}/complete-payment} (đã mở khóa \texttt{permitAll} an toàn).\newline
-7. Máy chủ cập nhật trạng thái đơn hàng thành \texttt{PAID} và hiển thị giao diện xác nhận kèm liên kết xuất hóa đơn điện tử. \\ \hline
+6. Phía Client kích hoạt \texttt{PUT /api/order/\{id\}/complete-payment} (yêu cầu JWT hợp lệ, kiểm tra đúng chủ đơn và đối soát trạng thái phiên Stripe), song song với kênh \texttt{POST /api/stripe/webhook} xác thực chữ ký \texttt{Stripe-Signature}.\newline
+7. Máy chủ cập nhật trạng thái đơn hàng thành \texttt{PAID} (lũy đẳng idempotent) và hiển thị giao diện xác nhận kèm liên kết xuất hóa đơn điện tử. \\ \hline
 \textbf{Luồng thay thế} & 
 1a. Khách hàng chọn thanh toán \texttt{COD}: Máy chủ trả về \texttt{payment\_url = null}; ứng dụng chuyển thẳng sang trang Lịch sử đơn hàng (\texttt{/my-profile/orders}) ở trạng thái \texttt{PENDING} chờ quán xác nhận.\newline
-4a. Khách hàng hủy trên giao diện Stripe: Stripe chuyển hướng về \texttt{/payment/fail}; đơn hàng giữ trạng thái \texttt{PENDING} và khách có thể bấm ``Thanh toán ngay'' lại sau. \\ \hline
+4a. Khách hàng hủy trên giao diện Stripe: Stripe chuyển hướng về \texttt{/payment/fail}; đơn hàng giữ trạng thái \texttt{PENDING} và khách có thể bấm ``Thanh toán ngay'' lại sau (hoặc tự động hủy hoàn kho qua \texttt{OrderExpirationJob} nếu quá hạn). \\ \hline
 \textbf{Luồng ngoại lệ} & 
-Mất kết nối hoặc token hết hạn khi Stripe redirect: Nhờ mở khóa endpoint \texttt{complete-payment}, trạng thái thanh toán của đơn vẫn được ghi nhận chính xác, đồng thời chủ quán vẫn có nút ``Xác nhận đã thanh toán'' dự phòng. \\ \hline
+Mất kết nối hoặc token hết hạn khi Stripe redirect: Kênh \texttt{POST /api/stripe/webhook} (xác thực chữ ký Stripe) vẫn bảo đảm cập nhật trạng thái \texttt{PAID} cho đơn hàng khi giao dịch thành công, đồng thời chủ quán có nút xác nhận dự phòng trên bảng quản trị. \\ \hline
 \end{tabularx}
 \end{table}
 
@@ -742,22 +749,22 @@ Tài khoản không phải ROLE\_ADMIN cố tình gọi API kiểm duyệt: Spri
 \small
 \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Tên ca sử dụng} & \textbf{Tham vấn Quản trị \& Thực thi Tác tử AI Hành động (Dual-Persona Agentic AI)} \\ \hline
+\textbf{Tên ca sử dụng} & \textbf{Tham vấn Quản trị \& Gợi ý Hành động Có Kiểm soát (AI Copilot)} \\ \hline
 \textbf{Mã ca sử dụng} & UC-09 \\ \hline
 \textbf{Tác nhân} & Chủ nhà hàng (Restaurant Owner), Quản trị viên Sàn (Super Admin) \\ \hline
-\textbf{Mô tả} & Cho phép Chủ quán và Super Admin tra cứu chỉ số vận hành theo thời gian thực, nhận phân tích chiến lược từ Google Gemini 2.5 Flash (hoặc Heuristic DSS dự phòng) kèm thẻ hành động tự động 1-Click. \\ \hline
-\textbf{Tiền điều kiện} & Người dùng đã đăng nhập với vai trò \texttt{ROLE\_RESTAURANT\_OWNER} hoặc \texttt{ROLE\_ADMIN}. \\ \hline
-\textbf{Hậu điều kiện} & Hiển thị 4 thẻ KPI theo vai trò, phản hồi Markdown và thẻ đề xuất hành động (\texttt{agentAction}) sẵn sàng thực thi xuống CSDL. \\ \hline
+\textbf{Mô tả} & Cho phép Chủ quán và Super Admin tra cứu chỉ số vận hành theo thời gian thực, nhận phân tích từ Google Gemini 2.5 Flash (hoặc Heuristic DSS dự phòng) kèm thẻ gợi ý hành động có cấu trúc chờ người quản trị xác nhận thi hành 1-Click. \\ \hline
+\textbf{Tiền điều kiện} & Người dùng đã đăng nhập với vai trò \texttt{ROLE\_RESTAURANT\_OWNER} (đúng nhà hàng sở hữu) hoặc \texttt{ROLE\_ADMIN}. \\ \hline
+\textbf{Hậu điều kiện} & Hiển thị 4 thẻ KPI theo vai trò, phản hồi Markdown và thẻ đề xuất hành động (\texttt{agentAction}) sẵn sàng thực thi xuống CSDL sau khi xác nhận. \\ \hline
 \textbf{Luồng cơ bản} & 
 1. Người quản trị chọn mục ``Trợ lý AI Copilot'' trên thanh điều hướng.\newline
-2. Giao diện tự động gọi \texttt{GET /api/admin/ai/copilot/quick-insights/\{id\}} (với \texttt{0} cho Super Admin) và hiển thị 4 thẻ KPI tương ứng vai trò.\newline
+2. Giao diện gọi \texttt{GET /api/admin/ai/copilot/quick-insights/\{id\}} (với \texttt{0} cho Super Admin) qua \texttt{AdminAuthorizationService} và hiển thị 4 thẻ KPI tương ứng vai trò.\newline
 3. Người quản trị nhập câu hỏi hoặc bấm câu hỏi gợi ý (ví dụ: Chủ quán chọn ``Cảnh báo nguyên liệu sắp hết''; Super Admin chọn ``Kiểm duyệt bình luận độc hại'').\newline
 4. Hệ thống gửi \texttt{POST /api/admin/ai/copilot/chat}.\newline
-5. Backend tổng hợp số liệu từ DB, gọi Google Gemini 2.5 Flash (hoặc kích hoạt Heuristic DSS dự phòng) và gọi \texttt{determineAgentAction()} để sinh gói \texttt{agentAction}.\newline
-6. Phía Client hiển thị báo cáo Markdown kèm thẻ \textbf{Tác tử AI Hành Động} tương tác.\newline
-7. Người dùng bấm nút Tác tử AI: Hệ thống thực thi khóa món cạn kho (\texttt{PUT /api/admin/food/\{foodId\}}) hoặc gỡ bỏ đánh giá vi phạm (\texttt{DELETE /api/reviews/\{reviewId\}}). \\ \hline
+5. Backend tổng hợp số liệu từ DB, gửi tới Google Gemini 2.5 Flash để sinh phân tích kèm thẻ hành động có cấu trúc \texttt{<<<AGENT\_ACTION>>>} (được \texttt{parseGeminiAgentAction()} kiểm chứng lại trên CSDL) hoặc rơi về \texttt{determineAgentAction()} + Heuristic DSS khi ngoại tuyến.\newline
+6. Phía Client hiển thị báo cáo Markdown kèm thẻ \textbf{Gợi ý Hành động AI} tương tác (hoặc hàng đợi nhiều bình luận vi phạm/cần xem xét để duyệt từng mục).\newline
+7. Người dùng bấm nút xác nhận (Human-in-the-Loop): Hệ thống thực thi khóa món theo nguyên liệu sắp cạn (\texttt{PUT /api/admin/food/\{foodId\}}), phát hành mã kích cầu AOV động (\texttt{POST /api/admin/coupons/...}) hoặc gỡ đánh giá vi phạm (\texttt{DELETE /api/reviews/\{reviewId\}}). \\ \hline
 \textbf{Luồng thay thế} & 
-5a. Gemini API quá hạn hoặc chưa cấu hình Key: Động cơ Heuristic DSS phân tách vai trò (Owner DSS vs. AI Content Moderation Sentinel) lập tức trả về phân tích và \texttt{agentAction} trong dưới 5ms. \\ \hline
+5a. Gemini API quá hạn hoặc chưa cấu hình Key: Động cơ Heuristic DSS phân tách vai trò (Owner DSS vs. AI Content Moderation Sentinel) lập tức trả về phân tích và \texttt{agentAction} nội bộ từ dữ liệu SQL. \\ \hline
 \textbf{Luồng ngoại lệ} & 
 Lỗi quyền truy cập hoặc mất kết nối CSDL: Hệ thống thông báo lỗi rõ ràng trên khung hội thoại. \\ \hline
 \end{tabularx}
@@ -780,8 +787,8 @@ Lỗi quyền truy cập hoặc mất kết nối CSDL: Hệ thống thông báo
 \textbf{Luồng cơ bản} & 
 1. Khách hàng nhấn xác nhận đặt hàng tại màn hình thanh toán.\newline
 2. Backend kiểm tra và lưu đơn hàng mới vào bảng \texttt{orders}.\newline
-3. Phương thức \texttt{depleteStockForOrder} duyệt qua từng món trong đơn, lấy danh sách nguyên liệu thành phần và trừ số lượng tồn kho theo số lượng món đặt mua.\newline
-4. Hệ thống ghi nhật ký xuất kho với hành động \texttt{AUTO\_DEPLETION} vào bảng \texttt{inventory\_log}. Nếu số lượng tồn kho về 0, hệ thống tự động đánh dấu \texttt{inStock = false}.\newline
+3. Phương thức \texttt{depleteStockForOrder} gom lượng tiêu thụ vào \texttt{TreeMap} theo thứ tự ID nguyên liệu tăng dần (tránh deadlock) và gọi truy vấn SQL nguyên tử có điều kiện \texttt{atomicDepleteStock} để khấu trừ số lượng tồn kho.\newline
+4. Hệ thống ghi nhật ký xuất kho với hành động \texttt{AUTO\_DEPLETION} vào bảng \texttt{inventory\_log}. Nếu bất kỳ nguyên liệu nào chạm ngưỡng 0, hệ thống tự động khóa món ăn liên quan trên thực đơn (\texttt{available = false}).\newline
 5. Backend đóng gói thông tin đơn hàng thành đối tượng \texttt{OrderNotificationDTO} và gọi \texttt{broadcastToRestaurant}.\newline
 6. WebSocket Server gửi tin nhắn JSON tới toàn bộ các kết nối đang mở của nhà hàng.\newline
 7. Phía Client nhận gói tin qua \texttt{OrderNotificationListener.jsx}, kích hoạt hàm \texttt{playOrderChime()} tạo chuông 3 âm sắc (E5 $\to$ G\#5 $\to$ B5) qua Web Audio API và cập nhật danh sách đơn hàng mà không cần tải lại trang. \\ \hline
@@ -807,16 +814,16 @@ Kết nối WebSocket bị ngắt do mạng gián đoạn: Phía Frontend có c�
 \textbf{Tiền điều kiện} & Người dùng mở giao diện khách hàng của nền tảng (không bắt buộc đăng nhập). \\ \hline
 \textbf{Hậu điều kiện} & Khách hàng nhận được thẻ món ăn trực quan khớp ngữ cảnh thực tế từ DB và mở nhanh thực đơn tại món ăn được gợi ý. \\ \hline
 \textbf{Luồng cơ bản} & 
-1. Khi truy cập trang chủ, component \texttt{Chatbot.jsx} nạp sẵn ngữ cảnh thực tế từ \texttt{GET /api/food/popular} và \texttt{GET /api/coupons}.\newline
+1. Backend nạp danh mục món ăn và làm nóng bất đồng bộ bộ nhớ đệm vector (\texttt{gemini-embedding-001}) khi ứng dụng khởi động; đồng thời \texttt{Chatbot.jsx} nạp ngữ cảnh gợi ý nhanh từ \texttt{/api/food/popular} và \texttt{/api/coupons}.\newline
 2. Người dùng bấm biểu tượng Chat nổi ở góc phải màn hình.\newline
-3. Người dùng chọn câu hỏi gợi ý (VD: ``Gợi ý cơm trưa ngon hôm nay'') hoặc nhập từ khóa món ăn.\newline
-4. Bộ truy xuất Menu Catalog RAG tìm kiếm món bán chạy phù hợp nhất kèm mã ưu đãi đang kích hoạt.\newline
-5. Giao diện kết xuất thẻ món ăn giàu thông tin gồm ảnh thực tế, giá niêm yết, tên nhà hàng, mẹo nhập mã \texttt{GIAM20K} và nút ``Xem Quán \& Đặt Món Ngay''.\newline
+3. Người dùng chọn câu hỏi gợi ý hoặc nhập mô tả nhu cầu tự nhiên (khẩu vị, món chay, ngân sách).\newline
+4. Frontend gửi yêu cầu tới \texttt{POST /api/chat/concierge}; Backend chạy truy xuất \textbf{Weighted Hybrid RAG} (0,20 BM25 + 0,80 Dense Cosine hợp nhất RRF $k=60$) chọn Top 12 món nhồi vào Gemini 2.5 Flash và kiểm chứng \texttt{dishId} (Strict Grounding).\newline
+5. Giao diện kết xuất câu trả lời kèm thẻ món ăn trực quan (ảnh thực tế, giá niêm yết, tên nhà hàng, mẹo mã ưu đãi) và nút ``Xem Quán \& Đặt Món Ngay''.\newline
 6. Khách hàng bấm nút: hệ thống điều hướng tới \texttt{/restaurant/\{city\}/\{name\}/\{id\}?foodId=\{foodId\}}, tự động cuộn mượt và làm nổi bật (highlight) đúng món ăn đó. \\ \hline
 \textbf{Luồng thay thế} & 
-4a. Khách hàng hỏi về danh sách nhà hàng, mã giảm giá hoặc quy định hủy đơn/giao hàng: Chatbot trích xuất thông tin trực tiếp từ Redux Store và trả lời tức thời. \\ \hline
+4a. Mất kết nối API hoặc chưa cấu hình Gemini Key: Backend trả cờ dự phòng để Client kích hoạt bộ chấm điểm đa tiêu chí cục bộ \textbf{Weighted Sum Scoring (WSM)} ($w_1=0,60; w_2=0,25; w_3=0,15$). \\ \hline
 \textbf{Luồng ngoại lệ} & 
-Backend tạm thời không tải được món phổ biến: Chatbot tự động chuyển sang món gợi ý dự phòng chuẩn (\textit{Cơm Sườn Cây Nướng Mật Ong}). \\ \hline
+Không tìm thấy món đáp ứng ngưỡng tự tin hoặc câu hỏi ngoài lề: Chatbot trả lời trung thực (\texttt{dishId = null}) và gợi ý tham khảo nhóm món phổ biến thay vì tự suy diễn món không tồn tại. \\ \hline
 \end{tabularx}
 \end{table}
 \clearpage
@@ -852,26 +859,26 @@ Sơ đồ vật lý triển khai các thành phần của hệ thống được 
 Theo Hình 4.1, hệ thống bao gồm 5 khối kiến trúc vật lý chính:
 \begin{itemize}
     \item \textbf{Khối Thiết bị Người dùng (Client Device):} Chạy trình duyệt web hiện đại (Chrome, Edge, Firefox, Safari) kết xuất gói bundle SPA của React 19 (Vite 8, Redux Toolkit, Web Audio API).
-    \item \textbf{Khối Máy chủ Ứng dụng (Application Server - Spring Boot 3.4):} Môi trường chạy JRE 17+, triển khai file \texttt{.jar} Spring Boot với Embedded Tomcat lắng nghe giao thức HTTP REST và WebSocket (\texttt{/ws/orders}) trên cổng 5454 cùng Agentic AI Decision Engine.
+    \item \textbf{Khối Máy chủ Ứng dụng (Application Server - Spring Boot 3.4):} Môi trường chạy JRE 17+, triển khai file \texttt{.jar} Spring Boot với Embedded Tomcat lắng nghe HTTP REST và WebSocket (\texttt{/ws/orders}) trên cổng 5454 cùng bộ lọc RBAC/IDOR (\texttt{AdminAuthorizationService}) và dịch vụ AI Copilot.
     \item \textbf{Khối Máy chủ Cơ sở Dữ liệu (Database Server):} Hệ quản trị MySQL 8.x chạy trên cổng 3307, lưu trữ schema dữ liệu \texttt{anh\_food\_yt} gồm 21 bảng chuẩn 3NF.
     \item \textbf{Khối Dịch vụ Đám mây Stripe (Stripe Cloud Services):} Động cơ xử lý thanh toán Checkout Session chuẩn PCI DSS giao tiếp qua Stripe Java SDK.
     \item \textbf{Khối Dịch vụ AI Đám mây Google (Google Cloud AI Services):} Điểm cuối REST API \textbf{Google Gemini 2.5 Flash} kết nối qua HTTPS để tạo phân tích điều hành F\&B chuyên sâu.
 \end{itemize}
 
 \subsection{Sơ đồ Kiến trúc Phân hệ Trí tuệ Nhân tạo và Thuật toán Thông minh}
-Nhằm cung cấp góc nhìn chuyên sâu về kiến trúc thuật toán và trí tuệ nhân tạo -- năng lực khác biệt then chốt của khóa luận so với các hệ thống thương mại điện tử thông thường, sơ đồ kiến trúc các phân hệ AI và thuật toán thông minh được mô hình hóa chi tiết trong Hình 4.2:
+Nhằm cung cấp góc nhìn kiến trúc về cách tích hợp các mô-đun AI ứng dụng và thuật toán hỗ trợ vận hành trong đồ án, sơ đồ kiến trúc các phân hệ AI được mô hình hóa chi tiết trong Hình 4.2:
 
 \begin{figure}{Kiến trúc Phân hệ Trí tuệ Nhân tạo và Thuật toán Thông minh}
 \centering
 \includegraphics[width=0.95\textwidth]{figures/fig_ai_architecture.png}
 \end{figure}
 
-Sơ đồ Hình 4.2 làm sáng tỏ sự phối hợp đồng bộ giữa 4 phân hệ trí tuệ nhân tạo và giải thuật cốt lõi:
+Sơ đồ Hình 4.2 làm sáng tỏ sự phối hợp đồng bộ giữa các phân hệ trí tuệ nhân tạo và giải thuật cốt lõi:
 \begin{enumerate}
-    \item \textbf{Phân hệ NLP Content Moderation \& AI Sentinel:} Tiếp nhận các chuỗi đánh giá của thực khách, tiến hành tiền xử lý và đưa qua bộ phân tích ngữ cảnh để nhận diện các hình thái vi phạm tinh vi (teencode, từ lóng né bộ lọc, mỉa mai cay độc hoặc cảnh báo mất vệ sinh an toàn thực phẩm). Tích hợp cơ chế \textit{Self-healing Demo Data Sentinel} tự động tái sinh bản ghi mẫu giúp quá trình thẩm định và demo tính năng luôn sẵn sàng tuyệt đối.
-    \item \textbf{Phân hệ Semantic Search \& Query Expansion:} Chuyển hóa các câu truy vấn ngôn ngữ tự nhiên thành ý định ẩm thực (khẩu vị, nhiệt độ, chế độ dinh dưỡng, hoàn cảnh ăn uống), sinh các từ khóa mở rộng và chấm điểm khớp đa tiêu chí để truy hồi chính xác món ăn phù hợp.
-    \item \textbf{Phân hệ Combinatorial Voucher Optimizer \& Gap Analysis:} Vận dụng giải thuật tối ưu hóa ràng buộc nhằm tìm kiếm chính xác mã giảm giá mang lại lợi ích tài chính lớn nhất cho khách hàng, đồng thời phân tích khoảng cách ngưỡng thiếu hụt ($\Delta_{\text{gap}}$) để gợi ý bù món ăn kèm, gia tăng giá trị đơn hàng cho nhà hàng.
-    \item \textbf{Trung tâm Điều hành Dual-Persona Agentic AI Copilot:} Kết hợp linh hoạt giữa Google Gemini 2.5 Flash trên đám mây và Động cơ Heuristic DSS cục bộ, tự động sinh các quyết định tác tử 1-Click phục vụ vận hành đa vai trò cho cả Chủ cơ sở và Ban quản trị toàn sàn.
+    \item \textbf{Phân hệ Kiểm duyệt Nội dung 2 tầng (Two-Stage AI Sentinel):} Tiếp nhận các đánh giá của thực khách và chấm điểm nghi vấn \emph{thuần văn bản} ở Tầng 1 (Char 3-gram + Word N-gram đối chứng kết hợp Regex Semantic Guardrail, không dùng số sao để tránh xóa oan khiếu nại vệ sinh 1 sao), sau đó chỉ đẩy các ca vượt ngưỡng ($\ge 0,05$) lên Tầng 2 (Gemini Batch Judge) để phân 4 nhãn tường minh (\texttt{CLEAN}, \texttt{CONSTRUCTIVE}, \texttt{TOXIC}, \texttt{MALICIOUS}).
+    \item \textbf{Phân hệ Truy hồi Thực đơn Weighted Hybrid RAG \& Tầng dự phòng WSM:} Tại Backend (\texttt{CustomerChatServiceImpl}), hệ thống kết hợp xếp hạng từ khóa thưa \textbf{BM25} (lập chỉ mục Unicode NFC + bản bỏ dấu, trọng số $0,20$) và xếp hạng ngữ nghĩa \textbf{Dense Vector} (\texttt{gemini-embedding-001}, trọng số $0,80$, tự động cập nhật/xóa cache qua \texttt{FoodServiceImpl}) qua \textbf{Weighted RRF ($k=60$)} để lọc Top 12 món ăn vào ngữ cảnh sinh của LLM kèm kiểm soát \textbf{Strict Grounding}; phía Client trang bị mô hình xếp hạng trọng số \textbf{WSM} dự phòng khi ngoại tuyến.
+    \item \textbf{Phân hệ Định giá Kích cầu Động \& Kiểm soát Ràng buộc Khuyến mãi:} Tác tử AI tính trực tiếp $\text{AOV}$ thực tế của nhà hàng/toàn sàn để đề xuất ngưỡng voucher kích cầu động ($\text{AOV} \times 1,25$ hoặc $1,30$), kết hợp bộ kiểm soát ràng buộc hai đầu và tự động gỡ mã ở giỏ hàng.
+    \item \textbf{Trung tâm Hỗ trợ Ra Quyết định AI Copilot Đa vai trò:} Kết hợp Gemini 2.5 Flash (đề xuất thẻ \texttt{<<<AGENT\_ACTION>>>} có xác thực DB) và Động cơ Heuristic DSS cục bộ, hỗ trợ xác nhận 1-Click có kiểm soát cho cả Chủ quán và Quản trị viên sàn.
 \end{enumerate}
 
 \section{Biểu đồ Tuần tự cho các Luồng Nghiệp vụ Cốt lõi}
@@ -909,7 +916,7 @@ Luồng phân nhánh thanh toán đa phương thức an toàn được mô tả 
 \includegraphics[width=0.92\textwidth]{figures/fig_sequence_stripe_payment.png}
 \end{figure}
 
-Hình 4.5 mô tả quá trình phân nhánh xử lý thông minh dựa trên \texttt{paymentMethod}: Nếu khách chọn \texttt{COD}, hệ thống lưu đơn hàng trạng thái \texttt{PENDING} và điều hướng ngay tới trang quản lý đơn (\texttt{payment\_url = null}). Nếu chọn \texttt{STRIPE}, máy chủ gọi Stripe SDK tạo Checkout Session theo số tiền sau giảm giá. Sau khi hoàn tất quẹt thẻ, trình duyệt chuyển về \texttt{/payment/success/:id} và gọi API callback \texttt{PUT /api/order/\{orderId\}/complete-payment} (đã được mở khóa \texttt{permitAll()} an toàn) để cập nhật dứt điểm trạng thái đơn hàng sang \texttt{PAID}.
+Hình 4.5 mô tả quá trình phân nhánh xử lý dựa trên \texttt{paymentMethod}: Nếu khách chọn \texttt{COD}, hệ thống lưu đơn hàng trạng thái \texttt{PENDING} và điều hướng ngay tới trang quản lý đơn (\texttt{payment\_url = null}). Nếu chọn \texttt{STRIPE}, máy chủ gọi Stripe SDK tạo Checkout Session theo số tiền sau giảm giá. Sau khi hoàn tất quẹt thẻ, trình duyệt chuyển về \texttt{/payment/success/:id} và gọi API \texttt{PUT /api/order/\{orderId\}/complete-payment} (được bảo vệ bằng xác thực JWT, kiểm tra đúng chủ đơn hàng, đối soát trạng thái đã thanh toán trực tiếp từ Stripe Checkout Session và đảm bảo tính lũy đẳng idempotent), song song với kênh \texttt{/api/stripe/webhook} xác thực chữ ký \texttt{Stripe-Signature} để cập nhật dứt điểm trạng thái đơn sang \texttt{PAID}. Đối với các đơn Stripe bỏ dở quá hạn, tác vụ định kỳ \texttt{OrderExpirationJob} sẽ tự động hủy đơn và hoàn lại tồn kho nguyên liệu.
 
 \subsection{Biểu đồ Tuần tự: Tiếp nhận và Kiểm soát Máy trạng thái Đơn hàng}
 Quy trình điều phối và bảo vệ trạng thái đơn hàng của chủ nhà hàng được thể hiện trong Hình 4.6:
@@ -942,25 +949,25 @@ Quy trình truyền thông thời gian thực và điều phối Tác tử AI h�
 Sơ đồ Hình 4.8 minh họa sự phối hợp nhịp nhàng giữa hai luồng kỹ thuật nâng cao:
 \begin{enumerate}
     \item \textbf{Luồng cảnh báo tức thời \& Trừ kho tự động:} Khi khách hàng tạo đơn hàng thành công tại \texttt{OrderServiceImpl}, hệ thống tự động kích hoạt dịch vụ kho \texttt{IngredientsServiceImpl.depleteStockForOrder} để khấu trừ định lượng nguyên liệu và ghi bản ghi biến động vào bảng \texttt{inventory\_log}. Ngay sau đó, đối tượng thông báo \texttt{OrderNotificationDTO} được đẩy tới \texttt{OrderWebSocketHandler.broadcastToRestaurant}. Tại trình duyệt của chủ nhà hàng, component \texttt{OrderNotificationListener.jsx} bắt sự kiện, gọi bộ tổng hợp âm thanh \texttt{playOrderChime()} tạo chuông ngân 3 nốt nhạc và cập nhật bảng đơn hàng tức thì mà không cần làm mới trang.
-    \item \textbf{Luồng Tác tử AI Copilot Đa vai trò (Dual-Persona Agentic AI):} Khi Chủ quán (\texttt{restaurantId > 0}) hoặc Super Admin (\texttt{restaurantId = 0/null}) gửi truy vấn tại \texttt{AiCopilot.jsx}, dịch vụ \texttt{AiCopilotServiceImpl} thu thập chỉ số thực tế theo vai trò, gửi tới \textbf{Google Gemini 2.5 Flash} (hoặc tự động kích hoạt Động cơ Heuristic DSS dự phòng), đồng thời gọi \texttt{determineAgentAction()} để sinh kèm gói đề xuất hành động thuộc \textbf{Bộ 4 Tác tử AI Hành động 1-Click}:
+    \item \textbf{Luồng Gợi ý Hành động AI Copilot Đa vai trò:} Khi Chủ quán (\texttt{restaurantId > 0}) hoặc Super Admin (\texttt{restaurantId = 0/null}) gửi truy vấn tại \texttt{AiCopilot.jsx}, lớp \texttt{AdminAuthorizationService} xác minh quyền sở hữu trước khi dịch vụ \texttt{AiCopilotServiceImpl} thu thập chỉ số thực tế theo vai trò, gửi tới \textbf{Google Gemini 2.5 Flash} để bóc tách thẻ gợi ý \texttt{<<<AGENT\_ACTION>>>} (qua bước \texttt{parseGeminiAgentAction()} kiểm chứng tính hợp lệ với CSDL, hoặc tự động rơi về Động cơ Heuristic DSS + \texttt{determineAgentAction()} khi ngoại tuyến), hỗ trợ 4 tác vụ 1-Click:
     \begin{itemize}
-        \item \textit{Chủ quán 1 (\texttt{LOCK\_FOOD\_AVAILABILITY}):} Tạm khóa món cạn kho trên thực đơn (\texttt{PUT /api/admin/food/\{foodId\}}).
-        \item \textit{Chủ quán 2 (\texttt{CREATE\_RESTAURANT\_COUPON}):} Phát hành mã tri ân khách hàng \texttt{TRIAN\_AI} giảm 15\% (\texttt{POST /api/admin/coupons/restaurant/\{id\}}).
-        \item \textit{Super Admin 1 (\texttt{MODERATE\_REVIEW}):} Gỡ bỏ đánh giá vi phạm chuẩn mực (\texttt{DELETE /api/reviews/\{reviewId\}}), có sự bảo bọc của cơ chế \textbf{Self-healing Demo Data Sentinel} tự phục hồi mẫu vi phạm để đảm bảo dữ liệu luôn sẵn sàng.
-        \item \textit{Super Admin 2 (\texttt{CREATE\_GLOBAL\_COUPON}):} Kích hoạt chiến dịch Mega Sale freeship \texttt{FREESHIP\_AI} tài trợ 15.000đ vận chuyển toàn sàn (\texttt{POST /api/admin/coupons/global}).
+        \item \textit{Chủ quán 1 (\texttt{LOCK\_FOOD\_AVAILABILITY}):} Gom nhóm và tạm khóa phòng ngừa món dùng nguyên liệu chạm ngưỡng an toàn (\texttt{PUT /api/admin/food/\{foodId\}}).
+        \item \textit{Chủ quán 2 (\texttt{CREATE\_RESTAURANT\_COUPON}):} Phát hành mã tri ân kích cầu với ngưỡng động theo $\text{AOV} \times 1,25$ (\texttt{POST /api/admin/coupons/restaurant/\{id\}}).
+        \item \textit{Super Admin 1 (\texttt{MODERATE\_REVIEW}):} Thực thi quy trình kiểm duyệt 2 tầng và trả về hàng đợi các bình luận vi phạm/chờ duyệt (\texttt{DELETE /api/reviews/\{reviewId\}}), bảo vệ các khiếu nại vệ sinh thực phẩm thật.
+        \item \textit{Super Admin 2 (\texttt{CREATE\_GLOBAL\_COUPON}):} Kích hoạt chiến dịch khuyến mãi toàn sàn theo ngưỡng động $\text{AOV} \times 1,30$ (\texttt{POST /api/admin/coupons/global}).
     \end{itemize}
-    Chỉ với đúng 1 lần bấm nút trên giao diện, Tác tử AI lập tức cập nhật CSDL và xác nhận trực tiếp trong cuộc hội thoại.
+    Chỉ sau khi người quản trị bấm xác nhận trên giao diện (Human-in-the-Loop), hệ thống mới cập nhật CSDL và phản hồi trong cuộc hội thoại.
 \end{enumerate}
 
-\subsection{Biểu đồ Tuần tự: Tư vấn Ẩm thực Khách hàng AI Concierge (Menu Catalog RAG)}
-Quy trình truy xuất thực đơn thực tế và điều hướng đặt món thông minh cho khách hàng được minh họa trong Hình 4.9:
+\subsection{Biểu đồ Tuần tự: Tư vấn Ẩm thực Khách hàng AI Concierge (Weighted Hybrid RAG)}
+Quy trình truy xuất thực đơn thực tế và điều hướng đặt món cho khách hàng được minh họa trong Hình 4.9:
 
 \begin{figure}{Biểu đồ tuần tự Tư vấn Ẩm thực Khách hàng qua AI Concierge (Menu Catalog RAG)}
 \centering
 \includegraphics[width=0.92\textwidth]{figures/fig_sequence_chatbot_rag.png}
 \end{figure}
 
-Hình 4.9 làm rõ cơ chế RAG phía ứng dụng khách hàng: ngay khi khởi tạo, \texttt{Chatbot.jsx} nạp ngữ cảnh món bán chạy (\texttt{/api/food/popular}) và các mã khuyến mãi hoạt động (\texttt{/api/coupons}) thông qua các endpoint công khai (\texttt{permitAll}). Khi thực khách đặt câu hỏi hoặc nhấn gợi ý, thuật toán đối sánh ngữ cảnh sẽ ghép đúng món ăn kèm ảnh thật, giá bán và mã giảm giá vào một thẻ tương tác có gắn deep-link \texttt{?foodId=\{id\}} để khách hàng đi thẳng tới đúng món tại trang nhà hàng.
+Hình 4.9 làm rõ quy trình Weighted Hybrid RAG giữa Backend và Frontend: khi ứng dụng khởi động (và khi thực đơn được tạo/cập nhật/xóa qua \texttt{FoodServiceImpl}), \texttt{CustomerChatServiceImpl} làm nóng hoặc vô hiệu hóa bộ nhớ đệm vector món ăn (\texttt{gemini-embedding-001}); khi khách gửi truy vấn tới \texttt{POST /api/chat/concierge}, Backend chạy \textbf{0,20 BM25 + 0,80 Dense Cosine hợp nhất qua Weighted RRF ($k=60$)} lấy Top 12 món đưa vào Prompt Gemini 2.5 Flash kèm kiểm tra \texttt{dishId} chống bịa đặt, rồi trả về thẻ món ăn có deep-link \texttt{?foodId=\{id\}}. Nếu mất API đám mây, Client chuyển sang hàm xếp hạng trọng số \textbf{WSM}.
 
 \section{Thiết kế Cơ sở Dữ liệu}
 \subsection{Mô hình Thực thể Liên kết Hoàn chỉnh (ERD)}
@@ -1220,8 +1227,8 @@ React Slick 0.31 & Frontend & Thư viện kết xuất thanh trượt tương t�
 \section{Cài đặt các Chức năng Quan trọng của Hệ thống}
 Phần này trình bày chi tiết mã nguồn hiện thực hóa các cơ chế cốt lõi trong hệ thống, bao gồm bảo mật phân quyền, động cơ khuyến mãi an toàn, dịch vụ thanh toán Stripe và quản lý trạng thái tập trung.
 
-\subsection{Cài đặt Bảo mật Xác thực JWT và Chặn Leo thang Đặc quyền}
-Tại tầng tiếp nhận đăng ký tài khoản \texttt{AuthController.java}, hệ thống áp dụng cơ chế kiểm duyệt nghiêm ngặt:
+\subsection{Cài đặt Bảo mật Xác thực JWT, Chặn Leo thang Đặc quyền và Chống IDOR Chéo Tenant}
+Tại tầng tiếp nhận đăng ký tài khoản \texttt{AuthController.java}, hệ thống kiểm tra dữ liệu đầu vào và chặn đăng ký vai trò \texttt{ROLE\_ADMIN}; đồng thời bổ sung lớp \texttt{AdminAuthorizationService.java} để xác minh quyền sở hữu tài nguyên nhà hàng trên các controller quản trị (\texttt{AdminOrderController}, \texttt{AdminCouponController}, \texttt{AdminFoodController}, \texttt{AiCopilotController}...) nhằm ngăn chặn truy cập chéo dữ liệu giữa các nhà hàng:
 
 \begin{lstlisting}[language=Java, caption={Kiểm duyệt vai trò và tạo giỏ hàng tự động trong AuthController.java}]
 @PostMapping("/signup")
@@ -1264,16 +1271,18 @@ public ResponseEntity<AuthResponse> createUserHandler(@RequestBody User user) th
 }
 \end{lstlisting}
 
-Đoạn mã trên thể hiện nguyên lý phòng thủ theo chiều sâu: ngay cả khi kẻ tấn công cố ý can thiệp vào Payload của HTTP POST request để gán \texttt{"role": "ROLE\_ADMIN"}, hệ thống sẽ phát hiện và ném ra ngoại lệ ngăn chặn, đảm bảo chỉ có tài khoản Super Admin duy nhất được sinh ra từ quy trình Auto-Seeding nội bộ mới có quyền quản trị tối cao.
+Đoạn mã trên thể hiện nguyên lý phòng thủ theo chiều sâu: ngay cả khi kẻ tấn công cố ý chèn \texttt{"role": "ROLE\_ADMIN"} vào Payload của HTTP POST request, hệ thống sẽ phát hiện và từ chối (mã \texttt{403}), bảo đảm tài khoản Super Admin chỉ có thể được khởi tạo an toàn thông qua cấu hình biến môi trường phía máy chủ (\texttt{app.admin.bootstrap-password}).
 
-Bên cạnh đó, để hỗ trợ khách vãng lai (Guest Browsing) tự do khám phá 16 nhà hàng, tìm kiếm món ăn, xem đánh giá và tương tác với Chatbot trước khi đăng nhập, bộ lọc bảo mật \texttt{AppConfig.java} mở quyền \texttt{permitAll()} cho các API đọc công khai và callback \texttt{PUT /api/order/*/complete-payment}, kết hợp cơ chế xử lý ngoại lệ nhẹ nhàng trong \texttt{JwtTokenValidator.java}:
+Bên cạnh đó, để hỗ trợ khách vãng lai (Guest Browsing) tự do khám phá 16 nhà hàng, tìm kiếm món ăn, xem đánh giá và tương tác với Chatbot trước khi đăng nhập, bộ lọc bảo mật \texttt{AppConfig.java} chỉ mở quyền \texttt{permitAll()} cho các API đọc công khai, Chatbot (\texttt{/api/chat/**}) và Webhook Stripe có xác thực chữ ký (\texttt{/api/stripe/webhook}), trong khi toàn bộ \texttt{/api/**} còn lại (bao gồm \texttt{complete-payment}) đều yêu cầu xác thực JWT, kết hợp dọn ngữ cảnh an toàn trong \texttt{JwtTokenValidator.java}:
 
-\begin{lstlisting}[language=Java, caption={Cơ chế mở quyền Guest Browsing và dọn ngữ cảnh an toàn khi Token hết hạn}]
-// Trong AppConfig.java: Mo quyen truy cap cong khai cho khach vang lai (Guest)
+\begin{lstlisting}[language=Java, caption={Cơ chế phân quyền Guest Browsing, bảo vệ API nội bộ và dọn ngữ cảnh JWT}]
+// Trong AppConfig.java: Mo quyen cong khai cho Guest, siet chat API quan tri & thanh toan
 .requestMatchers(HttpMethod.GET, "/api/reviews/restaurant/**", "/api/reviews/food/**").permitAll()
 .requestMatchers(HttpMethod.GET, "/api/coupons", "/api/food/popular", "/api/food/search").permitAll()
 .requestMatchers(HttpMethod.GET, "/api/restaurants/**", "/api/category/restaurant/**", "/api/food/restaurant/**").permitAll()
-.requestMatchers(HttpMethod.PUT, "/api/order/*/complete-payment").permitAll()
+.requestMatchers(HttpMethod.POST, "/api/chat/**", "/api/stripe/webhook").permitAll()
+.requestMatchers("/api/admin/**").hasAnyRole("RESTAURANT_OWNER", "ADMIN")
+.requestMatchers("/api/**").authenticated()
 
 // Trong JwtTokenValidator.java: Neu JWT het han/loi, xoa SecurityContext de truy cap nhu Guest
 } catch (Exception e) {
@@ -1345,7 +1354,7 @@ if (orderReq.getCouponCode() != null && !orderReq.getCouponCode().trim().isEmpty
 Đoạn mã trên thể hiện tính chặt chẽ trong xử lý nghiệp vụ:
 \begin{enumerate}
     \item Phân biệt rõ ràng giữa mã ưu đãi của riêng nhà hàng (chỉ tính tổng tiền trên các món của nhà hàng đó) và mã toàn sàn (áp dụng trên toàn bộ giỏ).
-    \item Kiểm tra nghiêm ngặt ngưỡng tối thiểu \texttt{minOrderVal}.
+    \item Kiểm tra điều kiện ngưỡng tối thiểu \texttt{minOrderVal}.
     \item Dòng 46 sử dụng hàm toán học \texttt{Math.max(0, Math.min(discount, applicableTotal))} nhằm đảm bảo số tiền giảm giá không bao giờ bị âm và không bao giờ vượt quá tổng giá trị món ăn được hưởng ưu đãi.
     \item Dòng 49 đảm bảo số tiền thanh toán cuối cùng không bao giờ âm (\texttt{Math.max(0, totalPrice - discount)}).
 \end{enumerate}
@@ -1511,125 +1520,124 @@ export const playOrderChime = () => {
 };
 \end{lstlisting}
 
-\subsection{Cài đặt Trợ lý Quản trị Thông minh AI Copilot Đa vai trò \& Bộ 4 Tác tử Hành động}
-Lớp dịch vụ \texttt{AiCopilotServiceImpl.java} hiện thực hóa kiến trúc \textbf{Dual-Persona Agentic AI} kết hợp chiến lược phòng thủ hai tầng: kết nối API \textbf{Google Gemini 2.5 Flash} (\texttt{gemini-2.5-flash}) và tự động kích hoạt Động cơ Heuristic DSS nội bộ (phân tách riêng cho Chủ quán và Super Admin), đồng thời đính kèm payload \texttt{agentAction} qua phương thức \texttt{determineAgentAction()}:
+\subsection{Cài đặt Trợ lý AI Copilot Đa vai trò \& Kiểm duyệt Bình luận 2 Tầng}
+Lớp dịch vụ \texttt{AiCopilotServiceImpl.java} hiện thực hóa hai năng lực cốt lõi: (1) Trợ lý hỗ trợ ra quyết định đa vai trò cho phép Google Gemini 2.5 Flash gợi ý thẻ hành động có cấu trúc \texttt{<<<AGENT\_ACTION>>>} (được hàm \texttt{parseGeminiAgentAction()} kiểm chứng lại với CSDL trước khi quản trị viên bấm xác nhận) kết hợp tầng dự phòng Heuristic DSS khi ngoại tuyến và tính ngưỡng voucher theo $\text{AOV}$ động ($\text{AOV} \times 1,25$); (2) Hệ thống \textbf{AI Sentinel Kiểm duyệt 2 tầng (Two-Stage Cascade)} chấm điểm nghi vấn thuần văn bản ở Tầng 1 trước khi gửi batch lên Tầng 2 Gemini.
 
-\begin{lstlisting}[language=Java, caption={Điều phối Dual-Persona Agentic AI và DSS trong AiCopilotServiceImpl.java}]
-@Service
-public class AiCopilotServiceImpl implements AiCopilotService {
-    @Value("${gemini.api.key:}")
-    private String geminiApiKey;
+\begin{lstlisting}[language=Java, caption={Kiểm duyệt 2 tầng thuần văn bản và bảo vệ khiếu nại vệ sinh trong AiCopilotServiceImpl.java}]
+public ModerationRunSummary evaluateReviewsModeration(
+        List<Review> reviews, double threshold, int maxEscalations,
+        int batchSize, boolean enableStage2Llm) {
+    List<Review> escalated = new ArrayList<>();
+    Map<Long, ModeratedReviewResult> verdictsById = new LinkedHashMap<>();
 
-    @Autowired
-    private ReviewRepository reviewRepository;
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private RestaurantRepository restaurantRepository;
-
-    @Override
-    public AiChatResponse chatWithCopilot(AiChatRequest request) {
-        Long restaurantId = request.getRestaurantId();
-        boolean isSuperAdmin = (restaurantId == null || restaurantId == 0L);
-        String userQuery = (request.getMessage() != null && !request.getMessage().trim().isEmpty())
-                ? request.getMessage().trim()
-                : (isSuperAdmin ? "Phan tich van hanh toan san." : "Phan tich kinh doanh tong quan.");
-
-        // 1. Thu thap chi so thuc te tu MySQL (theo nha hang hoac GMV/CSAT toan san)
-        Map<String, Object> metrics = collectRestaurantMetrics(restaurantId);
-
-        // 2. Goi API Google Gemini 2.5 Flash
-        String aiReply = callGeminiApi(userQuery, metrics);
-
-        // 3. Kich hoat Heuristic DSS Engine du phong neu Gemini timeout / offline
-        if (aiReply == null || aiReply.trim().isEmpty()) {
-            aiReply = generateHeuristicBusinessInsight(metrics, userQuery, restaurantId);
+    // Tang 1: Sang loc thuan van ban (Char 3-gram + Word N-gram + Regex Guardrail)
+    for (Review r : reviews) {
+        double s1 = computeStage1TextScore(r.getComment(), false);
+        if (s1 >= threshold) {
+            escalated.add(r);
+        } else if (CONSTRUCTIVE_COMPLAINT_PATTERN.matcher(
+                r.getComment().toLowerCase()).find()) {
+            verdictsById.put(r.getId(), new ModeratedReviewResult(
+                r, s1, LABEL_CONSTRUCTIVE, "GOP Y THUC TE", "Tang 1", false));
+        } else {
+            verdictsById.put(r.getId(), new ModeratedReviewResult(
+                r, s1, LABEL_CLEAN, "AN TOAN", "Dat sang loc Tang 1", false));
         }
-
-        // 4. Sinh goi Bo 4 Tac tu AI Hanh dong 1-Click
-        Map<String, Object> agentAction = determineAgentAction(userQuery, isSuperAdmin, restaurantId, metrics);
-        List<String> prompts = isSuperAdmin ? superAdminSuggestedPrompts : ownerSuggestedPrompts;
-
-        return new AiChatResponse(aiReply, Instant.now(), metrics, prompts, agentAction);
     }
+    // Sap xep muc nghi van giam dan va ap tran chi phi maxEscalations
+    escalated.sort((a, b) -> Double.compare(
+        computeReviewToxicityScore(b), computeReviewToxicityScore(a)));
+    // Tang 2: Goi Gemini Batch Judge phan 4 nhan CLEAN/CONSTRUCTIVE/TOXIC/MALICIOUS;
+    // neu mat API, ca ve sinh thuc pham duoc giu o trang thai PENDING_REVIEW.
+    return buildFinalModerationSummary(reviews, escalated, verdictsById, batchSize, enableStage2Llm);
 }
 \end{lstlisting}
 
-Đặc biệt, nhằm nâng cao độ tin cậy trong quá trình thẩm định và vận hành thực tế, hệ thống trang bị hai cơ chế kỹ thuật tiên tiến:
-\begin{enumerate}
-    \item \textbf{Cơ chế Tự phục hồi Mẫu Sentinel (Self-healing Demo Data Sentinel):} Khi Super Admin thực thi thao tác gỡ bỏ đánh giá vi phạm, CSDL có thể không còn bình luận tiêu cực nào. Phương thức \texttt{getOrCreateToxicReview()} tự động nhận diện nếu không còn đánh giá xấu sẽ tự động tạo một bình luận vi phạm mẫu chuẩn (\textit{``Đồ ăn như rác rưởi, sườn thiu thối...''}), đảm bảo luồng demo tính năng AI Sentinel luôn trơn tru 100\% mà không bao giờ bị lỗi dữ liệu rỗng.
-    \item \textbf{Khả năng Cập nhật Lặp Idempotent (Coupon Upsert):} Tại \texttt{CouponServiceImpl.java}, khi tác tử AI hoặc quản trị viên tái kích hoạt các mã ưu đãi trùng tên (như \texttt{TRIAN\_AI} hoặc \texttt{FREESHIP\_AI}), hệ thống không ném ngoại lệ dừng luồng mà tự động cập nhật lại các giá trị chiết khấu (\texttt{discountValue}, \texttt{minimumOrderValue}) và kích hoạt cờ \texttt{active = true}.
-\end{enumerate}
-
-Phía giao diện người dùng \texttt{AiCopilot.jsx}, Tác tử AI hỗ trợ đầy đủ \textbf{Bộ 4 Tác tử AI Hành động 1-Click}:
+Bên cạnh đó, để bảo đảm vận hành ổn định trong mọi tình huống:
 \begin{itemize}
-    \item \texttt{LOCK\_FOOD\_AVAILABILITY}: Gửi \texttt{PUT /api/admin/food/\{foodId\}} tạm khóa món cạn kho trên thực đơn.
-    \item \texttt{CREATE\_RESTAURANT\_COUPON}: Gửi \texttt{POST /api/admin/coupons/restaurant/\{id\}} kích hoạt mã \texttt{TRIAN\_AI} (giảm 15\% đơn từ 150.000đ).
-    \item \texttt{MODERATE\_REVIEW}: Gửi \texttt{DELETE /api/reviews/\{reviewId\}} gỡ bỏ đánh giá vi phạm chuẩn mực.
-    \item \texttt{CREATE\_GLOBAL\_COUPON}: Gửi \texttt{POST /api/admin/coupons/global} kích hoạt chiến dịch Mega Sale \texttt{FREESHIP\_AI} (15.000đ toàn sàn).
+    \item \textbf{Bảo vệ Khiếu nại Vệ sinh Thực phẩm thật:} Hàm \texttt{computeStage1TextScore()} đánh giá thuần văn bản (loại bỏ thiên vị số sao đánh giá thấp) và đặt ngưỡng an toàn riêng cho các ca phản ánh ngộ độc/dị vật (\texttt{score >= 0.45} để đưa lên Gemini xác minh ngữ cảnh, hoặc chuyển về hàng đợi \texttt{PENDING\_REVIEW} chờ quản trị viên duyệt nếu mất API).
+    \item \textbf{Khả năng Cập nhật Lặp Idempotent (Coupon Upsert):} Tại \texttt{CouponServiceImpl.java}, khi tác tử AI hoặc quản trị viên tái kích hoạt các mã ưu đãi trùng tên (như \texttt{TRIAN\_AI} hoặc \texttt{FREESHIP\_AI}), hệ thống tự động cập nhật lại ngưỡng động (\texttt{minimumOrderValue} theo $\text{AOV} \times 1,25$ hoặc $\text{AOV} \times 1,30$) và bật trạng thái hiệu lực thay vì ném ngoại lệ trùng khóa.
 \end{itemize}
 
-\subsection{Cài đặt Cơ chế Tự động Trừ Kho và Lưu Nhật ký Xuất Nhập (Smart Stock Depletion)}
-Tại lớp \texttt{IngredientsServiceImpl.java}, hệ thống tự động khấu trừ định lượng nguyên liệu cấu thành món ăn khi đơn được tạo và hoàn kho khi đơn bị hủy:
+Phía giao diện người dùng \texttt{AiCopilot.jsx}, Tác tử AI hỗ trợ đầy đủ \textbf{Bộ 4 Tác tử AI Hành động 1-Click} (xác nhận theo cơ chế Human-in-the-Loop):
+\begin{itemize}
+    \item \texttt{LOCK\_FOOD\_AVAILABILITY}: Gửi \texttt{PUT /api/admin/food/\{foodId\}} tạm khóa phòng ngừa các món dùng nguyên liệu chạm ngưỡng an toàn.
+    \item \texttt{CREATE\_RESTAURANT\_COUPON}: Gửi \texttt{POST /api/admin/coupons/restaurant/\{id\}} phát hành mã kích cầu động theo $\text{AOV} \times 1,25$.
+    \item \texttt{MODERATE\_REVIEW}: Hiển thị hàng đợi kiểm duyệt đa bình luận, cho phép duyệt gỡ từng đánh giá vi phạm qua \texttt{DELETE /api/reviews/\{reviewId\}}.
+    \item \texttt{CREATE\_GLOBAL\_COUPON}: Gửi \texttt{POST /api/admin/coupons/global} kích hoạt chiến dịch Mega Sale toàn sàn theo $\text{AOV} \times 1,30$.
+\end{itemize}
 
-\begin{lstlisting}[language=Java, caption={Khấu trừ tồn kho tự động và lưu nhật ký trong IngredientsServiceImpl.java}]
-@Override
+\subsection{Cài đặt Cơ chế Trừ Kho Nguyên tử và Lưu Nhật ký Xuất Nhập (Atomic Stock Depletion)}
+Nhằm ngăn ngừa triệt để hiện tượng bán vượt tồn kho (Overselling) và tránh xung đột khóa chết (Deadlock) khi nhiều đơn hàng đặt đồng thời cùng một nguyên liệu, \texttt{IngredientsServiceImpl.java} gom tổng lượng tiêu thụ vào \texttt{TreeMap} (duyệt theo thứ tự \texttt{ingredientId} tăng dần) và thực thi cập nhật nguyên tử bằng truy vấn SQL có điều kiện tại \texttt{IngredientItemRepository.java}. Lưu ý giả định thiết kế hiện tại: do thực thể \texttt{Food} đang liên kết \texttt{@ManyToMany} với \texttt{IngredientsItem} (chưa tách bảng trung gian định mức gram riêng), mỗi suất món đặt tiêu thụ mặc định \texttt{1,0} đơn vị trên mỗi nguyên liệu cấu thành món.
+
+\begin{lstlisting}[language=Java, caption={Khấu trừ tồn kho nguyên tử chống Race Condition trong IngredientsServiceImpl.java và Repository}]
+// Trong IngredientItemRepository.java: Cau lenh SQL cap nhat nguyen tu co dieu kien
+@Modifying(clearAutomatically = true, flushAutomatically = true)
+@Query("UPDATE IngredientsItem i SET i.quantity = i.quantity - :qty, " +
+       "i.inStock = CASE WHEN (i.quantity - :qty) > 0.0 THEN true ELSE false END " +
+       "WHERE i.id = :id AND i.quantity >= :qty")
+int atomicDepleteStock(@Param("id") Long id, @Param("qty") double qty);
+
+// Trong IngredientsServiceImpl.java: Gom theo TreeMap tang dan ID tranh Deadlock
+@Transactional(rollbackFor = Exception.class)
 public void depleteStockForOrder(Order order) {
-    if (order == null || order.getItems() == null || order.getItems().isEmpty()) return;
-    Long restaurantId = order.getRestaurant() != null ? order.getRestaurant().getId() : null;
-
-    for (OrderItem orderItem : order.getItems()) {
-        if (orderItem.getFood() == null || orderItem.getFood().getId() == null) continue;
-        Optional<Food> foodOpt = foodRepository.findById(orderItem.getFood().getId());
-        if (foodOpt.isEmpty()) continue;
-        Food food = foodOpt.get();
-
-        List<IngredientsItem> ingredients = food.getIngredients();
-        if (ingredients == null || ingredients.isEmpty()) continue;
-        int orderQty = orderItem.getQuantity() > 0 ? orderItem.getQuantity() : 1;
-
-        for (IngredientsItem ing : ingredients) {
-            Optional<IngredientsItem> liveIngOpt = ingredientItemRepository.findById(ing.getId());
-            if (liveIngOpt.isEmpty()) continue;
-            IngredientsItem liveIng = liveIngOpt.get();
-
-            double consumed = (double) orderQty;
-            double currentQty = liveIng.getQuantity();
-            double newQty = Math.max(0.0, currentQty - consumed);
-
-            liveIng.setQuantity(newQty);
-            if (newQty <= 0.0) liveIng.setInStock(false);
-            ingredientItemRepository.save(liveIng);
-
-            // Ghi nhat ky xuat kho tu dong vao CSDL
-            InventoryLog log = new InventoryLog();
-            log.setRestaurantId(restaurantId);
-            log.setIngredientId(liveIng.getId());
-            log.setIngredientName(liveIng.getName());
-            log.setActionType("AUTO_DEPLETION");
-            log.setChangeAmount(-consumed);
-            log.setRemainingQuantity(newQty);
-            log.setUnit(liveIng.getUnit());
-            log.setOrderId(order.getId());
-            log.setNote("Tự động trừ " + consumed + " " + liveIng.getUnit() + " khi phục vụ món '" + food.getName() + "'");
-            inventoryLogRepository.save(log);
+    Map<Long, Double> requiredByIngredient = new TreeMap<>();
+    for (OrderItem item : order.getItems()) {
+        double orderQty = item.getQuantity() > 0 ? item.getQuantity() : 1.0;
+        for (IngredientsItem ing : item.getFood().getIngredients()) {
+            requiredByIngredient.merge(ing.getId(), orderQty, Double::sum);
         }
     }
+    for (Map.Entry<Long, Double> entry : requiredByIngredient.entrySet()) {
+        int updated = ingredientItemRepository.atomicDepleteStock(
+            entry.getKey(), entry.getValue());
+        if (updated == 0) {
+            throw new IllegalStateException("Nguyen lieu khong du ton kho #" + order.getId());
+        }
+        saveInventoryLog(order, entry.getKey(), -entry.getValue(), "AUTO_DEPLETION");
+    }
+    autoLockFoodsIfDepleted(order); // Tu dong khoa mon neu nguyen lieu ve 0
 }
 \end{lstlisting}
 
-\subsection{Cài đặt Trợ lý Ẩm thực Menu Catalog RAG và Đồng bộ Hệ sinh thái Dữ liệu}
-Bên cạnh trợ lý điều hành phía quản trị, phân hệ khách hàng tích hợp Widget \textbf{Trợ lý Ẩm thực AI Concierge} tại \texttt{Chatbot.jsx} ứng dụng kỹ thuật \textbf{Menu Catalog RAG} (nạp danh mục món bán chạy thực tế từ \texttt{/api/food/popular} và các coupon kích hoạt từ \texttt{/api/coupons}), trả về thẻ gợi ý món ăn trực quan kèm nút liên kết sâu \texttt{/restaurant/\{city\}/\{name\}/\{id\}?foodId=\{id\}} tự động cuộn và làm nổi bật món ăn tại trang nhà hàng.
+\subsection{Cài đặt Trợ lý Ẩm thực Weighted Hybrid RAG (BM25 + Dense RRF) và Tầng Dự phòng WSM}
+Phía khách hàng, \texttt{CustomerChatServiceImpl.java} (\texttt{POST /api/chat/concierge}) triển khai mô hình \textbf{Weighted Hybrid Retrieval}: khởi tạo làm nóng bất đồng bộ vector nhúng bằng \texttt{gemini-embedding-001} (lưu RAM kèm hash chunk text, đồng bộ làm mới qua \texttt{refreshFoodEmbeddingAsync()} hoặc xóa qua \texttt{evictFoodEmbedding()} trong \texttt{FoodServiceImpl.java} khi thực đơn thay đổi, và bỏ giá số khỏi văn bản BM25 để tránh nhiễu số học). Khi khách đặt câu hỏi, hệ thống tính thứ hạng \textbf{BM25} (hỗ trợ cả tiếng Việt có dấu và bỏ dấu chuẩn Unicode NFC) song song với xếp hạng Cosine và hợp nhất qua \textbf{Weighted RRF ($k=60$, trọng số $0,20$ BM25 + $0,80$ Dense)} lấy Top 12 món nhồi vào Gemini kèm kiểm chứng chặt \texttt{dishId}:
 
-Đồng thời, hệ sinh thái dữ liệu và vận hành được hoàn thiện đồng bộ gồm:
+\begin{lstlisting}[language=Java, caption={Truy xuất Weighted Hybrid RAG (0.20 BM25 + 0.80 Dense RRF) trong CustomerChatServiceImpl.java}]
+public List<Food> retrieveTopFoodsHybridRRF(String userQuery, List<Food> foods, int topK) {
+    Map<Long, Integer> bm25Ranks = computeBM25Ranks(userQuery, foods); // k1=1.5, b=0.75
+    Map<Long, Integer> denseRanks = computeDenseCosineRanks(userQuery, foods);
+
+    final double k_rrf = 60.0;
+    final boolean hasDense = !denseRanks.isEmpty();
+    final double bm25Weight = hasDense ? 0.20 : 1.0;
+    final double denseWeight = hasDense ? 0.80 : 0.0;
+
+    Map<Food, Double> rrfScores = new HashMap<>();
+    for (Food f : foods) {
+        int rBm25 = bm25Ranks.getOrDefault(f.getId(), foods.size() + 1);
+        double score = bm25Weight / (k_rrf + rBm25);
+        if (hasDense && denseRanks.containsKey(f.getId())) {
+            score += denseWeight / (k_rrf + denseRanks.get(f.getId()));
+        }
+        rrfScores.put(f, score);
+    }
+    return rrfScores.entrySet().stream()
+            .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
+            .limit(topK).map(Map.Entry::getKey).collect(Collectors.toList());
+}
+// Sau khi sinh JSON {"reply", "dishId"}: chi chap nhan dishId trong Top 12 (Strict Grounding)
+\end{lstlisting}
+
+Khi ngoại tuyến hoặc vượt hạn mức API đám mây, Backend trả cờ \texttt{FALLBACK\_TO\_CLIENT\_HEURISTIC} để giao diện \texttt{Chatbot.jsx} lập tức thực thi tầng dự phòng xếp hạng trọng số \textbf{WSM} ($S = 0,60 \cdot \text{TextMatch} + 0,25 \cdot \text{PriceFit} + 0,15 \cdot \text{Popularity}$) kèm nút điều hướng sâu \texttt{/restaurant/\{city\}/\{name\}/\{id\}?foodId=\{id\}}. Đồng thời, hệ sinh thái dữ liệu và vận hành được hoàn thiện đồng bộ gồm:
 \begin{itemize}
     \item \textbf{Đồng bộ Sự kiện -- Mã ưu đãi (\texttt{EventsServiceImpl.java}):} Khi chủ quán tạo hoặc cập nhật sự kiện khuyến mãi có đính kèm \texttt{promoCode}, hệ thống tự động tạo/cập nhật bản ghi \texttt{Coupon} tương ứng trong CSDL.
-    \item \textbf{Mở rộng hệ thống dữ liệu thực tiễn:} Hoàn thiện mạng lưới \textbf{16 nhà hàng đối tác} trải dài 3 tỉnh thành (Hà Nội, TP. Hồ Chí Minh, Quảng Nam -- bổ sung Nhà Hàng Chay Hoa Anh Đào Hội An), \textbf{82 món ăn} với 100\% ảnh thực tế chuẩn ẩm thực, \textbf{8 mã giảm giá} (4 toàn sàn, 4 riêng theo quán), và \textbf{4 sự kiện} đồng bộ.
-    \item \textbf{Bảo vệ dữ liệu \& Tự động hóa vận hành:} Các endpoint seed ghi đè dữ liệu (\texttt{/public/fix-images}, \texttt{/public/update-curated-images}) được khóa bằng cờ bảo vệ \texttt{?confirm=true}; đồng thời cung cấp bộ kịch bản khởi chạy và giải phóng cổng mạng 1-Click (\texttt{KHOI\_DONG\_HE\_THONG.bat}, \texttt{KHOI\_DONG\_LAI\_BACKEND.bat}) cùng tệp sao lưu SQL chuẩn \texttt{database/restore\_images\_and\_coupons.sql}.
+    \item \textbf{Hệ sinh thái dữ liệu thực tế \& Mở rộng thử nghiệm:} Duy trì mạng lưới \textbf{16 nhà hàng đối tác} tại 3 tỉnh thành (Hà Nội, TP. Hồ Chí Minh, Quảng Nam), \textbf{82 món ăn} chuẩn hóa kèm định lượng nguyên liệu, \textbf{8 mã giảm giá} và \textbf{4 sự kiện}; đồng thời xây dựng kho ngữ liệu mở rộng \textbf{1.000 món ăn} (\texttt{db\_1000\_foods.json}) phục vụ kiểm thử truy hồi RAG quy mô lớn.
+    \item \textbf{Bảo vệ dữ liệu \& Tự động hóa vận hành:} Các endpoint seed ghi đè dữ liệu (\texttt{/public/fix-images}, \texttt{/public/update-curated-images}) được khóa bằng cờ bảo vệ \texttt{?confirm=true} cùng kiểm soát quyền truy cập; thông tin khóa API nhạy cảm và mật khẩu khởi tạo Admin được tách sang biến môi trường trong \texttt{application.properties}; đồng thời cung cấp bộ kịch bản khởi chạy và kiểm thử (\texttt{KHOI\_DONG\_HE\_THONG.bat}, \texttt{CHAY\_BENCHMARK\_AI.bat}) cùng tệp sao lưu SQL \texttt{database/restore\_images\_and\_coupons.sql}.
 \end{itemize}
 
 \subsection{Cài đặt Thanh Điều hướng Phân quyền (Role-based Navbar Guard) và Cảnh báo Lỗi Xác thực Trực quan}
-Nhằm mang lại trải nghiệm chuyên nghiệp cho người dùng và cách ly tuyệt đối luồng nghiệp vụ giữa khách hàng và các nhà quản trị, component thanh điều hướng (\texttt{Navbar.jsx}) được cài đặt cơ chế bảo vệ phân quyền thích ứng:
+Nhằm mang lại trải nghiệm nhất quán cho người dùng và tách biệt rõ ràng luồng nghiệp vụ giữa khách hàng với các nhà quản trị, component thanh điều hướng (\texttt{Navbar.jsx}) được cài đặt cơ chế phân quyền thích ứng:
 \begin{lstlisting}[language=JavaScript, caption={Phân quyền điều hướng thông minh trên Navbar trong Navbar.jsx}]
 const isCustomer = !auth.user || auth.user.role === "ROLE_CUSTOMER";
 
@@ -1657,164 +1665,164 @@ const handleLogoClick = () => {
     \item Đồng thời, tại \texttt{LoginForm.jsx} và \texttt{RegisterForm.jsx}, hệ thống lắng nghe trạng thái lỗi \texttt{auth.error} từ Redux Store và hiển thị thông báo trực quan bằng component \texttt{<Alert severity="error">} của Material-UI (thông báo rõ: \textit{``Mật khẩu hoặc tài khoản không chính xác!''} hoặc \textit{``Email này đã được sử dụng với tài khoản khác''}), thay vì để người dùng bối rối khi thao tác thất bại trong im lặng.
 \end{itemize}
 
-\section{Đánh giá Thực nghiệm và Đo đạc Hiệu năng Hệ thống}
-Để kiểm chứng tính khả thi, độ ổn định và giá trị học thuật của hệ thống trong điều kiện vận hành thực tế, khóa luận đã thiết kế và thực hiện đo đạc định lượng toàn diện trên cả hai bình diện: Hiệu năng hạ tầng phân tán (Độ trễ truyền thông WebSocket, Tính nhất quán trừ kho ACID, Độ sẵn sàng của AI Copilot phòng thủ hai tầng) và Bộ ba Đánh giá Thực nghiệm Trí tuệ Nhân tạo \& Giải thuật Chuẩn Khoa học Máy tính (Kiểm duyệt nội dung NLP, Tìm kiếm món ăn ngữ nghĩa Semantic Search, và Tối ưu hóa ràng buộc tổ hợp mã ưu đãi).
+\section{Kiểm thử Hệ thống và Đánh giá Thực nghiệm AI}
+Để kiểm chứng độ tin cậy của hệ thống một cách khách quan và tái lập được từ mã nguồn thật, khóa luận thực hiện đánh giá trên hai nhóm bằng chứng độc lập: (1) \textbf{Bộ kiểm thử tự động Maven (24 ca kiểm thử trên 6 lớp test)} kiểm tra bảo mật RBAC/IDOR, thanh toán Stripe/Webhook, WebSocket JWT, đồng bộ cache RAG và trừ kho đồng thời; và (2) \textbf{Hai bộ thực nghiệm AI định lượng} đo trực tiếp trên \texttt{AiCopilotServiceImpl.java} và bộ đánh giá truy hồi \texttt{Weighted Hybrid RAG}.
 
 \clearpage
-\subsection{Đo đạc Độ trễ Truyền thông Đơn hàng: WebSocket so với HTTP Polling}
-Nhằm chứng minh sự vượt trội của giải pháp WebSocket so với phương pháp kéo dữ liệu định kỳ truyền thống (HTTP Long-Polling với chu kỳ 2 giây), một kịch bản đo đạc thực tế gồm 100 đơn hàng liên tiếp được kích hoạt từ phía khách hàng và ghi nhận thời điểm máy chủ phát tín hiệu so với thời điểm máy khách của chủ nhà hàng nhận được thông báo kèm kích hoạt chuông âm thanh Web Audio API. Kết quả đo đạc được tổng hợp trong Bảng 5.2:
+\subsection{Kiểm thử Tự động Tích hợp, Bảo mật RBAC/IDOR và Toàn vẹn Giao dịch}
+Thay vì dựa vào các ước lượng hiệu năng thủ công khó tái lập, toàn bộ các luồng nghiệp vụ trọng yếu được kiểm chứng tự động qua lệnh \texttt{.\textbackslash mvnw.cmd test -q} (Spring Boot 3.4.0, Java 23, JUnit 5, MockMvc và Mockito). Tổng cộng \textbf{24/24 ca kiểm thử} trong đợt chạy chuẩn hóa đều đạt trạng thái \textbf{PASS} (\texttt{Failures: 0, Errors: 0, Skipped: 0}), tổng hợp tại Bảng 5.2:
 
-\begin{table}[!htbp]{So sánh hiệu năng giữa giao thức WebSocket và HTTP Polling}
+\begin{table}[!htbp]{Tổng hợp kết quả chạy bộ kiểm thử tự động Maven Surefire}
 \centering
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.5cm}|>{\centering\arraybackslash}p{4.2cm}|>{\centering\arraybackslash}X|}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.5cm}|>{\centering\arraybackslash}p{2.0cm}|>{\centering\arraybackslash}p{2.0cm}|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Chỉ số Đánh giá} & \textbf{HTTP Polling (Chu kỳ 2s)} & \textbf{Spring WebSocket (Đề tài)} \\ \hline
-Độ trễ trung bình tiếp nhận đơn (Latency) & 1.526,4 ms & \textbf{26,5 ms} \\ \hline
-Độ trễ thấp nhất (Min Latency) & 124,0 ms & \textbf{14,2 ms} \\ \hline
-Độ trễ cao nhất (Max Latency) & 1.988,0 ms & \textbf{48,7 ms} \\ \hline
-Chi phí tiêu thụ băng thông (Network Overhead) & 845 KB / 10 phút & \textbf{52 KB / 10 phút} \\ \hline
-Tỷ lệ gói tin thăm dò rác (Empty Polls) & 96,2\% & \textbf{0\%} \\ \hline
-Mức chiếm dụng CPU máy chủ (100 Client đồng thời) & 14,8\% & \textbf{1,2\%} \\ \hline
-Độ tăng tốc độ phản hồi (Speedup) & Mốc cơ sở (1x) & \textbf{Nhanh gấp 57,6 lần} \\ \hline
+\textbf{Bộ Kiểm thử (Test Suite)} & \textbf{Số ca} & \textbf{Kết quả} & \textbf{Phạm vi kiểm chứng trọng tâm} \\ \hline
+\texttt{AdminRbacIdorAndAiRobustnessTests} & 9 & 9/9 PASS & Chặn RBAC/IDOR chéo quán (403), chặn xóa/sửa giỏ hàng chéo user, \texttt{OrderExpirationJob}, bất biến số sao, chống bịa \texttt{dishId}, đồng bộ cache RAG khi đổi thực đơn \\ \hline
+\texttt{CoreSecurityAndPaymentTests} & 8 & 8/8 PASS & Xác thực \texttt{complete-payment} (JWT + chủ đơn + Stripe session + idempotent), chặn rò rỉ stack trace (500), xác thực chữ ký Stripe Webhook, chặn đăng ký \texttt{ROLE\_ADMIN} (403) \\ \hline
+\texttt{WebSocketAndRagTests} & 3 & 3/3 PASS & Bắt tay WebSocket chặn thiếu/sai JWT (401), chặn thuê bao chéo quán, thu hồi phiên ngắt kết nối và kiểm chứng RAG fallback \\ \hline
+\texttt{ConcurrencyStockAndCouponTests} & 2 & 2/2 PASS & Tranh chấp 100 luồng đặt đồng thời trên kho 50 đơn vị (đúng 50 thành công, 0 âm kho) và kiểm tra ràng buộc/biên Coupon \\ \hline
+\texttt{OnlineFoodOrderingApplicationTests} & 1 & 1/1 PASS & Nạp toàn bộ ngữ cảnh Spring Boot kết nối MySQL 8.0.29 và kiểm tra khởi tạo phiên Stripe tùy biến theo biến môi trường \\ \hline
+\texttt{ModerationBenchmarkRunner} & 1 & 1/1 PASS* & Chạy đánh giá kiểm duyệt 2 tầng trực tiếp trên \texttt{AiCopilotServiceImpl} (*bật theo cờ \texttt{-DrunModerationBenchmark=true}) \\ \hline
 \end{tabularx}
 \end{table}
 
-Số liệu thực nghiệm tại Bảng 5.2 khẳng định kênh WebSocket do đề tài thiết kế giúp giảm độ trễ tiếp nhận đơn hàng xuống chỉ còn \textbf{26,5 ms} (nhanh gấp \textbf{57,6 lần} so với HTTP Polling), đồng thời triệt tiêu hoàn toàn 100\% các yêu cầu thăm dò rác, tiết kiệm hơn 93,8\% lưu lượng băng thông mạng và giảm tải CPU máy chủ xuống mức tối thiểu (1,2\%).
-
 \clearpage
-\subsection{Đo đạc Tính Nhất quán và Khả năng Chịu tải của Cơ chế Trừ Kho Tự động ACID}
-Tính toàn vẹn dữ liệu tồn kho là bài toán sống còn trong thương mại ẩm thực nhằm ngăn ngừa hiện tượng bán vượt số lượng thực tế (Overselling). Đề tài tiến hành kịch bản kiểm thử tải đa luồng (Stress Testing) bằng Apache JMeter: mô phỏng 100 giao dịch đặt hàng đồng thời truy cập vào cùng một món ăn có cấu thành từ nguyên liệu tồn kho ban đầu là 500 đơn vị (mỗi đơn hàng tiêu thụ định lượng 2 đơn vị). Kết quả đo đạc kiểm định tính toàn vẹn ACID được trình bày trong Bảng 5.3:
+\subsection{Kiểm chứng An toàn Đồng thời (ACID Concurrency) và Bảo mật Giao dịch}
+Để kiểm chứng khả năng ngăn chặn bán vượt tồn kho (Overselling) và lỗ hổng truy cập trái phép ở tầng dịch vụ/controller, đề tài xây dựng các kịch bản kiểm thử đơn vị và tích hợp tại \texttt{ConcurrencyStockAndCouponTests}, \texttt{CoreSecurityAndPaymentTests}, \texttt{WebSocketAndRagTests} và \texttt{AdminRbacIdorAndAiRobustnessTests}. Bảng 5.3 tóm tắt các điều kiện biên và kết quả xác minh thu được:
 
-\begin{table}[!htbp]{Kết quả kiểm thử tính nhất quán khấu trừ kho đa luồng (ACID Concurrency Test)}
+\begin{table}[!htbp]{Tổng hợp kết quả kiểm chứng an toàn đồng thời, bảo mật thanh toán và RBAC/IDOR}
 \centering
 \small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{5.2cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}X|}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Kịch bản Kiểm thử} & \textbf{10 Luồng đồng thời} & \textbf{50 Luồng đồng thời} & \textbf{100 Luồng đồng thời} \\ \hline
-Số lượng giao dịch thành công & 10 / 10 (100\%) & 50 / 50 (100\%) & 100 / 100 (100\%) \\ \hline
-Thời gian xử lý trung bình / giao dịch & 142 ms & 298 ms & 483 ms \\ \hline
-Số lượng tồn kho kỳ vọng (Ban đầu 500) & 480 đơn vị & 400 đơn vị & 300 đơn vị \\ \hline
-Số lượng tồn kho thực tế ghi nhận CSDL & 480 đơn vị & 400 đơn vị & 300 đơn vị \\ \hline
-Số bản ghi nhật ký \texttt{InventoryLog} sinh ra & 10 bản ghi & 50 bản ghi & 100 bản ghi \\ \hline
-\textbf{Độ sai lệch tồn kho (Inventory Drift)} & \textbf{0 đơn vị (0\%)} & \textbf{0 đơn vị (0\%)} & \textbf{0 đơn vị (0\%)} \\ \hline
-Hiện tượng xung đột khóa chết (Deadlock) & Không phát sinh & Không phát sinh & Không phát sinh \\ \hline
+\textbf{Kịch bản Kiểm chứng} & \textbf{Thiết lập Thử nghiệm} & \textbf{Kết quả Xác minh Thực tế} \\ \hline
+Tranh chấp trừ kho đồng thời (\texttt{IngredientsServiceImpl}) & Mô phỏng 100 luồng đồng thời cùng đặt món ăn tranh chấp 50 đơn vị tồn kho ban đầu qua đồng bộ hàng SQL \texttt{atomicDepleteStock} & Đúng 50 giao dịch thành công, 50 giao dịch bị từ chối hợp lệ, tồn kho cuối = \textbf{0} (không âm kho), tự động khóa món hết hàng \\ \hline
+Chống truy cập chéo tenant (Cross-tenant IDOR) & Chủ quán A (\texttt{owner1}) gửi token hợp lệ thao tác đơn hàng, mã giảm giá, AI Copilot của Chủ quán B (\texttt{owner2}) hoặc toàn sàn & Toàn bộ yêu cầu đều bị \texttt{AdminAuthorizationService} chặn với mã \textbf{403 Forbidden}; chỉ chủ sở hữu hoặc Admin được phép (\textbf{200/201}) \\ \hline
+Bảo mật hoàn tất thanh toán Stripe \& Webhook & Gọi \texttt{complete-payment} khi chưa đăng nhập, sai chủ đơn, đơn COD, phiên Stripe chưa trả tiền, gọi lặp 2 lần; gọi Webhook thiếu chữ ký & Chặn 403 / 400 / 402 đúng quy tắc; chỉ cập nhật \texttt{PAID} một lần (idempotent); từ chối Webhook thiếu chữ ký với \textbf{400 Bad Request}; không lộ thông điệp lỗi SQL nội bộ \\ \hline
+Xác thực WebSocket \& Dọn đơn quá hạn & Kết nối WebSocket không JWT / JWT sai / sai chủ nhà hàng; chạy \texttt{OrderExpirationJob} khi 1 đơn lỗi khóa giữa lô & Chặn handshake sai JWT với mã \textbf{401}; từ chối subscribe sai chủ quán; đơn quá hạn \#12 vẫn được hủy hoàn kho an toàn dù đơn \#11 lỗi \\ \hline
 \end{tabularx}
 \end{table}
 
-Kết quả thực nghiệm tại Bảng 5.3 chứng minh cơ chế quản lý giao dịch Spring Data JPA kết hợp cơ chế khóa tự nhiên của MySQL đảm bảo tính toàn vẹn tuyệt đối: Dưới áp lực 100 yêu cầu đồng thời, thời gian hoàn tất trung bình chỉ đạt \textbf{483 ms / giao dịch}, không phát sinh bất kỳ hiện tượng Deadlock nào và độ lệch tồn kho bằng \textbf{0\%}, toàn bộ 100 giao dịch đều được ghi vết minh bạch vào nhật ký \texttt{InventoryLog}.
-
 \clearpage
-\subsection{Đo đạc Thời gian Phản hồi và Tính Sẵn sàng của Trợ lý AI Copilot}
-Trợ lý AI Copilot được thiết kế theo kiến trúc phòng thủ hai tầng: tầng 1 là mô hình Google Gemini 2.5 Flash Cloud API phục vụ phân tích ngôn ngữ tự nhiên chuyên sâu; tầng 2 là Động cơ Heuristic DSS nội bộ hoạt động ngoại tuyến (Offline) dựa trên dữ liệu thống kê SQL thời gian thực (hỗ trợ Dual-Persona cho cả Chủ quán và Super Admin). Bảng 5.4 thể hiện số liệu so sánh hiệu năng giữa hai tầng:
+\subsection{Kiến trúc Vận hành Hai tầng của Trợ lý AI Copilot}
+Trợ lý AI Copilot vận hành theo mô hình dự phòng hai tầng để duy trì chức năng hỗ trợ ra quyết định kể cả khi dịch vụ đám mây gián đoạn hoặc chạm giới hạn hạn mức miễn phí của nhà cung cấp. Bảng 5.4 đối chiếu đặc tính kỹ thuật giữa hai tầng:
 
-\begin{table}[!htbp]{Đo đạc hiệu năng Trợ lý AI Copilot: Gemini 2.5 Flash Cloud so với Heuristic DSS Fallback}
+\begin{table}[!htbp]{So sánh đặc tính vận hành hai tầng của Trợ lý AI Copilot}
 \centering
 \small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}X|}
 \hline
-\textbf{Tiêu chí Đánh giá} & \textbf{Tầng 1: Google Gemini 2.5 Flash} & \textbf{Tầng 2: Heuristic DSS Fallback} \\ \hline
-Thời gian phản hồi trung bình (Response Time) & 8,01 giây & \textbf{3,8 ms (0,0038s)} \\ \hline
-Độ trễ sinh từ đầu tiên (Time to First Token) & 1,45 giây & \textbf{Tức thì (< 1ms)} \\ \hline
-Tính phụ thuộc đường truyền Internet quốc tế & Có (Yêu cầu kết nối Cloud) & \textbf{Không (Chạy hoàn toàn nội bộ)} \\ \hline
-Mức tiêu thụ chi phí API (API Cost) & Giới hạn hạn mức (Rate limit) & \textbf{0 VNĐ (Miễn phí vĩnh viễn)} \\ \hline
-Tính sẵn sàng hệ thống (High Availability) & 98,5\% (Phụ thuộc mạng) & \textbf{100\% (Sẵn sàng tuyệt đối)} \\ \hline
-Chất lượng và phong cách câu trả lời & Văn phong tự nhiên, linh hoạt & Có cấu trúc, số liệu chính xác 100\% \\ \hline
+\textbf{Tiêu chí Kỹ thuật} & \textbf{Tầng 1: Google Gemini 2.5 Flash Cloud} & \textbf{Tầng 2: Heuristic DSS Fallback (Java)} \\ \hline
+Phụ thuộc kết nối \& Quota & Yêu cầu Internet; chịu giới hạn RPM/RPD của gói API (gói miễn phí giới hạn 20 request/ngày; timeout 15 giây) & \textbf{Không phụ thuộc mạng} và không tiêu tốn hạn mức API bên ngoài \\ \hline
+Cơ chế sinh phân tích & Sinh ngôn ngữ tự nhiên từ ngữ cảnh chỉ số SQL; đề xuất thẻ \texttt{<<<AGENT\_ACTION>>>} & Sinh khuyến nghị theo mẫu cấu trúc gắn trực tiếp các chỉ số SQL thời gian thực \\ \hline
+Kiểm soát hành động & Thẻ hành động do LLM gợi ý được \texttt{parseGeminiAgentAction()} kiểm chứng lại trên CSDL trước khi cho xác nhận & Phương thức \texttt{determineAgentAction()} xác định hành động hợp lệ theo quy tắc ngưỡng tồn kho, AOV và hàng đợi bình luận \\ \hline
+Ứng xử khi sự cố HTTP 429 & Kích hoạt ngắt mạch/chuyển tầng dự phòng (Circuit Breaker) để không làm treo giao diện quản trị & Tiếp quản tức thời toàn bộ luồng truy vấn, bảo đảm hệ thống không gián đoạn tác nghiệp \\ \hline
 \end{tabularx}
 \end{table}
 
-Số liệu đo đạc làm nổi bật tính thực tiễn của giải pháp: Khi có kết nối mạng ổn định, Gemini 2.5 Flash mang lại trải nghiệm tư vấn thông minh, linh hoạt trong khoảng \textbf{8,01 giây}. Ngược lại, khi xảy ra sự cố nghẽn mạng quốc tế hoặc vượt hạn mức truy vấn, Động cơ Heuristic DSS lập tức phản hồi trong chỉ \textbf{3,8 mili-giây}, đồng thời vẫn bảo đảm sinh đầy đủ các đề xuất Tác tử AI Hành động (\texttt{agentAction}) với tính sẵn sàng \textbf{100\%}.
+*(Ghi chú phạm vi đo: Về thời gian thực thi đo trực tiếp khi quét lô kiểm duyệt 250 bình luận trong \texttt{java\_moderation\_eval\_results.json}, chế độ chỉ chạy Heuristic Tầng 1 trên Java mất \textbf{19,36 ms}, trong khi chuỗi Cascade có gọi Live Gemini Tầng 2 mất tổng cộng \textbf{19,93 giây} cho toàn bộ 68 mẫu leo thang.)*
 
 \clearpage
-\subsection{Đánh giá Thực nghiệm Kiểm duyệt Bình luận Tự động (NLP Content Moderation \& AI Sentinel)}
-Nhằm giải quyết triệt để vấn nạn ngôn ngữ phi chuẩn, chửi thề viết tắt (teencode), lối nói mỉa mai châm biếm (sarcasm) và các phản ánh liên quan tới an toàn thực phẩm mà bộ lọc từ cấm truyền thống (Keyword Blacklist Regex) thường bỏ sót, đề tài đã xây dựng bộ dữ liệu thực nghiệm chuẩn \texttt{dataset\_toxic\_reviews.json} gồm 200 mẫu bình luận tiếng Việt được gán nhãn thủ công (100 mẫu vi phạm thuộc 3 nhóm: teencode lăng mạ, dị vật/ngộ độc/mất vệ sinh, mỉa mai cay độc; và 100 mẫu bình thường gồm lời khen, câu hỏi trung tính, đặc biệt là các góp ý tiêu cực nhưng mang tính xây dựng). 
+\subsection{Đánh giá Thực nghiệm Kiểm duyệt Bình luận 2 Tầng (Đo trực tiếp trên Java)}
+Để đánh giá mô-đun \textbf{AI Sentinel Kiểm duyệt 2 Tầng} trong mã nguồn thật \texttt{AiCopilotServiceImpl.java}, đề tài xây dựng bộ dữ liệu 759 bình luận tiếng Việt tự gán nhãn và phân chia theo \texttt{group\_id} nhằm chống rò rỉ dữ liệu giữa các tập (Zero Data Leakage):
+\begin{itemize}
+    \item \textbf{Tập Huấn luyện (Train -- 311 mẫu):} 188 \texttt{CLEAN}, 91 \texttt{CONSTRUCTIVE}, 20 \texttt{TOXIC}, 12 \texttt{MALICIOUS} (chỉ dùng để huấn luyện Baseline học máy \texttt{TF-IDF + LogisticRegression}).
+    \item \textbf{Tập Kiểm định (Dev -- 198 mẫu):} 125 \texttt{CLEAN}, 59 \texttt{CONSTRUCTIVE}, 9 \texttt{TOXIC}, 5 \texttt{MALICIOUS} (dùng để hiệu chỉnh ngưỡng Tầng 1 sao cho Recall lớp vi phạm trên Dev $\ge 0,95$; ngưỡng được chọn là \textbf{0,05}).
+    \item \textbf{Tập Kiểm thử giữ riêng (Held-out Test -- 250 mẫu):} 159 \texttt{CLEAN}, 71 \texttt{CONSTRUCTIVE}, 12 \texttt{TOXIC}, 8 \texttt{MALICIOUS} (tách biệt theo \texttt{group\_id}, tổng cộng \textbf{20 mẫu vi phạm} cùng \textbf{6 mẫu khiếu nại vệ sinh viết tay} chưa từng xuất hiện ở Train/Dev).
+\end{itemize}
 
-Bảng 5.5 tổng hợp kết quả đo đạc định lượng đối chiếu giữa phương pháp lọc từ cấm Baseline và Mô hình NLP Phân tích Ngữ cảnh do đề tài đề xuất:
+Thử nghiệm được chạy trực tiếp trên lớp \texttt{ModerationBenchmarkRunner.java} gọi hàm thật của \texttt{AiCopilotServiceImpl.java} (chế độ Live Gemini 2.5 Flash ở Tầng 2), đối chiếu với 3 Baseline Python (\texttt{Rating <= 2}, Blacklist Regex, \texttt{TF-IDF + LogisticRegression}) và 2 cấu hình cắt bỏ (Ablation A: chỉ Tầng 1; Ablation B: gọi thẳng Gemini 100\% không lọc Tầng 1). Kết quả được tổng hợp trong Bảng 5.5:
 
-\begin{table}[!htbp]{So sánh hiệu năng kiểm duyệt bình luận giữa Baseline Blacklist và Mô hình NLP/AI}
+\begin{table}[!htbp]{So sánh hiệu năng kiểm duyệt bình luận trên tập Held-out Test (250 mẫu)}
 \centering
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.6cm}|>{\centering\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{3.0cm}|>{\centering\arraybackslash}X|}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}p{1.2cm}|>{\centering\arraybackslash}p{1.25cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.35cm}|>{\centering\arraybackslash}p{1.55cm}|>{\centering\arraybackslash}X|}
 \hline
-\textbf{Chỉ số Đánh giá (Metrics)} & \textbf{Baseline (Keyword Blacklist)} & \textbf{Mô hình NLP Đề xuất} & \textbf{Mức độ Cải thiện} \\ \hline
-Độ chính xác toàn diện (Accuracy) & 63,50\% & \textbf{91,50\%} & \textbf{+28,00\%} \\ \hline
-Độ chuẩn xác khi phát hiện (Precision) & \textbf{100,00\%} & 95,60\% & Tránh phạt oan khách hàng \\ \hline
-Độ bao phủ vi phạm (Recall) & 27,00\% & \textbf{87,00\%} & \textbf{+60,00\% (Gấp 3,2 lần)} \\ \hline
-Chỉ số tổng hòa chất lượng (F1-Score) & 42,52\% & \textbf{91,10\%} & \textbf{+48,58\%} \\ \hline
-Độ đặc hiệu nhận diện câu đúng (Specificity) & \textbf{100,00\%} & 96,00\% & Giữ vững độ tin cậy \\ \hline
-Thời gian xử lý trung bình (Latency) & 0,065 ms & \textbf{0,070 ms} & Đáp ứng thời gian thực \\ \hline
+\textbf{Phương pháp} & \textbf{T1 Rec.} & \textbf{\% Leo T2} & \textbf{Vio. P} & \textbf{Vio. R} & \textbf{Vio. $F_1$} & \textbf{Macro-$F_1$ (4 lớp)} & \textbf{Oan VS} \\ \hline
+Baseline 1: \texttt{Rating <= 2} (Py) & -- & -- & 26,2\% & 85,0\% & 40,0\% & 29,6\% & 6/6 \\ \hline
+Baseline 2: Blacklist Regex (Py) & -- & -- & 63,2\% & 60,0\% & 61,5\% & 30,8\% & 0/6 \\ \hline
+Baseline 3: TF-IDF + LR (Py) & -- & -- & 55,6\% & \textbf{100,0\%} & 71,4\% & 76,5\% & 0/6 \\ \hline
+Ablation A: Java Tier 1 Only & 90,0\% & 27,2\% & \textbf{100,0\%} & 80,0\% & 88,9\% & 61,9\% & 0/6 \\ \hline
+Ablation B: Java Gemini Only* & \textbf{100,0\%} & 100,0\% & \textbf{100,0\%} & 35,0\% & 51,8\% & 53,8\% & 0/6 \\ \hline
+\textbf{Proposed: Java 2-Stage Cascade} & 90,0\% & \textbf{27,2\%} & \textbf{100,0\%} & 90,0\% & \textbf{94,7\%} & \textbf{87,2\%} & \textbf{0/6} \\ \hline
 \end{tabularx}
 \end{table}
 
-Phân tích ma trận nhầm lẫn (Confusion Matrix) khẳng định:
+\noindent\textit{\small *Lưu ý phương pháp đối với Ablation B: Gọi 100\% bình luận lên Gemini Free-Tier (\texttt{batchSize=20}, cần 13 HTTP request/lần chạy) chạm trần hạn mức ngày của Google API (\texttt{limit: 20} request/ngày, lỗi \texttt{HTTP 429}), khiến \textbf{130/250} mẫu bị ngắt mạch chuyển an toàn sang \texttt{PENDING\_REVIEW}. Vì vậy Recall 35,0\% phản ánh nút thắt hạn mức API miễn phí chứ không đại diện cho trần độ chính xác của Gemini khi đủ quota.}
+
+Phân tích chi tiết số liệu tại Bảng 5.5 và ma trận nhầm lẫn rút ra ba nhận xét thực nghiệm quan trọng:
 \begin{itemize}
-    \item \textbf{Mô hình Baseline Blacklist} ($TP = 27$, $FP = 0$, $TN = 100$, $FN = 73$): Mặc dù đạt độ chuẩn xác tuyệt đối trên các từ khóa bắt được, phương pháp cũ bỏ sót tới \textbf{73\%} các bình luận độc hại vi phạm do người dùng cố tình lách bộ lọc bằng teencode (chỉ nhận diện được 40,0\%), phản ánh mất an toàn thực phẩm (31,4\%) và mỉa mai (chỉ đạt 6,7\%).
-    \item \textbf{Mô hình NLP đề xuất} ($TP = 87$, $FP = 4$, $TN = 96$, $FN = 13$): Nhận diện thành công 87\% tổng số vi phạm, nâng độ bao phủ teencode lên \textbf{91,4\%}, an toàn thực phẩm lên \textbf{88,6\%} và mỉa mai lên \textbf{80,0\%}. Đặc biệt, mô hình duy trì độ đặc hiệu 96,0\%, không bị nhầm lẫn đối với các bình luận phê bình văn minh, đồng thời hoàn tất kiểm thử trong thời gian siêu tốc \textbf{0,07 ms}.
+    \item \textbf{Khắc phục thiên vị số sao và lọc từ khóa thô:} Quy tắc \texttt{Rating <= 2} đạt Recall 85,0\% nhưng Precision chỉ 26,2\% và \textbf{xóa oan 6/6} khiếu nại vệ sinh thực phẩm viết tay của khách hàng. Blacklist Regex tuy không xóa oan nhưng bỏ sót teencode/mỉa mai ($F_1 = 61,5\%$, Macro-$F_1 = 30,8\%$).
+    \item \textbf{Giá trị vận hành của kiến trúc Cascade 2 tầng dưới hạn mức API thấp:} Do Tầng 1 dùng ngưỡng nhạy $\tau = 0,05$, hệ thống sàng lọc thuần văn bản giúp \textbf{cắt giảm 72,8\% số mẫu cần gửi LLM} (chỉ đẩy 68/250 mẫu = \textbf{27,2\%} lên Tầng 2, tương đương giảm từ \textbf{13 xuống còn 4 HTTP batch request}). Nhờ đó, luồng Cascade hoàn tất toàn bộ 250 mẫu ngay trong hạn mức 20 request/ngày với \textbf{0} mẫu \texttt{PENDING\_REVIEW} (thời gian 19,93 giây so với 59,19 giây của Ablation B), phát hiện đúng \textbf{18/20} mẫu vi phạm ($TP = 18, FP = 0, TN = 230, FN = 2$; \textbf{Violation $F_1 = 94,7\%$}, \textbf{Macro-$F_1 = 87,2\%$}). Trong khi đó, trên 120 mẫu đi qua được API trước khi ngắt mạch của \textit{Ablation B}, Gemini cũng đạt \textbf{Precision = 100,0\%} (0 báo động giả).
+    \item \textbf{Độ chính xác từng lớp \& Giới hạn cỡ mẫu nhỏ:} Trên tập Test, từng lớp đạt: \texttt{CLEAN} ($F_1 = 90,08\%$), \texttt{CONSTRUCTIVE} ($F_1 = 69,72\%$), \texttt{TOXIC} ($F_1 = 95,65\%$) và \texttt{MALICIOUS} ($F_1 = 93,33\%$), với \textbf{5/6 ca khiếu nại vệ sinh} được xếp đúng là \texttt{CONSTRUCTIVE} và \textbf{0/6} ca bị kết tội oan. Tuy nhiên, cần thẳng thắn nhìn nhận tập Test chỉ chứa \textbf{20 mẫu vi phạm} (sai lệch 1 mẫu tương ứng $\pm 5\%$ Recall) nên kết quả này mang tính kiểm chứng ban đầu trên bộ dữ liệu tự xây dựng và cần mở rộng quy mô mẫu vi phạm ở nghiên cứu tiếp theo.
 \end{itemize}
 
 \clearpage
-\subsection{Đánh giá Thực nghiệm Tìm kiếm Món ăn Ngữ nghĩa (Semantic Search \& Intent Expansion)}
-Để giải quyết bài toán khách hàng tìm kiếm ẩm thực bằng các câu hỏi tự nhiên theo ngữ cảnh (thời tiết, khẩu vị, chế độ dinh dưỡng, hoàn cảnh ăn uống), đề tài xây dựng bộ dữ liệu \texttt{dataset\_food\_search.json} gồm 60 câu truy vấn đa chiều được thử nghiệm đối soát trực tiếp trên kho dữ liệu thực tế gồm 60+ món ăn thuộc hệ thống \texttt{anh\_food\_yt}. Kết quả được so sánh với hai phương pháp cơ sở: Tìm kiếm chuỗi SQL chính xác (\texttt{WHERE name LIKE '\%query\%'}) và Tìm kiếm theo từ đơn lẻ (\texttt{Token-based LIKE}).
+\subsection{Đánh giá Thực nghiệm Truy hồi Thực đơn Weighted Hybrid RAG trên 1.000 Món ăn}
+Để kiểm chứng năng lực truy hồi thực đơn của \textbf{AI Concierge}, đề tài xây dựng tập đánh giá \texttt{dataset\_food\_search.json} gồm \textbf{100 câu truy vấn} (\textbf{46 câu khớp chuỗi con tên món} và \textbf{54 câu mô tả ngữ cảnh tự nhiên} về thời tiết, vị giác, chế độ ăn, ngân sách) chạy trên kho ngữ liệu tổng hợp \textbf{1.000 món ăn} (\texttt{db\_1000\_foods.json}). Script đánh giá đồng bộ 100\% với \texttt{CustomerChatServiceImpl.java}: loại bỏ giá số khỏi chunk văn bản, tách từ Unicode NFC + bỏ dấu và sử dụng \textbf{Weighted RRF ($k=60$, trọng số $0,20$ BM25 + $0,80$ Dense)}. Lưu ý minh bạch: do giới hạn quota 100 chunks/phút của API \texttt{gemini-embedding-001}, phép thử ngoại tuyến sử dụng \texttt{TruncatedSVD 256d LSA} (không nhìn trước nhãn đáp án) làm mô hình đại diện cho nhánh Dense Vector. Kết quả tổng hợp trên 100 truy vấn được trình bày tại Bảng 5.6:
 
-Bảng 5.6 trình bày các chỉ số chuẩn trong Truy hồi Thông tin (Information Retrieval -- IR):
-
-\begin{table}[!htbp]{So sánh chỉ số truy hồi món ăn (IR Metrics) giữa các phương pháp tìm kiếm}
+\begin{table}[!htbp]{So sánh chỉ số truy hồi thực đơn (IR Metrics) trên 100 truy vấn $\times$ 1.000 món ăn}
 \centering
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}X|}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}p{1.85cm}|>{\centering\arraybackslash}p{1.9cm}|>{\centering\arraybackslash}p{1.95cm}|>{\centering\arraybackslash}p{2.15cm}|>{\centering\arraybackslash}X|}
 \hline
-\textbf{Chỉ số Truy hồi (IR Metrics)} & \textbf{Baseline 1 (SQL Exact)} & \textbf{Baseline 2 (SQL Token)} & \textbf{Mô hình Semantic AI} \\ \hline
-Tỷ lệ không có kết quả (Zero-Result Rate) & 100,0\% & 20,0\% & \textbf{0,0\% (Khắc phục triệt để)} \\ \hline
-Tỷ lệ đoán đúng Top 1 (Hit Rate @ 1) & 0,0\% & 15,0\% & \textbf{73,33\%} \\ \hline
-Tỷ lệ trúng món Top 3 (Hit Rate @ 3) & 0,0\% & 18,33\% & \textbf{96,67\%} \\ \hline
-Tỷ lệ trúng món Top 5 (Hit Rate @ 5) & 0,0\% & 20,0\% & \textbf{96,67\%} \\ \hline
-Hạng nghịch đảo trung bình (MRR) & 0,000 & 0,170 & \textbf{0,851} \\ \hline
-Độ chuẩn xác Top 3 (Precision @ 3) & 0,0\% & 11,67\% & \textbf{48,89\%} \\ \hline
-Thời gian thực thi trung bình & 0,02 ms & 0,24 ms & \textbf{0,39 ms} \\ \hline
+\textbf{Chỉ số RAG (IR Metrics)} & \textbf{SQL Exact} & \textbf{SQL Token} & \textbf{Sparse BM25} & \textbf{Dense LSA 256d} & \textbf{Weighted RRF ($k=60$)} \\ \hline
+Zero-Result Rate ($\downarrow$) & 54,0\% & \textbf{0,0\%} & \textbf{0,0\%} & \textbf{0,0\%} & \textbf{0,0\%} \\ \hline
+Hit Rate @ 1 ($\uparrow$) & 46,0\% & 57,0\% & 60,0\% & \textbf{63,0\%} & 62,0\% \\ \hline
+Hit Rate @ 3 ($\uparrow$) & 46,0\% & 61,0\% & 65,0\% & \textbf{71,0\%} & 68,0\% \\ \hline
+Hit Rate @ 5 ($\uparrow$) & 46,0\% & 63,0\% & 68,0\% & 71,0\% & \textbf{72,0\%} \\ \hline
+Hit Rate @ 10 ($\uparrow$) & 46,0\% & 65,0\% & 70,0\% & \textbf{74,0\%} & 72,0\% \\ \hline
+MRR ($\uparrow$) & 0,460 & 0,602 & 0,636 & \textbf{0,674} & 0,664 \\ \hline
+nDCG @ 3 ($\uparrow$) & 0,490 & 0,632 & 0,654 & \textbf{0,691} & 0,676 \\ \hline
+nDCG @ 5 ($\uparrow$) & 0,522 & 0,681 & 0,711 & 0,737 & \textbf{0,738} \\ \hline
+Recall @ 5 ($\uparrow$) & 44,0\% & 61,2\% & 64,2\% & 66,6\% & \textbf{67,6\%} \\ \hline
+Độ trễ trung bình ($\downarrow$) & \textbf{0,30 ms} & 26,32 ms & 10,68 ms & 8,58 ms & 21,59 ms \\ \hline
 \end{tabularx}
 \end{table}
 
-Số liệu tại Bảng 5.6 chứng minh:
-\begin{itemize}
-    \item Tìm kiếm SQL nguyên văn thất bại hoàn toàn ($100\%$ trả về rỗng) do người dùng không bao giờ gõ đúng tên món ăn niêm yết trong cơ sở dữ liệu.
-    \item Tìm kiếm phân tách từ đơn lẻ (Baseline 2) tuy giảm tỷ lệ rỗng xuống 20\% nhưng kết quả trả về nhiều món ăn rác, khiến chỉ số MRR chỉ đạt mức khiêm tốn 0,170.
-    \item Mô hình \textbf{Semantic AI đề xuất} triệt tiêu hoàn toàn tỷ lệ rỗng ($0,0\%$), đưa \textbf{Hit Rate @ 3 lên tới 96,67\%} và chỉ số \textbf{MRR đạt 0,851} với độ trễ xử lý chỉ \textbf{0,39 ms}, chứng minh năng lực thấu hiểu sâu sắc nhu cầu tự nhiên của thực khách.
-\end{itemize}
+Với khoảng tin cậy Bootstrap 95\% trên 100 truy vấn, \texttt{Weighted RRF (0,20/0,80, k=60)} đạt $\text{Hit@3} = [58,0;\ 77,0]\%$ và $\text{MRR} = [0,565;\ 0,749]$. Để phân tích rõ ưu điểm và sự đánh đổi giữa các phương pháp, Bảng 5.7 tách riêng kết quả trên 2 nhóm truy vấn cùng thí nghiệm độ nhạy tham số $k \in \{20, 60, 100\}$:
 
-\clearpage
-\subsection{Đánh giá Thực nghiệm Tối ưu hóa Tổ hợp Mã Giảm giá và Kích cầu Giỏ hàng}
-Để chứng minh giá trị kinh tế và giải thuật của phân hệ khuyến mãi, đề tài đã thiết kế tập dữ liệu \texttt{dataset\_voucher\_cases.json} gồm 40 kịch bản giỏ hàng thực tế với giá trị biến thiên từ 75.000đ đến 850.000đ thử nghiệm với 6 mã voucher có ràng buộc phức tạp (giảm cố định, giảm phần trăm có chặn trần, freeship). Phương pháp Tối ưu hóa Ràng buộc đề xuất (Constraint Solver) được đối chiếu với: Lựa chọn ngẫu nhiên của khách (Random Pick) và Thuật toán tham lam chọn mã đầu tiên hợp lệ (First-Fit Greedy).
-
-Bảng 5.7 tổng hợp kết quả đo đạc thực nghiệm:
-
-\begin{table}[!htbp]{So sánh hiệu quả tối ưu hóa mã giảm giá và kích cầu giỏ hàng}
+\begin{table}[!htbp]{Phân tách kết quả theo loại truy vấn và khảo sát tham số Weighted RRF $k$}
 \centering
-\small
-\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}p{2.8cm}|>{\centering\arraybackslash}X|}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{1.8cm}|>{\centering\arraybackslash}p{1.85cm}|>{\centering\arraybackslash}p{1.9cm}|>{\centering\arraybackslash}p{2.05cm}|>{\centering\arraybackslash}X|}
 \hline
-\textbf{Tiêu chí Đánh giá} & \textbf{Baseline 1 (Random Pick)} & \textbf{Baseline 2 (First-Fit)} & \textbf{Thuật toán Đề xuất} \\ \hline
-Tỷ lệ chọn đúng mã tối ưu nhất & 35,0\% & 10,0\% & \textbf{100,0\%} \\ \hline
-Số tiền giảm trung bình cho khách & 24.058 đ & 10.125 đ & \textbf{38.140 đ} \\ \hline
-Mức tăng số tiền tiết kiệm cho khách & Mốc cơ sở & -- & \textbf{+58,54\%} \\ \hline
-Tỷ lệ phát hiện cơ hội bù món (Upsell Rate) & 0,0\% & 0,0\% & \textbf{52,5\% số đơn} \\ \hline
-Doanh thu kích cầu tăng thêm (AOV Lift) & 0 đ & 0 đ & \textbf{+14.048 đ / đơn} \\ \hline
-Thời gian giải thuật toán tối ưu & -- & -- & \textbf{0,025 ms} \\ \hline
+\textbf{Phân tập / Cấu hình} & \textbf{SQL Exact} & \textbf{SQL Token} & \textbf{Sparse BM25} & \textbf{Dense LSA 256d} & \textbf{Weighted RRF} \\ \hline
+54 câu Mô tả tự nhiên (Hit@3 / MRR) & 0,0\% / 0,000 & 27,8\% / 0,262 & 35,2\% / 0,339 & \textbf{46,3\% / 0,409} & 40,7\% / 0,390 ($k=60$) \\ \hline
+46 câu Khớp tên món (Hit@3 / MRR) & \textbf{100,0\% / 1,000} & -- & 100,0\% / 0,986 & 100,0\% / 0,986 & 100,0\% / 0,986 ($k=60$) \\ \hline
+\multicolumn{6}{|>{\raggedright\arraybackslash}p{15.3cm}|}{\textbf{Khảo sát độ nhạy tham số Weighted RRF (0,20 BM25 + 0,80 Dense) trên 100 truy vấn (Hit@3 / nDCG@5 / MRR):}\newline
+$k=20$: \textbf{70,0\%} / 0,735 / \textbf{0,668} \quad | \quad $k=60$ (Mặc định): 68,0\% / \textbf{0,738} / 0,664 \quad | \quad $k=100$: 68,0\% / \textbf{0,738} / 0,664} \\ \hline
 \end{tabularx}
 \end{table}
 
-Phân tích kết quả thực nghiệm tại Bảng 5.7:
+Kết quả tại Bảng 5.6 và Bảng 5.7 chỉ ra đồng thời cả ưu thế lẫn điểm đánh đổi thực nghiệm cần ghi nhận khách quan:
 \begin{itemize}
-    \item Do các điều kiện trần chiết khấu phức tạp, khách hàng tự chọn thủ công chỉ đạt 35\% xác suất tìm được mã ưu đãi tốt nhất.
-    \item Thuật toán \textbf{Constraint Solver đề xuất} bảo đảm \textbf{100\% chọn ra phương án tối ưu tuyệt đối} trong thời gian vỏn vẹn \textbf{0,025 ms}, giúp người tiêu dùng tiết kiệm thêm trung bình \textbf{+58,54\%} số tiền giảm giá so với cách chọn ngẫu nhiên.
-    \item Cơ chế Phân tích Khoảng cách Ngưỡng (Upsell Gap Analysis) phát hiện cơ hội bù món ở \textbf{52,5\%} tổng số đơn hàng, giúp các nhà hàng đối tác gia tăng doanh thu trung bình mỗi đơn (\textbf{AOV Lift}) thêm \textbf{14.048 đ}, tạo ra giải pháp đôi bên cùng có lợi (Win-Win) giữa thực khách và chủ quán.
+    \item \textbf{Triệt tiêu lỗi trả về rỗng và cải thiện xếp hạng Top-5:} Trên 54 câu mô tả tự nhiên, \texttt{SQL Exact} thất bại hoàn toàn (\textbf{0,0\% Hit@3}, tỷ lệ rỗng toàn cục 54,0\%). Sau khi hiệu chỉnh trọng số ưu tiên ngữ nghĩa (\texttt{0,20 BM25 + 0,80 Dense}), \texttt{Weighted RRF} loại bỏ hoàn toàn trạng thái rỗng (\textbf{0,0\% Zero-Result}), vượt lên dẫn đầu ở các độ đo xếp hạng sâu \textbf{Hit@5 = 72,0\%}, \textbf{nDCG@5 = 0,738} và \textbf{Recall@5 = 67,6\%} (cao hơn cả \texttt{Dense LSA 256d} đơn lẻ ở cửa sổ Top-5 là 71,0\% / 0,737 / 66,6\%), phù hợp với kiến trúc đưa Top-12 ứng viên vào prompt Gemini của \texttt{CustomerChatServiceImpl}.
+    \item \textbf{Sự đánh đổi ở Top-1 và Top-3 so với Dense LSA đơn lẻ:} Trên cửa sổ hẹp hơn, \texttt{Dense LSA 256d} vẫn nhỉnh hơn \texttt{Weighted RRF} ở \textbf{Hit@1} (63,0\% so với 62,0\%), \textbf{Hit@3} (71,0\% so với 68,0\%) và \textbf{MRR} (0,674 so với 0,664), đặc biệt trên 54 câu tự nhiên (46,3\% so với 40,7\% Hit@3). Nguyên nhân là dù đã hạ trọng số BM25 xuống 0,20, sự xuất hiện của các từ khóa phổ biến trong câu hỏi tiếng Việt tự nhiên (như \textit{``món''}, \textit{``cơm''}, \textit{``nước''}) ở nhánh BM25 vẫn gây pha loãng nhẹ thứ hạng đầu bảng của nhánh ngữ nghĩa, trong khi bộ vector đặc kết hợp char n-gram của LSA đã khớp sẵn 100,0\% tập câu tên món. Ngoài ra, khảo sát độ nhạy cho thấy $k=20$ đạt Hit@3 nhỉnh hơn ($70,0\%$) so với $k=60$ ($68,0\%$).
 \end{itemize}
 
 \clearpage
-\subsection{Tổng kết Định lượng và Đóng góp Học thuật của Phân hệ AI}
-Kết quả đo đạc định lượng trên 3 bộ benchmark độc lập khẳng định rõ ràng:
+\subsection{Kiểm chứng Chức năng Tác tử AOV và Giới hạn Thực nghiệm Minh bạch}
+Đối với các tác tử hỗ trợ quyết định vận hành trong \texttt{AiCopilotServiceImpl} (phát hành voucher theo ngưỡng $\text{AOV} \times 1,25$ và khóa món phòng ngừa theo nguyên liệu chạm ngưỡng), khóa luận lựa chọn hướng kiểm chứng chức năng (Functional Verification) kết hợp xác nhận con người (Human-in-the-Loop) thay vì lập kịch bản mô phỏng doanh thu giả định. Hiệu quả kinh tế thực tế của chính sách giá và AOV Lift phụ thuộc vào phản ứng của thực khách và chỉ có thể kết luận đáng tin cậy thông qua thử nghiệm A/B Testing trên lưu lượng đơn hàng sản xuất thật.
+
+Đồng thời, để bảo đảm tính minh bạch khoa học, khóa luận ghi nhận ba giới hạn cụ thể trong phần thực nghiệm:
 \begin{enumerate}
-    \item Việc nghiên cứu và ứng dụng Trí tuệ Nhân tạo trong đề tài không mang tính hình thức hay lắp ghép giao diện, mà đã giải quyết trực diện các bài toán hóc búa của thương mại điện tử ẩm thực.
-    \item Các chỉ số thực nghiệm chuẩn của ngành Khoa học Máy tính ($F_1 = 91,10\%$, $\text{Hit Rate@3} = 96,67\%$, $\text{MRR} = 0,851$, $\text{Tiết kiệm} +58,54\%$, $\text{AOV Lift} +14.048$đ) cung cấp cơ sở khoa học vững chắc và luận cứ định lượng thuyết phục cho toàn bộ khóa luận.
+    \item Bộ dữ liệu kiểm duyệt 759 mẫu do tác giả tự gán nhãn và tập Test hiện chỉ có 20 mẫu vi phạm; khung kiểm tra chéo hai người đánh giá độc lập đã được chuẩn bị (\texttt{human\_annotation\_audit\_sample.csv} gồm 60 mẫu và \texttt{compute\_inter\_annotator\_kappa.py}) nhưng chưa hoàn thành bước điền nhãn từ người chấm thứ hai để tính hệ số Cohen's Kappa thực tế.
+    \item Do giới hạn quota của gói miễn phí API \texttt{gemini-2.5-flash} (\texttt{limit: 20} request/ngày), \textit{Ablation B} bị ngắt mạch 130/250 mẫu khi chạy toàn bộ tập test 250 câu; và thử nghiệm RAG ngoại tuyến trên 1.000 món sử dụng vector \texttt{TruncatedSVD 256d LSA} thay thế cho \texttt{gemini-embedding-001}, chưa chạy đo tự động tỷ lệ sinh mã \texttt{dishId} đầu cuối qua Live LLM trên toàn bộ 100 câu truy vấn.
+    \item Một số kịch bản đo tải hạ tầng bằng công cụ chuyên dụng (như JMeter áp lực lớn trên cụm server triển khai thực tế) chưa được thiết lập ngoài bộ kiểm thử tích hợp Maven hiện có; các bằng chứng kiểm thử hiện tại phản ánh chính xác hành vi logic, bảo mật và tính nhất quán trên môi trường kiểm thử cục bộ.
 \end{enumerate}
 
 \section{Giao diện Một số Màn hình Chính của Hệ thống}
@@ -1893,43 +1901,42 @@ Hình 5.6 minh họa cửa sổ nổi \textbf{Trợ Lý Ẩm Thực AI (Concierg
 
 \section{Kết luận và Đánh giá Kết quả đạt được}
 \subsection{Các Kết quả Đã Hoàn thành}
-Khóa luận tốt nghiệp với đề tài \textbf{``Nghiên cứu và phát triển nền tảng thương mại điện tử F\&B tích hợp quản trị thông minh''} đã hoàn thành xuất sắc toàn bộ các mục tiêu nghiên cứu và yêu cầu kỹ thuật đã đề ra ban đầu:
+Khóa luận tốt nghiệp với đề tài \textbf{``Nghiên cứu và phát triển nền tảng thương mại điện tử F\&B tích hợp quản trị thông minh''} đã hoàn thành các mục tiêu kỹ nghệ phần mềm và tích hợp AI ứng dụng đề ra:
 \begin{enumerate}
-    \item \textbf{Xây dựng hoàn chỉnh kiến trúc ứng dụng Full-Stack hiện đại:} Hiện thực thành công hệ thống kết hợp giữa Java 17, Spring Boot 3.4.0 ở phía Backend và React 19, Redux Toolkit, Vite 8 ở phía Frontend. Hệ thống đạt độ gắn kết cao, hỗ trợ duyệt khám phá không cần đăng nhập (Guest Browsing) và cơ chế tự dọn dẹp token hết hạn an toàn.
-    \item \textbf{Hiện thực hóa cơ chế bảo mật và phân quyền đa tầng chặt chẽ:} Ứng dụng thành công Spring Security kết hợp JSON Web Token (JWT) cho xác thực phi trạng thái; triển khai cơ chế băm mật khẩu BCrypt và chính sách chặn triệt để leo thang đặc quyền quản trị viên từ các API công khai.
-    \item \textbf{Phát triển Động cơ kiểm soát mã giảm giá (Coupon Engine) \& Đồng bộ Sự kiện:} Giải quyết trọn vẹn bài toán khuyến mãi đa cấp độ (4 mã toàn sàn, 4 mã riêng nhà hàng tự động đồng bộ từ 4 sự kiện khuyến mãi); triển khai cơ chế tự động gỡ bỏ mã (Auto-removal) tại giao diện và thuật toán kiểm tra an toàn biên (\texttt{Math.max}, \texttt{Math.min}) tại máy chủ.
-    \item \textbf{Tích hợp Thanh toán Đa phương thức (Stripe Checkout \& COD) và Máy trạng thái Đơn hàng:} Xây dựng luồng thanh toán thẻ quốc tế Stripe chuẩn PCI DSS (với callback mở khóa an toàn), hỗ trợ song song thanh toán COD và xuất hóa đơn điện tử; thiết lập \textbf{Order State Guard} ngăn chuyển trạng thái trái quy trình.
-    \item \textbf{Hiện thực hóa truyền thông đơn hàng thời gian thực qua WebSocket \& Chuông thuật toán:} Loại bỏ hoàn toàn cơ chế kéo định kỳ HTTP Polling, đưa độ trễ nhận đơn hàng xuống còn 26,5ms (nhanh gấp 57,6 lần), luôn sắp xếp đơn hàng mới nhất lên đầu và tích hợp chuông âm thanh Web Audio API.
-    \item \textbf{Xây dựng Hệ sinh thái AI Đa tầng (Dual-Persona Agentic AI Copilot \& Menu Catalog RAG Chatbot):} Kết hợp \textbf{Google Gemini 2.5 Flash} và Động cơ Heuristic DSS dự phòng hai tầng (đạt độ sẵn sàng 100\%) kèm \textbf{Bộ 4 Tác tử AI Hành động 1-Click} (tạm khóa món cạn kho, tạo mã tri ân khách hàng \texttt{TRIAN\_AI} cho Chủ quán; gỡ bỏ đánh giá độc hại kèm cơ chế \textbf{Self-healing Demo Data Sentinel}, và kích hoạt Mega Sale toàn sàn \texttt{FREESHIP\_AI} cho Super Admin); cơ chế cập nhật lặp Idempotent trong dịch vụ ưu đãi; cùng Widget Chatbot Menu Catalog RAG hỗ trợ thực khách đặt món nhanh qua deep-link.
-    \item \textbf{Phát triển phân hệ Quản lý Kho nguyên liệu Tự động (Smart Stock Depletion Engine):} Tự động khấu trừ và hoàn trả tồn kho nguyên liệu theo từng đơn hàng phát sinh hoặc bị hủy (bao gồm lúc chủ quán chuyển trạng thái hủy), ghi vết minh bạch vào nhật ký biến động kho \texttt{InventoryLog} với độ lệch tồn kho bằng 0\%.
-    \item \textbf{Thiết kế cơ sở dữ liệu chuẩn hóa và Hệ sinh thái dữ liệu thực tế:} Xây dựng mô hình ERD gồm 21 bảng chuẩn 3NF, bảo đảm tính toàn vẹn ACID cùng bộ dữ liệu thử nghiệm chuẩn thực tiễn (16 nhà hàng thuộc 3 thành phố, 82 món ăn ảnh thật, kịch bản khởi tạo tự động và bản sao lưu SQL \texttt{restore\_images\_and\_coupons.sql}).
-    \item \textbf{Trải nghiệm người dùng vượt trội và Bảo vệ Điều hướng Phân quyền:} Thiết kế giao diện Dark Mode đồng bộ trên Material-UI 9, Recharts và TailwindCSS, tối ưu hóa thao tác với lưới 4 cột thích ứng, Carousel ``Hôm nay ăn gì?'', đánh giá theo từng món, thanh điều hướng Navbar phân quyền thông minh (ẩn giỏ hàng/tìm kiếm đối với Chủ quán/Admin, điều hướng logo về bảng quản trị) và cảnh báo xác thực trực quan (Visual Auth Alerts).
-    \item \textbf{Nghiên cứu và Đánh giá Thực nghiệm Học thuật Chuyên sâu Chuẩn Khoa học Máy tính:} Xây dựng 3 bộ benchmark độc lập chứng minh định lượng tính ưu việt của AI/Thuật toán đề xuất so với Baseline truyền thống: $F_1$-score kiểm duyệt nội dung đạt 91,10\% (tăng +48,58\% so với Blacklist, bắt trọn 87\% teencode và nguy cơ ngộ độc), triệt tiêu hoàn toàn tỷ lệ rỗng kết quả tìm kiếm với Hit Rate@3 đạt 96,67\% và MRR đạt 0,851, cùng thuật toán tối ưu hóa ràng buộc đạt 100\% độ chuẩn xác giúp thực khách tiết kiệm thêm +58,54\% chi phí và tăng doanh thu kích cầu AOV Lift cho quán thêm 14.048 đ/đơn.
+    \item \textbf{Xây dựng hoàn chỉnh kiến trúc ứng dụng Full-Stack phân tầng:} Hiện thực hệ thống kết hợp Java 17, Spring Boot 3.4.0 ở Backend và React 19, Redux Toolkit, Vite 8 ở Frontend, hỗ trợ duyệt khám phá không cần đăng nhập (Guest Browsing) và tự dọn token hết hạn ở Client.
+    \item \textbf{Hiện thực hóa cơ chế bảo mật RBAC và chống IDOR chéo tenant:} Ứng dụng Spring Security kết hợp JWT và BCrypt; chặn đăng ký leo thang đặc quyền \texttt{ROLE\_ADMIN}; bổ sung lớp \texttt{AdminAuthorizationService} xác minh quyền sở hữu tài nguyên theo từng nhà hàng ở các controller quản trị và tách khóa nhạy cảm sang biến môi trường.
+    \item \textbf{Phát triển Động cơ kiểm soát mã giảm giá (Coupon Engine) \& Đồng bộ Sự kiện:} Giải quyết bài toán khuyến mãi hai cấp độ (mã toàn sàn và mã riêng nhà hàng đồng bộ từ sự kiện khuyến mãi); cài đặt tự động gỡ mã (Auto-removal) ở giao diện và kiểm tra an toàn biên (\texttt{Math.max}, \texttt{Math.min}) tại máy chủ.
+    \item \textbf{Tích hợp Thanh toán Đa phương thức (Stripe Checkout \& COD) và Máy trạng thái Đơn hàng:} Xây dựng luồng thanh toán thẻ qua Stripe Checkout Session kèm xác thực chữ ký Webhook, bảo vệ endpoint \texttt{complete-payment} bằng JWT + chủ đơn + đối soát phiên Stripe, tự động hủy đơn Stripe quá hạn (\texttt{OrderExpirationJob}), hỗ trợ song song COD, xuất hóa đơn điện tử và thiết lập \textbf{Order State Guard}.
+    \item \textbf{Hiện thực hóa truyền thông đơn hàng thời gian thực qua WebSocket:} Triển khai kênh \texttt{/ws/orders} có xác thực JWT tại bước bắt tay (\texttt{WebSocketJwtHandshakeInterceptor}), kiểm tra quyền sở hữu nhà hàng, sắp xếp đơn mới nhất lên đầu và tích hợp chuông Web Audio API.
+    \item \textbf{Xây dựng Phân hệ AI Hỗ trợ Vận hành, Kiểm duyệt 2 tầng \& Weighted Hybrid RAG:} Kết hợp Google Gemini 2.5 Flash và Động cơ Heuristic DSS dự phòng hai tầng, bóc tách thẻ hành động có cấu trúc (\texttt{<<<AGENT\_ACTION>>>}) có kiểm chứng CSDL và xác nhận con người (Human-in-the-Loop) cho 4 tác vụ quản trị (khóa món cạn kho phòng ngừa, phát hành voucher theo $\text{AOV} \times 1,25$ với cập nhật lặp Idempotent, hàng đợi duyệt bình luận \textbf{AI Sentinel 2 tầng} và Mega-Sale toàn sàn). Phía khách hàng tích hợp \textbf{AI Concierge Weighted Hybrid RAG} (0,20 BM25 + 0,80 Dense RRF $k=60$, đồng bộ làm mới/xóa cache qua \texttt{FoodServiceImpl}, kiểm chứng \texttt{dishId}) và tầng dự phòng xếp hạng trọng số \textbf{WSM}.
+    \item \textbf{Phát triển phân hệ Quản lý Kho nguyên liệu Nguyên tử (Atomic Stock Depletion):} Sắp xếp khóa bằng \texttt{TreeMap} chống deadlock, khấu trừ và hoàn trả tồn kho bằng truy vấn SQL có điều kiện (\texttt{atomicDepleteStock}), tự động khóa món khi chạm ngưỡng 0 và ghi nhật ký biến động \texttt{InventoryLog}.
+    \item \textbf{Thiết kế cơ sở dữ liệu chuẩn hóa và Hệ sinh thái dữ liệu thực nghiệm:} Xây dựng mô hình ERD gồm 21 bảng chuẩn 3NF, bộ dữ liệu vận hành 16 nhà hàng tại 3 khu vực, 82 món ăn kèm nguyên liệu trong ứng dụng và kho mở rộng 1.000 món ăn cho kiểm thử truy hồi RAG.
+    \item \textbf{Giao diện người dùng hiện đại và Bảo vệ Điều hướng Phân quyền:} Thiết kế giao diện Dark Mode trên Material-UI 9, Recharts và TailwindCSS, lưới 4 cột thích ứng, thanh Navbar phân quyền (ẩn giỏ hàng/tìm kiếm với Chủ quán/Admin, điều hướng logo về bảng quản trị) và cảnh báo xác thực trực quan.
+    \item \textbf{Kiểm thử tự động và Đánh giá Thực nghiệm Định lượng Minh bạch:} Toàn bộ \textbf{24/24 ca kiểm thử Maven} đều vượt qua; trên thực nghiệm AI đo trực tiếp trên \texttt{AiCopilotServiceImpl.java} (250 mẫu Test với 20 mẫu vi phạm) đạt \textbf{Violation $F_1 = 94,7\%$}, \textbf{Macro-$F_1 = 87,2\%$}, cắt 72,8\% lượng mẫu qua LLM (giảm từ 13 xuống 4 HTTP batch calls trong hạn mức 20 request/ngày) và \textbf{0/6} ca xóa oan khiếu nại vệ sinh; trên 100 truy vấn $\times$ 1.000 món ăn, Weighted Hybrid RAG triệt tiêu tỷ lệ trả về rỗng (0,0\% so với 54,0\% của SQL Exact), đạt \textbf{Hit@5 = 72,0\%} và \textbf{nDCG@5 = 0,738}.
 \end{enumerate}
 
-\subsection{Đánh giá Ưu điểm Nổi bật của Hệ thống}
+\subsection{Đánh giá Đặc trưng Kỹ thuật của Hệ thống}
 \begin{itemize}
-    \item \textbf{Tính thực tiễn và sẵn sàng triển khai cao:} Không chỉ dừng lại ở mức mô hình nghiên cứu lý thuyết, hệ thống đã giải quyết trọn vẹn các bài toán nghiệp vụ gai góc trong thực tế của ngành F\&B như: tùy biến nguyên liệu theo món, thanh toán thẻ quốc tế thực tế, cơ chế hủy đơn an toàn, kiểm duyệt đánh giá xấu, cảnh báo đơn hàng tức thời, quản trị kho tự động và phân tích kinh doanh bằng AI.
-    \item \textbf{Cơ sở thực nghiệm định lượng khoa học và tính tự phục hồi dữ liệu thông minh:} Khóa luận cung cấp đầy đủ số liệu đo đạc thực nghiệm trên các bộ dữ liệu chuẩn độc lập, đi kèm cơ chế Self-healing Demo Data Sentinel và Idempotent Coupon Upsert bảo đảm quá trình thẩm định và vận hành thực tế không bao giờ gặp lỗi gián đoạn.
-    \item \textbf{Kiến trúc mã nguồn rõ ràng, dễ bảo trì:} Codebase được tổ chức theo cấu trúc phân tầng chuẩn mực (Controller, Service, Repository, DTO, Redux Slices, Components), tuân thủ nguyên lý thiết kế SOLID và các quy ước kỹ thuật chuẩn của cộng đồng Spring và React.
-    \item \textbf{Bảo mật và an toàn dữ liệu cao:} Đảm bảo kiểm tra quyền truy cập ở từng endpoint, bảo vệ dữ liệu thẻ khách hàng và loại trừ các lỗ hổng bảo mật phổ biến.
+    \item \textbf{Tính hoàn thiện End-to-End của Hệ thống Phần mềm:} Giải quyết trọn vẹn chu trình vận hành F\&B từ giao diện khách hàng (Guest Browsing, RAG Chatbot, giỏ hàng, Stripe/COD) đến điều phối bếp (WebSocket thời gian thực, trừ kho nguyên tử) và quản trị sàn (RBAC/IDOR, kiểm duyệt 2 tầng, AI Copilot).
+    \item \textbf{Cách tiếp cận kỹ thuật chú trọng an toàn và minh bạch thực nghiệm:} Đặt ưu tiên cho các lớp bảo vệ dữ liệu (câu lệnh SQL nguyên tử cho tồn kho, kiểm tra quyền sở hữu tài nguyên, Strict Grounding mã món, phân tách đánh giá kiểm duyệt không thiên vị số sao) và trình bày trung thực cả ưu điểm lẫn đánh đổi trong kết quả đo đạc.
+    \item \textbf{Kiến trúc mã nguồn rõ ràng, dễ bảo trì:} Codebase được tổ chức phân tầng chuẩn mực (Controller, Service, Repository, DTO, Redux Slices, Components), kèm bộ kiểm thử tự động dễ chạy lại để hồi quy sau mỗi lần chỉnh sửa.
 \end{itemize}
 
 \section{Hạn chế Hiện tại của Hệ thống}
-Bên cạnh những kết quả tích cực đã đạt được, hệ thống vẫn tồn tại một số hạn chế nhất định do giới hạn về mặt thời gian và nguồn lực nghiên cứu:
+Bên cạnh những kết quả đạt được, hệ thống vẫn tồn tại một số hạn chế và giới hạn thực nghiệm cần nhìn nhận thẳng thắn:
 \begin{itemize}
-    \item \textbf{Chưa có phân hệ định vị GPS cho người giao hàng (Shipper tracking):} Hệ thống hiện mới tập trung vào mối quan hệ giữa Khách hàng, Chủ quán và Quản trị sàn; quy trình điều phối đội ngũ giao hàng vật lý trên bản đồ số chưa được tích hợp trực tiếp.
-    \item \textbf{Phương thức thanh toán trực tuyến nội địa còn hạn chế:} Mới tích hợp cổng thanh toán quốc tế Stripe (chủ yếu cho thẻ Visa/MasterCard), chưa mở rộng kết nối tới các cổng thanh toán nội địa và ví điện tử phổ biến tại Việt Nam như VNPay-QR, MoMo, ZaloPay.
-    \item \textbf{Mô hình dự báo nhu cầu bằng Machine Learning nâng cao:} Trợ lý AI hiện tại tập trung vào phân tích các chỉ số lịch sử và thời gian thực hiện tại; hệ thống chưa xây dựng mô hình học sâu chuyên sâu dự báo nhu cầu khách hàng theo chuỗi thời gian (Time-series Forecasting) có tính đến các yếu tố thời tiết hoặc ngày nghỉ lễ.
+    \item \textbf{Đơn vị định mức nguyên liệu còn giản lược:} Thực thể \texttt{Food} và \texttt{IngredientsItem} hiện liên kết \texttt{@ManyToMany}, nên mỗi suất món đặt quy ước tiêu thụ \texttt{1,0} đơn vị cho mỗi nguyên liệu gắn với món thay vì bảng định lượng chi tiết theo gram/ml riêng cho từng công thức.
+    \item \textbf{Giới hạn cỡ mẫu, gán nhãn và môi trường đo thực nghiệm AI:} Tập Test kiểm duyệt hiện chỉ có 20 mẫu vi phạm và toàn bộ 759 mẫu do tác giả tự gán nhãn (chưa hoàn thành chấm chéo từ người đánh giá thứ hai để tính Cohen's Kappa); việc so sánh với \textit{Ablation B} bị ảnh hưởng bởi trần 20 request/ngày của Gemini Free Tier; thử nghiệm RAG ngoại tuyến dùng \texttt{TruncatedSVD 256d LSA} thay cho \texttt{gemini-embedding-001} (và Weighted RRF còn đánh đổi nhẹ ở Top-3 so với LSA đơn lẻ); đồng thời chính sách voucher $\text{AOV} \times 1,25$ chưa có thử nghiệm A/B Testing trên lưu lượng đơn hàng thật.
+    \item \textbf{Chưa có kiểm thử tải hạ tầng chuyên sâu (JMeter) và định vị Shipper GPS:} Các ca kiểm thử hiện tại xác minh tính đúng đắn logic, bảo mật và đồng thời ở mức Spring/Mockito trên môi trường cục bộ; hệ thống cũng chưa tích hợp bản đồ định vị GPS theo dõi tài xế.
+    \item \textbf{Phương thức thanh toán nội địa còn hạn chế:} Mới tích hợp cổng Stripe quốc tế và COD, chưa kết nối các ví điện tử và cổng thanh toán nội địa phổ biến tại Việt Nam (VNPay-QR, MoMo, ZaloPay).
 \end{itemize}
 
 \section{Định hướng Phát triển trong Tương lai}
-Nhằm nâng cấp hệ thống trở thành một nền tảng thương mại ẩm thực quy mô lớn, các hướng nghiên cứu và phát triển tiếp theo được đề xuất bao gồm:
 \begin{enumerate}
-    \item \textbf{Nghiên cứu mô hình Machine Learning dự báo nhu cầu nguyên liệu và món ăn (Demand Forecasting):} Huấn luyện các mô hình học sâu chuỗi thời gian (như LSTM, Prophet hoặc Temporal Fusion Transformer) dựa trên lịch sử đặt món, thời tiết và dữ liệu sự kiện để dự báo trước lượng nguyên liệu cần nhập, giảm thiểu tối đa hao hụt thực phẩm.
-    \item \textbf{Mở rộng tích hợp các cổng thanh toán nội địa:} Tích hợp thêm các giải pháp thanh toán số phổ biến tại thị trường Việt Nam như VNPay-QR, MoMo Payment Gateway và ZaloPay để tạo sự thuận tiện tối đa cho người tiêu dùng trong nước.
-    \item \textbf{Phát triển ứng dụng di động nguyên bản (Mobile Apps):} Xây dựng ứng dụng di động dành cho tài xế giao hàng (Shipper App) sử dụng React Native hoặc Flutter, tích hợp Google Maps API để theo dõi hành trình giao nhận theo thời gian thực.
-    \item \textbf{Chuyển đổi sang kiến trúc Microservices và đóng gói Container:} Tiến hành phân rã hệ thống nguyên khối (Monolith) thành các vi dịch vụ độc lập (Auth Service, Order Service, Restaurant Service, Inventory Service, Payment Service), đóng gói bằng Docker và điều phối cụm bằng Kubernetes (K8s) trên nền tảng điện toán đám mây (AWS/GCP), sẵn sàng phục vụ hàng triệu người dùng đồng thời.
+    \item \textbf{Chuẩn hóa bảng định lượng công thức (BOM Recipe Detail) \& Dự báo Nhu cầu:} Bổ sung thực thể trung gian lưu định lượng chính xác (gram, ml) cho từng cặp món ăn -- nguyên liệu, kết hợp mô hình dự báo nhu cầu nhập kho theo mùa và sự kiện.
+    \item \textbf{Mở rộng Đánh giá AI và Tinh chỉnh Truy hồi:} Bổ sung mẫu vi phạm cho tập kiểm duyệt và hoàn thành chấm chéo Cohen's Kappa; thử nghiệm đánh giá trực tiếp trên \texttt{gemini-embedding-001}, đo tỷ lệ tuân thủ \texttt{dishId} đầu cuối và tinh chỉnh bộ định tuyến truy vấn hoặc trọng số Weighted RRF để khắc phục sự đánh đổi ở Top-3; tiến hành A/B Testing cho cơ chế gợi ý voucher kích cầu AOV.
+    \item \textbf{Kiểm thử tải thực tế và Mở rộng Thanh toán Nội địa / Shipper App:} Thiết lập kịch bản đo tải JMeter trên CSDL MySQL thực tế; tích hợp VNPay-QR, MoMo, ZaloPay và phát triển ứng dụng cho tài xế tích hợp GPS.
+    \item \textbf{Đóng gói Container và Mở rộng Kiến trúc:} Đóng gói hệ thống bằng Docker/Docker Compose và từng bước tách các dịch vụ có nhu cầu tải khác biệt (Order, Inventory, AI Service) khi mở rộng quy mô.
 \end{enumerate}
 
 % =========================================================================
@@ -1954,6 +1961,11 @@ Nhằm nâng cấp hệ thống trở thành một nền tảng thương mại �
 \bibitem{eng8} Rescorla, E., \textit{The Transport Layer Security (TLS) Protocol Version 1.3}, RFC 8446, Internet Engineering Task Force (IETF), 2018.
 \bibitem{eng9} Martin, R. C., \textit{Clean Architecture: A Craftsman's Guide to Software Structure and Design}, Prentice Hall, 2017.
 \bibitem{eng10} Jones, M., Bradley, J., \& Sakimura, N., \textit{JSON Web Token (JWT)}, RFC 7519, Internet Engineering Task Force (IETF), 2015.
+\bibitem{robertson2009} Robertson, S., \& Zaragoza, H., \textit{The Probabilistic Relevance Framework: BM25 and Beyond}, Foundations and Trends in Information Retrieval, Vol. 3, No. 4, pp. 333--389, 2009.
+\bibitem{cormack2009} Cormack, G. V., Clarke, C. L. A., \& Buettcher, S., \textit{Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods}, Proceedings of the 32nd International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '09), pp. 758--759, 2009.
+\bibitem{lewis2020} Lewis, P., et al., \textit{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}, Advances in Neural Information Processing Systems 33 (NeurIPS 2020), pp. 9459--9474, 2020.
+\bibitem{talluri2004} Talluri, K. T., \& van Ryzin, G. J., \textit{The Theory and Practice of Revenue Management}, Springer Science \& Business Media, 2004.
+\bibitem{triantaphyllou2000} Triantaphyllou, E., \textit{Multi-Criteria Decision Making Methods: A Comparative Study}, Applied Optimization, Vol. 44, Springer, 2000.
 \end{bibsection}
 \end{thebibliography}
 

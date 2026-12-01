@@ -7,6 +7,7 @@ import com.anh.repository.IngredientCategoryRepository;
 import com.anh.repository.IngredientItemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -224,7 +225,14 @@ public class IngredientsServiceImpl implements IngredientsService {
         return saved;
     }
 
+    /**
+     * Trừ tồn kho nguyên tử có điều kiện theo đơn hàng.
+     * Lưu ý giả định nghiệp vụ: do Food đang liên kết @ManyToMany với IngredientsItem (chưa có bảng định mức BOM
+     * riêng cho từng nguyên liệu), mỗi suất món đặt tiêu thụ mặc định 1.0 đơn vị trên mỗi nguyên liệu gắn với món.
+     * Thiếu tồn kho sẽ ném IllegalStateException để @Transactional rollback toàn bộ đơn hàng.
+     */
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void depleteStockForOrder(com.anh.model.Order order) {
         if (order == null || order.getItems() == null || order.getItems().isEmpty()) {
             return;
@@ -232,34 +240,43 @@ public class IngredientsServiceImpl implements IngredientsService {
 
         Long restaurantId = order.getRestaurant() != null ? order.getRestaurant().getId() : null;
 
+        // Gom tổng lượng tiêu thụ theo ingredientId và duyệt theo thứ tự id tăng dần để tránh deadlock giữa các giao dịch
+        java.util.Map<Long, Double> requiredByIngredient = new java.util.TreeMap<>();
+        java.util.Map<Long, String> foodNamesByIngredient = new java.util.HashMap<>();
+        java.util.List<com.anh.model.Food> orderedFoods = new java.util.ArrayList<>();
+
         for (com.anh.model.OrderItem orderItem : order.getItems()) {
             if (orderItem.getFood() == null || orderItem.getFood().getId() == null) continue;
-
             Optional<com.anh.model.Food> foodOpt = foodRepository.findById(orderItem.getFood().getId());
             if (foodOpt.isEmpty()) continue;
-            com.anh.model.Food food = foodOpt.get();
 
+            com.anh.model.Food food = foodOpt.get();
+            orderedFoods.add(food);
             List<IngredientsItem> ingredients = food.getIngredients();
             if (ingredients == null || ingredients.isEmpty()) continue;
 
-            int orderQty = orderItem.getQuantity() > 0 ? orderItem.getQuantity() : 1;
-
+            double orderQty = orderItem.getQuantity() > 0 ? orderItem.getQuantity() : 1.0;
             for (IngredientsItem ing : ingredients) {
                 if (ing.getId() == null) continue;
-                Optional<IngredientsItem> liveIngOpt = ingredientItemRepository.findById(ing.getId());
-                if (liveIngOpt.isEmpty()) continue;
+                requiredByIngredient.merge(ing.getId(), orderQty, Double::sum);
+                foodNamesByIngredient.putIfAbsent(ing.getId(), food.getName());
+            }
+        }
 
-                IngredientsItem liveIng = liveIngOpt.get();
-                double consumed = (double) orderQty;
-                double currentQty = liveIng.getQuantity();
-                double newQty = Math.max(0.0, currentQty - consumed);
+        for (java.util.Map.Entry<Long, Double> entry : requiredByIngredient.entrySet()) {
+            Long ingId = entry.getKey();
+            double consumed = entry.getValue();
+            int updatedRows = ingredientItemRepository.atomicDepleteStock(ingId, consumed);
+            if (updatedRows == 0) {
+                String ingName = ingredientItemRepository.findById(ingId)
+                        .map(IngredientsItem::getName)
+                        .orElse("ID=" + ingId);
+                throw new IllegalStateException("Nguyên liệu '" + ingName + "' không đủ tồn kho cho đơn hàng #" + order.getId());
+            }
 
-                liveIng.setQuantity(newQty);
-                if (newQty <= 0.0) {
-                    liveIng.setInStock(false);
-                }
-                ingredientItemRepository.save(liveIng);
-
+            Optional<IngredientsItem> refreshedOpt = ingredientItemRepository.findById(ingId);
+            if (refreshedOpt.isPresent()) {
+                IngredientsItem liveIng = refreshedOpt.get();
                 try {
                     com.anh.model.InventoryLog log = new com.anh.model.InventoryLog();
                     log.setRestaurantId(restaurantId);
@@ -267,16 +284,20 @@ public class IngredientsServiceImpl implements IngredientsService {
                     log.setIngredientName(liveIng.getName());
                     log.setActionType("AUTO_DEPLETION");
                     log.setChangeAmount(-consumed);
-                    log.setRemainingQuantity(newQty);
+                    log.setRemainingQuantity(liveIng.getQuantity());
                     log.setUnit(liveIng.getUnit());
                     log.setOrderId(order.getId());
-                    log.setNote("Tự động trừ kho " + consumed + " " + liveIng.getUnit() + " khi phục vụ món '" + food.getName() + "' (Đơn #" + order.getId() + ")");
+                    String fName = foodNamesByIngredient.getOrDefault(ingId, "Món ăn");
+                    log.setNote("Trừ kho nguyên tử " + consumed + " " + liveIng.getUnit() + " cho món '" + fName + "' (Đơn #" + order.getId() + ")");
                     log.setCreatedAt(java.time.LocalDateTime.now());
                     inventoryLogRepository.save(log);
                 } catch (Exception ignored) {}
             }
+        }
 
-            // Tự động tạm khóa món ăn trên Menu (Auto-Lock) nếu có bất kỳ nguyên liệu chính nào cạn kiệt (quantity <= 0 hoặc !inStock)
+        // Tự động tạm khóa món ăn trên Menu (Auto-Lock) nếu có bất kỳ nguyên liệu nào vừa chạm 0
+        for (com.anh.model.Food food : orderedFoods) {
+            if (food.getIngredients() == null || food.getIngredients().isEmpty()) continue;
             boolean anyIngredientDepleted = false;
             for (IngredientsItem checkIng : food.getIngredients()) {
                 if (checkIng.getId() == null) continue;
@@ -295,41 +316,42 @@ public class IngredientsServiceImpl implements IngredientsService {
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void restoreStockForOrder(com.anh.model.Order order) {
         if (order == null || order.getItems() == null || order.getItems().isEmpty()) {
             return;
         }
 
         Long restaurantId = order.getRestaurant() != null ? order.getRestaurant().getId() : null;
+        java.util.Map<Long, Double> restoredByIngredient = new java.util.TreeMap<>();
+        java.util.List<com.anh.model.Food> orderedFoods = new java.util.ArrayList<>();
 
         for (com.anh.model.OrderItem orderItem : order.getItems()) {
             if (orderItem.getFood() == null || orderItem.getFood().getId() == null) continue;
-
             Optional<com.anh.model.Food> foodOpt = foodRepository.findById(orderItem.getFood().getId());
             if (foodOpt.isEmpty()) continue;
-            com.anh.model.Food food = foodOpt.get();
 
+            com.anh.model.Food food = foodOpt.get();
+            orderedFoods.add(food);
             List<IngredientsItem> ingredients = food.getIngredients();
             if (ingredients == null || ingredients.isEmpty()) continue;
 
-            int orderQty = orderItem.getQuantity() > 0 ? orderItem.getQuantity() : 1;
-
+            double orderQty = orderItem.getQuantity() > 0 ? orderItem.getQuantity() : 1.0;
             for (IngredientsItem ing : ingredients) {
                 if (ing.getId() == null) continue;
-                Optional<IngredientsItem> liveIngOpt = ingredientItemRepository.findById(ing.getId());
-                if (liveIngOpt.isEmpty()) continue;
+                restoredByIngredient.merge(ing.getId(), orderQty, Double::sum);
+            }
+        }
 
-                IngredientsItem liveIng = liveIngOpt.get();
-                double restored = (double) orderQty;
-                double currentQty = liveIng.getQuantity();
-                double newQty = currentQty + restored;
+        for (java.util.Map.Entry<Long, Double> entry : restoredByIngredient.entrySet()) {
+            Long ingId = entry.getKey();
+            double restored = entry.getValue();
+            int updatedRows = ingredientItemRepository.atomicRestoreStock(ingId, restored);
+            if (updatedRows == 0) continue;
 
-                liveIng.setQuantity(newQty);
-                if (newQty > 0.0) {
-                    liveIng.setInStock(true);
-                }
-                ingredientItemRepository.save(liveIng);
-
+            Optional<IngredientsItem> refreshedOpt = ingredientItemRepository.findById(ingId);
+            if (refreshedOpt.isPresent()) {
+                IngredientsItem liveIng = refreshedOpt.get();
                 try {
                     com.anh.model.InventoryLog log = new com.anh.model.InventoryLog();
                     log.setRestaurantId(restaurantId);
@@ -337,16 +359,18 @@ public class IngredientsServiceImpl implements IngredientsService {
                     log.setIngredientName(liveIng.getName());
                     log.setActionType("AUTO_RESTORE");
                     log.setChangeAmount(restored);
-                    log.setRemainingQuantity(newQty);
+                    log.setRemainingQuantity(liveIng.getQuantity());
                     log.setUnit(liveIng.getUnit());
                     log.setOrderId(order.getId());
-                    log.setNote("Hoàn kho tự động " + restored + " " + liveIng.getUnit() + " do Đơn #" + order.getId() + " bị hủy");
+                    log.setNote("Hoàn kho nguyên tử " + restored + " " + liveIng.getUnit() + " do Đơn #" + order.getId() + " bị hủy");
                     log.setCreatedAt(java.time.LocalDateTime.now());
                     inventoryLogRepository.save(log);
                 } catch (Exception ignored) {}
             }
+        }
 
-            // Tự động mở bán lại món ăn nếu tất cả nguyên liệu đã được hoàn về tồn kho > 0
+        for (com.anh.model.Food food : orderedFoods) {
+            if (food.getIngredients() == null || food.getIngredients().isEmpty()) continue;
             boolean allIngredientsRestored = true;
             for (IngredientsItem checkIng : food.getIngredients()) {
                 if (checkIng.getId() == null) continue;

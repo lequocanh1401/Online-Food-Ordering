@@ -535,38 +535,38 @@
   {
     "id": 31,
     "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Cuối tháng túi tiền eo hẹp cần bữa ăn nhanh gọn chỉ từ hai mươi đến ba mươi lăm nghìn ăn chắc dạ",
+    "query": "Cuối tháng túi tiền eo hẹp cần bữa ăn nhanh gọn bình dân ăn chắc dạ no lâu",
     "target_bases": [
       "Bánh Mì Thập Cẩm",
       "Bánh Mì Gà Xé Bơ",
       "Bánh Mì Thịt Nướng",
-      "Bánh Bao Xá Xíu"
+      "Bánh Bao Xá Xíu Nướng"
     ],
     "target_keywords": [
       "cuối tháng",
       "tiết kiệm",
-      "hai mươi nghìn",
+      "bình dân",
       "chắc dạ"
     ],
     "expected_food_ids": [
       322,
       323,
       330,
-      335
+      1034
     ]
   },
   {
     "id": 32,
     "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Sinh viên tìm món ăn sáng vừa rẻ vừa ngon dưới ba mươi nghìn gần trường học mang đi tiện lợi",
+    "query": "Sinh viên tìm món ăn sáng vừa rẻ vừa ngon bình dân gần trường học mang đi tiện lợi",
     "target_bases": [
       "Bánh Mì Thịt Nướng",
       "Bánh Bao Kim Sa",
-      "Bánh Bao Xá Xíu",
+      "Bánh Bao Xá Xíu Nướng",
       "Bánh Mì Gà Xé Bơ"
     ],
     "target_keywords": [
-      "dưới ba mươi nghìn",
+      "ăn sáng",
       "sinh viên",
       "giá rẻ",
       "mang đi tiện lợi"
@@ -575,7 +575,7 @@
       323,
       330,
       334,
-      335
+      1034
     ]
   },
   {
@@ -676,17 +676,17 @@
   {
     "id": 38,
     "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Bánh bao xá xíu",
+    "query": "Bánh bao xá xíu nướng",
     "target_bases": [
-      "Bánh Bao Xá Xíu"
+      "Bánh Bao Xá Xíu Nướng"
     ],
     "target_keywords": [
       "bánh bao xá xíu",
       "bánh bao",
-      "28k"
+      "xá xíu nướng"
     ],
     "expected_food_ids": [
-      335
+      1034
     ]
   },
   {
@@ -728,7 +728,7 @@
     "target_bases": [
       "Bánh Mì Thập Cẩm",
       "Bánh Mì Gà Xé Bơ",
-      "Bánh Bao Xá Xíu",
+      "Bánh Bao Xá Xíu Nướng",
       "Bánh Croissant Nướng Bơ Pháp"
     ],
     "target_keywords": [
@@ -740,7 +740,7 @@
     "expected_food_ids": [
       322,
       323,
-      335,
+      1034,
       505
     ]
   },
@@ -887,17 +887,17 @@
   {
     "id": 50,
     "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bánh bao xá xíu",
+    "query": "Bánh bao xá xíu nướng",
     "target_bases": [
-      "Bánh Bao Xá Xíu"
+      "Bánh Bao Xá Xíu Nướng"
     ],
     "target_keywords": [
       "bánh bao xá xíu",
       "nhân thịt",
-      "xá xíu"
+      "xá xíu nướng"
     ],
     "expected_food_ids": [
-      335
+      1034
     ]
   },
   {

@@ -1,0 +1,229 @@
+{
+  "gemini_api_key_present" : true,
+  "dataset_splits" : {
+    "test" : {
+      "total" : 250,
+      "class_counts" : {
+        "CLEAN" : 159,
+        "CONSTRUCTIVE" : 71,
+        "TOXIC" : 12,
+        "MALICIOUS" : 8
+      },
+      "handwritten_hygiene_count" : 6
+    },
+    "dev" : {
+      "total" : 198,
+      "class_counts" : {
+        "CLEAN" : 125,
+        "CONSTRUCTIVE" : 59,
+        "TOXIC" : 9,
+        "MALICIOUS" : 5
+      },
+      "handwritten_hygiene_count" : 4
+    },
+    "train" : {
+      "total" : 311,
+      "class_counts" : {
+        "CLEAN" : 188,
+        "CONSTRUCTIVE" : 91,
+        "TOXIC" : 20,
+        "MALICIOUS" : 12
+      },
+      "handwritten_hygiene_count" : 6
+    }
+  },
+  "dev_threshold_sweep" : [ {
+    "threshold" : 0.05,
+    "dev_stage1_violation_recall" : 1.0,
+    "dev_escalation_rate" : 0.2929
+  }, {
+    "threshold" : 0.1,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.15,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.2,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.25,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.3,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.35,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.4,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.45,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  } ],
+  "selected_tier1_threshold_from_dev" : 0.05,
+  "ablations_on_heldout_test" : {
+    "java_tier1_only" : {
+      "used_fallback" : true,
+      "stage1_violation_recall" : 0.9,
+      "escalated_count" : 68,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 27.2,
+      "pending_review_count" : 4,
+      "macro_f1_4class" : 0.6187,
+      "violation_binary" : {
+        "TN" : 230,
+        "FN" : 4,
+        "TP" : 16,
+        "FP" : 0,
+        "recall" : 0.8,
+        "precision" : 1.0,
+        "f1" : 0.8889
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "precision" : 0.6913,
+          "support" : 159,
+          "recall" : 1.0,
+          "f1" : 0.8175
+        },
+        "CONSTRUCTIVE" : {
+          "precision" : 0.0,
+          "support" : 71,
+          "recall" : 0.0,
+          "f1" : 0.0
+        },
+        "TOXIC" : {
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 0.75,
+          "f1" : 0.8571
+        },
+        "MALICIOUS" : {
+          "precision" : 0.8571,
+          "support" : 8,
+          "recall" : 0.75,
+          "f1" : 0.8
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 0,
+        "routed_pending_review" : 4,
+        "total" : 6
+      },
+      "latency_total_ms" : 19.36
+    },
+    "java_gemini_only" : {
+      "used_fallback" : false,
+      "stage1_violation_recall" : 1.0,
+      "escalated_count" : 250,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 100.0,
+      "pending_review_count" : 130,
+      "macro_f1_4class" : 0.5378,
+      "violation_binary" : {
+        "TN" : 230,
+        "FN" : 13,
+        "TP" : 7,
+        "FP" : 0,
+        "recall" : 0.35,
+        "precision" : 1.0,
+        "f1" : 0.5185
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "precision" : 1.0,
+          "support" : 159,
+          "recall" : 0.5346,
+          "f1" : 0.6967
+        },
+        "CONSTRUCTIVE" : {
+          "precision" : 1.0,
+          "support" : 71,
+          "recall" : 0.3944,
+          "f1" : 0.5657
+        },
+        "TOXIC" : {
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 0.5,
+          "f1" : 0.6667
+        },
+        "MALICIOUS" : {
+          "precision" : 1.0,
+          "support" : 8,
+          "recall" : 0.125,
+          "f1" : 0.2222
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 4,
+        "routed_pending_review" : 2,
+        "total" : 6
+      },
+      "executed" : true,
+      "latency_total_ms" : 59190.98
+    },
+    "java_two_stage_cascade" : {
+      "used_fallback" : false,
+      "stage1_violation_recall" : 0.9,
+      "escalated_count" : 68,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 27.2,
+      "pending_review_count" : 0,
+      "macro_f1_4class" : 0.872,
+      "violation_binary" : {
+        "TN" : 230,
+        "FN" : 2,
+        "TP" : 18,
+        "FP" : 0,
+        "recall" : 0.9,
+        "precision" : 1.0,
+        "f1" : 0.9474
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "precision" : 0.8196,
+          "support" : 159,
+          "recall" : 1.0,
+          "f1" : 0.9008
+        },
+        "CONSTRUCTIVE" : {
+          "precision" : 1.0,
+          "support" : 71,
+          "recall" : 0.5352,
+          "f1" : 0.6972
+        },
+        "TOXIC" : {
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 0.9167,
+          "f1" : 0.9565
+        },
+        "MALICIOUS" : {
+          "precision" : 1.0,
+          "support" : 8,
+          "recall" : 0.875,
+          "f1" : 0.9333
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 5,
+        "routed_pending_review" : 0,
+        "total" : 6
+      },
+      "latency_total_ms" : 19929.11
+    }
+  }
+}

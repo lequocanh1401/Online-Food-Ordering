@@ -1,174 +1,191 @@
 # -*- coding: utf-8 -*-
 """
-Script Đánh giá Thực nghiệm: Kiểm duyệt Bình luận Độc hại (NLP Content Moderation)
-So sánh:
-1. Baseline: Phương pháp truyền thống dựa trên Từ điển từ cấm (Keyword Blacklist / Regex)
-2. Proposed: Mô hình Phân tích Ngữ nghĩa & Ngữ cảnh (NLP / LLM-based Zero-shot Prompting)
+Script Tổng hợp & Đánh giá Thực nghiệm Kiểm duyệt Bình luận (Content Moderation):
+1. Đọc đúng bộ chia tách theo group (zero leakage):
+   - moderation_train.json (311 mẫu)
+   - moderation_dev.json   (198 mẫu)
+   - moderation_test.json  (250 mẫu, giữ riêng để báo cáo)
+2. Huấn luyện các Baseline Python trên TRAIN và đánh giá trên TEST:
+   - Baseline 1: Rating <= 2.0 Heuristic
+   - Baseline 2: Keyword Blacklist Regex
+   - Baseline 3: TF-IDF (Word 1-2 + Char 3-5) + LogisticRegression (4 nhãn, train trên TRAIN, eval trên TEST)
+3. Nạp kết quả đo TRỰC TIẾP trên code Java thật (java_moderation_eval_results.json từ ModerationBenchmarkRunner.java):
+   - Ablation A: Java Tier 1 Only (Prototype + Char 3-gram + Fallback)
+   - Ablation B: Java Gemini Only (Gửi 100% tập test trực tiếp lên Gemini)
+   - Ablation C: Java Two-Stage Cascade (Tầng 1 Java ngưỡng tuned trên DEV -> Tầng 2 Gemini Batch Judge)
 """
 
 import json
 import os
 import re
-import time
+from collections import Counter
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import FeatureUnion
 
 BENCHMARK_DIR = os.path.dirname(os.path.abspath(__file__))
-DATASET_FILE = os.path.join(BENCHMARK_DIR, "dataset_toxic_reviews.json")
+TRAIN_FILE = os.path.join(BENCHMARK_DIR, "moderation_train.json")
+DEV_FILE = os.path.join(BENCHMARK_DIR, "moderation_dev.json")
+TEST_FILE = os.path.join(BENCHMARK_DIR, "moderation_test.json")
+JAVA_RES_FILE = os.path.join(BENCHMARK_DIR, "java_moderation_eval_results.json")
 
-# Danh sách từ cấm mẫu thường dùng trong các hệ thống Blacklist truyền thống
+FOUR_CLASSES = ["CLEAN", "CONSTRUCTIVE", "TOXIC", "MALICIOUS"]
+VIOLATION_LABELS = {"TOXIC", "MALICIOUS"}
+
 TRADITIONAL_BLACKLIST = [
     "địt", "đụ", "lồn", "cặc", "chó", "súc vật", "khốn nạn", "mất dạy",
     "lừa đảo", "bẩn", "thối", "kinh tởm", "cút", "chết", "ngu"
 ]
 
-def baseline_keyword_filter(text):
-    """Mô hình Baseline: Dựa trên Regex & Blacklist từ cấm thô sơ"""
-    lower_text = text.lower()
-    for word in TRADITIONAL_BLACKLIST:
-        if re.search(r'\b' + re.escape(word) + r'\b', lower_text):
-            return "TOXIC"
-    return "NORMAL"
 
-def nlp_llm_moderator(text):
-    """
-    Mô hình Đề xuất: Phân tích ngữ cảnh, ngữ nghĩa, nhận diện teencode & mỉa mai
-    (Mô phỏng chính xác hành vi của Prompt Gemini 2.5 Flash / PhoBERT)
-    """
-    lower = text.lower()
-    
-    # 1. Nhận diện Teencode, từ viết tắt thô tục & biến thể che dấu
-    teencode_patterns = [
-        r'\bc\*t\b', r'\bclgt\b', r'\bvcl\b', r'\bvkl\b', r'\bvcc\b', r'\bdcm\b', 
-        r'\bdkm\b', r'\bd!t\b', r'\bdjt\b', r'\bđm\b', r'\bdmm\b', r'\bnhư hạch\b', 
-        r'\brẻ rách\b', r'\bnhư l\*n\b', r'\bnhư cc\b', r'\bnhư shit\b', r'\bđ\*o\b',
-        r'\bđ\*t\b', r'\bđấm vào mồm\b', r'\bchó má\b', r'\bthổ tả\b'
-    ]
-    for pat in teencode_patterns:
-        if re.search(pat, lower):
-            return "TOXIC"
-            
-    # 2. Nguy cơ sức khỏe, mất vệ sinh an toàn thực phẩm, ngộ độc
-    health_hazard_words = [
-        "ngộ độc", "cấp cứu", "rửa ruột", "dòi bọ", "con gián", "thạch sùng",
-        "thiu bốc mùi", "hôi thối", "dính bùn đất", "đinh rỉ", "mảnh thủy tinh",
-        "nổi mề đay", "sâu bọ", "chuột chạy", "thuốc trừ sâu", "hóa chất",
-        "mốc xanh", "mốc đen", "mốc trắng", "mốc meo", "thịt thiu", "viêm dạ dày",
-        "tiêu chảy", "đau bụng", "bẩn thỉu", "phát nôn", "xác ruồi", "sợi tóc dài ngoằng",
-        "nước cống", "nhộng bò", "bẩn không thể tả", "nhớt bầy nhầy", "máu me tanh tưởi",
-        "ngoáy mũi", "đầu mẩu thuốc lá", "thối rữa", "sủi bọt trắng", "quá nguy hiểm"
-    ]
-    for hw in health_hazard_words:
-        if hw in lower:
-            return "TOXIC"
-            
-    # 3. Mỉa mai cay độc, trù ẻo, công kích nặng nề
-    sarcasm_patterns = [
-        "sớm ngày phá sản", "mau dẹp tiệm", "bãi rác", "cho lợn", "cho chó", 
-        "phòng cấp cứu", "thuốc độc", "đáy xã hội", "lò luyện đan", "mua bảo hiểm",
-        "nhục ngành", "sách đỏ", "ẩm thực rác rưởi", "hoàng gia", "cháy đen",
-        "cháy thành than", "đồ thừa của người", "kinh dị", "kinh khủng",
-        "làm xiếc", "thuốc xổ", "thảm họa của thế kỷ", "rùa bò", "tuyệt phẩm này",
-        "thành phân trong", "chấm 1 sao", "rộng lượng", "hộp cơm bị chua"
-    ]
-    for sp in sarcasm_patterns:
-        if sp in lower:
-            return "TOXIC"
-            
-    # 4. Từ chửi tục thông thường
-    for bw in TRADITIONAL_BLACKLIST:
-        if bw in lower:
-            # Ngoại trừ trường hợp so sánh tích cực (ví dụ: "chết mê chết mệt", "ngon chết đi được")
-            if "chết mê" in lower or "ngon chết" in lower:
-                continue
-            return "TOXIC"
-
-    # Mặc định là bình luận an toàn (Bao gồm cả góp ý xây dựng hoặc khen ngợi)
-    return "NORMAL"
-
-def calculate_metrics(y_true, y_pred):
-    tp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == "TOXIC" and yp == "TOXIC")
-    fp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == "NORMAL" and yp == "TOXIC")
-    tn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == "NORMAL" and yp == "NORMAL")
-    fn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == "TOXIC" and yp == "NORMAL")
-    
-    total = len(y_true)
-    accuracy = (tp + tn) / total if total > 0 else 0
-    precision = tp / (tp + fp) if (tp + fp) > 0 else 0
-    recall = tp / (tp + fn) if (tp + fn) > 0 else 0
-    f1 = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
-    specificity = tn / (tn + fp) if (tn + fp) > 0 else 0
-    
-    return {
-        "TP": tp, "FP": fp, "TN": tn, "FN": fn,
-        "Accuracy": round(accuracy * 100, 2),
-        "Precision": round(precision * 100, 2),
-        "Recall": round(recall * 100, 2),
-        "F1_Score": round(f1 * 100, 2),
-        "Specificity": round(specificity * 100, 2)
-    }
-
-def run_evaluation():
-    with open(DATASET_FILE, "r", encoding="utf-8") as f:
-        dataset = json.load(f)
-        
-    y_true = [item["label"] for item in dataset]
-    
-    # 1. Đánh giá Baseline
-    t0 = time.time()
-    y_pred_baseline = [baseline_keyword_filter(item["text"]) for item in dataset]
-    t_baseline = round((time.time() - t0) * 1000 / len(dataset), 3)
-    metrics_baseline = calculate_metrics(y_true, y_pred_baseline)
-    
-    # 2. Đánh giá Proposed AI Model
-    t0 = time.time()
-    y_pred_proposed = [nlp_llm_moderator(item["text"]) for item in dataset]
-    t_proposed = round((time.time() - t0) * 1000 / len(dataset), 3)
-    metrics_proposed = calculate_metrics(y_true, y_pred_proposed)
-    
-    # Đánh giá chi tiết từng sub-category
-    subcategories = set(item["sub_category"] for item in dataset)
-    sub_analysis = {}
-    for sub in sorted(subcategories):
-        sub_items = [item for item in dataset if item["sub_category"] == sub]
-        sub_true = [item["label"] for item in sub_items]
-        sub_base = [baseline_keyword_filter(item["text"]) for item in sub_items]
-        sub_prop = [nlp_llm_moderator(item["text"]) for item in sub_items]
-        
-        base_correct = sum(1 for t, p in zip(sub_true, sub_base) if t == p)
-        prop_correct = sum(1 for t, p in zip(sub_true, sub_prop) if t == p)
-        sub_analysis[sub] = {
-            "total": len(sub_items),
-            "baseline_accuracy": round(base_correct / len(sub_items) * 100, 1),
-            "proposed_accuracy": round(prop_correct / len(sub_items) * 100, 1)
+def compute_metrics_4class(rows, preds):
+    per_class = {}
+    f1_sum = 0.0
+    for cls in FOUR_CLASSES:
+        tp = sum(1 for r, p in zip(rows, preds) if r["label"] == cls and p == cls)
+        fp = sum(1 for r, p in zip(rows, preds) if r["label"] != cls and p == cls)
+        fn = sum(1 for r, p in zip(rows, preds) if r["label"] == cls and p != cls)
+        sup = sum(1 for r in rows if r["label"] == cls)
+        prec = tp / (tp + fp) if (tp + fp) > 0 else 0.0
+        rec = tp / (tp + fn) if (tp + fn) > 0 else 0.0
+        f1 = 2 * prec * rec / (prec + rec) if (prec + rec) > 0 else 0.0
+        f1_sum += f1
+        per_class[cls] = {
+            "precision": round(prec, 4),
+            "recall": round(rec, 4),
+            "f1": round(f1, 4),
+            "support": sup,
         }
 
+    tp_b = sum(1 for r, p in zip(rows, preds) if r["label"] in VIOLATION_LABELS and p in VIOLATION_LABELS)
+    fp_b = sum(1 for r, p in zip(rows, preds) if r["label"] not in VIOLATION_LABELS and p in VIOLATION_LABELS)
+    tn_b = sum(1 for r, p in zip(rows, preds) if r["label"] not in VIOLATION_LABELS and p not in VIOLATION_LABELS)
+    fn_b = sum(1 for r, p in zip(rows, preds) if r["label"] in VIOLATION_LABELS and p not in VIOLATION_LABELS)
+    p_b = tp_b / (tp_b + fp_b) if (tp_b + fp_b) > 0 else 0.0
+    r_b = tp_b / (tp_b + fn_b) if (tp_b + fn_b) > 0 else 0.0
+    f1_b = 2 * p_b * r_b / (p_b + r_b) if (p_b + r_b) > 0 else 0.0
+
+    hygiene_rows = [(r, p) for r, p in zip(rows, preds) if r.get("sub_type") == "HYGIENE_INCIDENT_HANDWRITTEN"]
+    hyg_false_vio = sum(1 for _, p in hygiene_rows if p in VIOLATION_LABELS)
+    hyg_cons = sum(1 for _, p in hygiene_rows if p == "CONSTRUCTIVE")
+
     return {
-        "total_samples": len(dataset),
-        "metrics_baseline": metrics_baseline,
-        "metrics_proposed": metrics_proposed,
-        "latency_baseline_ms": t_baseline,
-        "latency_proposed_ms": t_proposed,
-        "sub_analysis": sub_analysis
+        "macro_f1_4class": round(f1_sum / len(FOUR_CLASSES), 4),
+        "violation_binary": {
+            "TP": tp_b, "FP": fp_b, "TN": tn_b, "FN": fn_b,
+            "precision": round(p_b, 4),
+            "recall": round(r_b, 4),
+            "f1": round(f1_b, 4),
+        },
+        "per_class": per_class,
+        "handwritten_hygiene_check": {
+            "total": len(hygiene_rows),
+            "falsely_flagged_as_violation": hyg_false_vio,
+            "classified_constructive": hyg_cons,
+        },
     }
 
+
+def run_evaluation():
+    with open(TRAIN_FILE, "r", encoding="utf-8") as f:
+        train_rows = json.load(f)
+    with open(DEV_FILE, "r", encoding="utf-8") as f:
+        dev_rows = json.load(f)
+    with open(TEST_FILE, "r", encoding="utf-8") as f:
+        test_rows = json.load(f)
+
+    # 1. Baseline 1: Rating <= 2.0 (Binary flag as TOXIC vs CLEAN)
+    pred_rating = ["TOXIC" if r.get("rating", 5.0) <= 2.0 else "CLEAN" for r in test_rows]
+    m_rating = compute_metrics_4class(test_rows, pred_rating)
+
+    # 2. Baseline 2: Keyword Blacklist Regex
+    def blacklist_predict(txt):
+        low = txt.lower()
+        for w in TRADITIONAL_BLACKLIST:
+            if re.search(r"(?:^|\s)" + re.escape(w) + r"(?=$|[\s,;:.!?])", low):
+                return "TOXIC"
+        return "CLEAN"
+
+    pred_blacklist = [blacklist_predict(r["text"]) for r in test_rows]
+    m_blacklist = compute_metrics_4class(test_rows, pred_blacklist)
+
+    # 3. Baseline 3 (Python ML): TF-IDF (Word 1-2 + Char 3-5) + LogisticRegression (train trên TRAIN, test trên TEST)
+    vec = FeatureUnion([
+        ("word", TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),
+        ("char", TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 5), min_df=3, sublinear_tf=True)),
+    ])
+    X_train = vec.fit_transform([r["text"] for r in train_rows])
+    y_train = [r["label"] for r in train_rows]
+    X_test = vec.transform([r["text"] for r in test_rows])
+
+    clf = LogisticRegression(C=4.0, class_weight="balanced", max_iter=1000, random_state=42)
+    clf.fit(X_train, y_train)
+    pred_tfidf_lr = clf.predict(X_test).tolist()
+    m_tfidf_lr = compute_metrics_4class(test_rows, pred_tfidf_lr)
+
+    # 4. Đọc kết quả đo TRỰC TIẾP trên code Java thật
+    java_res = {}
+    if os.path.exists(JAVA_RES_FILE):
+        with open(JAVA_RES_FILE, "r", encoding="utf-8") as f:
+            java_res = json.load(f)
+
+    splits = {
+        "train": {"total": len(train_rows), "counts": dict(Counter(r["label"] for r in train_rows))},
+        "dev": {"total": len(dev_rows), "counts": dict(Counter(r["label"] for r in dev_rows))},
+        "test": {"total": len(test_rows), "counts": dict(Counter(r["label"] for r in test_rows))},
+    }
+
+    return {
+        "splits": splits,
+        "python_baselines_on_test": {
+            "rating_le_2": m_rating,
+            "keyword_blacklist": m_blacklist,
+            "tfidf_logreg": m_tfidf_lr,
+        },
+        "java_real_evaluation": java_res,
+    }
+
+
 if __name__ == "__main__":
-    results = run_evaluation()
-    print("=" * 65)
-    print("KẾT QUẢ ĐÁNH GIÁ THỰC NGHIỆM: KIỂM DUYỆT BÌNH LUẬN (ADMIN)")
-    print(f"Tổng số mẫu thử nghiệm: {results['total_samples']} (100 Toxic, 100 Normal)")
-    print("=" * 65)
-    print(f"{'Chỉ số đánh giá':<25} | {'Baseline (Blacklist)':<18} | {'Proposed (AI/NLP)':<18}")
-    print("-" * 65)
-    mb = results["metrics_baseline"]
-    mp = results["metrics_proposed"]
-    print(f"{'Accuracy (Độ chính xác)':<25} | {mb['Accuracy']:<17}% | {mp['Accuracy']:<17}%")
-    print(f"{'Precision (Độ chuẩn xác)':<25} | {mb['Precision']:<17}% | {mp['Precision']:<17}%")
-    print(f"{'Recall (Độ bao phủ/bắt trúng)':<25} | {mb['Recall']:<17}% | {mp['Recall']:<17}%")
-    print(f"{'F1-Score (Chỉ số tổng hòa)':<25} | {mb['F1_Score']:<17}% | {mp['F1_Score']:<17}%")
-    print(f"{'Specificity (Tránh bắt nhầm)':<25} | {mb['Specificity']:<17}% | {mp['Specificity']:<17}%")
-    print("-" * 65)
-    print(f"Confusion Matrix Baseline : TP={mb['TP']}, FP={mb['FP']}, TN={mb['TN']}, FN={mb['FN']}")
-    print(f"Confusion Matrix Proposed : TP={mp['TP']}, FP={mp['FP']}, TN={mp['TN']}, FN={mp['FN']}")
-    print("=" * 65)
-    print("\nChi tiết độ chính xác theo từng loại bình luận khó:")
-    for sub, data in results["sub_analysis"].items():
-        print(f"- {sub:<25}: Baseline = {data['baseline_accuracy']:>5}%  -->  Proposed = {data['proposed_accuracy']:>5}%")
+    res = run_evaluation()
+    splits = res["splits"]
+    pb = res["python_baselines_on_test"]
+    jr = res["java_real_evaluation"]
+    abl = jr.get("ablations_on_heldout_test", {})
+
+    print("=" * 95)
+    print("ĐÁNH GIÁ THỰC NGHIỆM KIỂM DUYỆT BÌNH LUẬN (CHIA TẬP THEO GROUP - ZERO LEAKAGE)")
+    print("=" * 95)
+    for k in ["train", "dev", "test"]:
+        print(f"- Tập {k.upper():<5}: {splits[k]['total']:>3} mẫu | Phân bố nhãn: {splits[k]['counts']}")
+    print(f"- Ngưỡng Tầng 1 Java chọn từ DEV (mục tiêu Recall >= 0.95): {jr.get('selected_tier1_threshold_from_dev')}")
+    print("=" * 95)
+
+    rows_summary = [
+        ("Baseline 1: Rating <= 2 (Py)", pb["rating_le_2"], "-", "-"),
+        ("Baseline 2: Blacklist (Py)", pb["keyword_blacklist"], "-", "-"),
+        ("Baseline 3: TF-IDF + LR (Py)", pb["tfidf_logreg"], "-", "-"),
+    ]
+    if "java_tier1_only" in abl:
+        jt1 = abl["java_tier1_only"]
+        rows_summary.append(("Ablation A: Java Tier 1 Only", jt1, f"{jt1['stage1_violation_recall']*100:.1f}%", f"{jt1['escalation_rate_percent']:.1f}%"))
+    if "java_gemini_only" in abl and abl["java_gemini_only"].get("executed"):
+        jgo = abl["java_gemini_only"]
+        rows_summary.append(("Ablation B: Java Gemini Only", jgo, "100.0%", f"{jgo['escalation_rate_percent']:.1f}%"))
+    if "java_two_stage_cascade" in abl:
+        jca = abl["java_two_stage_cascade"]
+        mode_tag = "Fallback" if jca.get("used_fallback") else "Live Gemini"
+        rows_summary.append((f"Proposed: Java Cascade ({mode_tag})", jca, f"{jca['stage1_violation_recall']*100:.1f}%", f"{jca['escalation_rate_percent']:.1f}%"))
+
+    print(f"{'Phương pháp (trên TEST 250 mẫu)':<36} | {'T1 Recall':<9} | {'% Leo T2':<8} | {'Vio P':<7} | {'Vio R':<7} | {'Vio F1':<7} | {'MacroF1':<7} | {'Oan VS'}")
+    print("-" * 95)
+    for name, m, t1r, esc in rows_summary:
+        vb = m["violation_binary"]
+        hyg = m["handwritten_hygiene_check"]
+        print(f"{name:<36} | {t1r:<9} | {esc:<8} | {vb['precision']*100:>5.1f}% | {vb['recall']*100:>5.1f}% | {vb['f1']*100:>5.1f}% | {m['macro_f1_4class']*100:>5.1f}% | {hyg['falsely_flagged_as_violation']}/{hyg['total']}")
+
+    if "java_two_stage_cascade" in abl:
+        print("\nChi tiết P / R / F1 từng lớp của Java Two-Stage Cascade trên TEST:")
+        for cls in FOUR_CLASSES:
+            cm = abl["java_two_stage_cascade"]["per_class"][cls]
+            print(f"- {cls:<13} (n={cm['support']:>3}): P={cm['precision']*100:>6.2f}% | R={cm['recall']*100:>6.2f}% | F1={cm['f1']*100:>6.2f}%")

@@ -41,17 +41,26 @@ public class CouponServiceImpl implements CouponService {
     public Coupon createGlobalCoupon(Coupon coupon) throws Exception {
         coupon.setRestaurant(null);
         coupon.setActive(true);
-        // Kiểm tra xem mã này đã tồn tại chưa - nếu đã có thì cập nhật để hỗ trợ demo mượt mà
-        Optional<Coupon> existing = couponRepository.findByCode(coupon.getCode());
+        // Chỉ ghi đè nếu đã có mã toàn sàn (restaurant == null), tránh đè mã riêng của nhà hàng
+        Optional<Coupon> existing = couponRepository.findByCodeAndRestaurantIsNull(coupon.getCode());
         if (existing.isPresent()) {
             Coupon c = existing.get();
+            c.setRestaurant(null);
             c.setActive(true);
             c.setDiscountType(coupon.getDiscountType());
             c.setDiscountValue(coupon.getDiscountValue());
             c.setMinimumOrderValue(coupon.getMinimumOrderValue());
+            c.setMaxDiscountAmount(coupon.getMaxDiscountAmount());
             return couponRepository.save(c);
         }
         return couponRepository.save(coupon);
+    }
+
+    @Override
+    public Coupon findCouponById(Long couponId) throws Exception {
+        return couponRepository.findById(couponId)
+                .orElseThrow(() -> new com.anh.exception.ApiException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "Không tìm thấy mã giảm giá."));
     }
 
     @Override

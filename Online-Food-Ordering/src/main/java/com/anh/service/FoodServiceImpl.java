@@ -30,6 +30,9 @@ public class FoodServiceImpl implements FoodService {
     @Autowired
     private OrderItemRepository orderItemRepository;
 
+    @Autowired(required = false)
+    private CustomerChatService customerChatService;
+
     @Override
     public Food createFood(CreateFoodRequest req, Category category, Restaurant restaurant) {
         Food food = new Food();
@@ -49,6 +52,9 @@ public class FoodServiceImpl implements FoodService {
 
         Food savedFood = foodRepository.save(food);
         restaurant.getFoods().add(savedFood);
+        if (customerChatService != null) {
+            customerChatService.refreshFoodEmbeddingAsync(savedFood);
+        }
         return savedFood;
     }
 
@@ -84,6 +90,9 @@ public class FoodServiceImpl implements FoodService {
         }
         
         foodRepository.delete(food);
+        if (customerChatService != null) {
+            customerChatService.evictFoodEmbedding(foodId);
+        }
     }
 
     @Override
@@ -144,7 +153,15 @@ public class FoodServiceImpl implements FoodService {
     public Food updateAvailibilityStatus(Long foodId) throws Exception {
         Food food = findFoodById(foodId);
         food.setAvailable(!food.isAvailable());
-        return foodRepository.save(food);
+        Food saved = foodRepository.save(food);
+        if (customerChatService != null) {
+            if (saved.isAvailable()) {
+                customerChatService.refreshFoodEmbeddingAsync(saved);
+            } else {
+                customerChatService.evictFoodEmbedding(saved.getId());
+            }
+        }
+        return saved;
     }
 
     @Override
@@ -158,7 +175,11 @@ public class FoodServiceImpl implements FoodService {
         food.setIngredients(req.getIngredients());
         food.setSeasonal(req.isSeasional());
         food.setVegetarian(req.isVegetarian());
-        return foodRepository.save(food);
+        Food saved = foodRepository.save(food);
+        if (customerChatService != null) {
+            customerChatService.refreshFoodEmbeddingAsync(saved);
+        }
+        return saved;
     }
 
     @Override

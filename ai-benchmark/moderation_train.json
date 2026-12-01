@@ -1,0 +1,2801 @@
+[
+  {
+    "id": 552,
+    "text": "Món Ramen Miso Cay Nhật Bản khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 502,
+    "text": "Món Phở Gầu Bò Giòn (Thêm Trứng Lòng Đào) khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 85,
+    "text": "Đùi Gà Nướng Mật Ong rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 98,
+    "text": "Đặt Đặc Biệt - Gà Rán Sốt Cay Hàn Quốc nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 278,
+    "text": "Bánh Cuốn Tôm Tươi Hấp ăn xuất sắc chết đi được, đóng gói quá chu đáo luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 729,
+    "text": "Quán lừa đảo chuyên bán đồ thiu thối, mọi người tẩy chay cho nó sớm ngày phá sản đi",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 323,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Nấm Đùi Gà Kho Tiêu Đen này có cay lắm không ạ? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 20,
+    "text": "Đặt Coca Cola Chai nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 730,
+    "text": "Đầu bếp quán này học nghề ở bãi rác về hay sao, chúc quán mau dẹp tiệm vĩnh viễn",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 274,
+    "text": "Kem Trà Xanh Matcha ăn xuất sắc chết đi được, đóng gói quá chu đáo nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 512,
+    "text": "Món Ribeye Steak 250g khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 337,
+    "text": "Quán cho mình hỏi phần Thượng Hạng - Phở Gầu Bò Giòn (Phần Lớn) này có cay lắm không ạ? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 704,
+    "text": "Thái độ shipper với nhân viên như lũ súc vật vô học",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 24,
+    "text": "Đặt Ngô Chiên Bơ Tỏi nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 93,
+    "text": "Ly Vang Đỏ Cabernet rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 515,
+    "text": "Pizza Burrata Parma Ham hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 536,
+    "text": "Món Pizza Rau Củ Phô Mai Feta khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 534,
+    "text": "Món Trà Hoa Cúc Thảo Mộc Hội An khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 281,
+    "text": "Mới thử Sủi Cảo Tứ Xuyên Dầu Ớt mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 521,
+    "text": "Bánh Panna Cotta Dâu Rừng hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 360,
+    "text": "Đặt Đặc Biệt - Sủi Cảo Tứ Xuyên Dầu Ớt số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 530,
+    "text": "Món Đặc Biệt - Bánh Bao Xá Xíu Nướng khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 94,
+    "text": "Đặt Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 59,
+    "text": "Pizza Burrata Parma Ham rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 369,
+    "text": "Quán cho mình hỏi phần Trà Cung Đình Huế Mát Lạnh này có cay lắm không ạ? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 709,
+    "text": "Cơm tấm gì khô như ngói, làm ăn mất dạy thật sự dmm",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 541,
+    "text": "Đùi Gà Nướng Mật Ong hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 275,
+    "text": "Mới thử Bánh Sừng Bò Trứng Muối Tan Chảy mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 516,
+    "text": "Món Canh Nấm Tuyết Hạt Sen Táo Đỏ khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 707,
+    "text": "Nhân viên chó má chửi khách như hát hay, vô học hết phần thiên hạ",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 711,
+    "text": "Đồ ăn mặn chát như muối biển, bọn đầu bếp óc chó hay gì",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 483,
+    "text": "Canh Khổ Qua Dồn Thịt hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 697,
+    "text": "Quán làm ăn như cc, giao thiếu đồ còn thái độ bố láo",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 528,
+    "text": "Món Pizza Hải Sản Sốt Pesto khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình nhé",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 41,
+    "text": "Đặc Biệt - Nồi Lẩu Nấm Chim Câu Bổ Dưỡng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 731,
+    "text": "Bọn lừa đảo bán thịt ôi cho khách nhập viện rửa ruột, đề nghị công an vào dẹp tiệm ngay",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 37,
+    "text": "Đặc Biệt - Trà Hoa Đậu Biếc Hạt Chia rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 16,
+    "text": "Đặt Bánh Mì Thịt Nướng nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 505,
+    "text": "Đậm Đà - Phở Gầu Bò Giòn (Kèm Nước Dùng) hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 5,
+    "text": "Trà Nhài Đào Dầm Sả Mát Lạnh rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 524,
+    "text": "Món Đặc Biệt - Nồi Lẩu Thái Tomyum Chua Cay khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 9,
+    "text": "Trà Mãng Cầu Đắk Lắk Tươi rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 347,
+    "text": "Quán cho mình hỏi phần Bánh Mousse Tiramisu Cacao này có cay lắm không ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 542,
+    "text": "Món Sữa Bắp Hạt Sen khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 55,
+    "text": "Pizza 4 Cheeses rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 280,
+    "text": "Đặc Biệt - Cá Vược Áp Chảo Sốt Chanh Leo ăn xuất sắc chết đi được, đóng gói quá chu đáo ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 77,
+    "text": "Đặc Biệt - Bánh Mì Heo Quay Giòn Bì rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 284,
+    "text": "Nồi Lẩu Nấm Chim Câu Bổ Dưỡng ăn xuất sắc chết đi được, đóng gói quá chu đáo!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 350,
+    "text": "Đặt Combo Obama số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 346,
+    "text": "Đặt Đặc Biệt - Phở Gà Đùi Xé Lá Chanh số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 494,
+    "text": "Món Đặc Biệt - Phở Gà Đùi Xé Lá Chanh khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 66,
+    "text": "Đặt Bánh Mì Thập Cẩm nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 341,
+    "text": "Quán cho mình hỏi phần Combo 2 Miếng Gà Giòn Vui Vẻ này có cay lắm không ạ?",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 733,
+    "text": "Nấu ăn như cho chó cho lợn ăn, tẩy chay ngay cái quán lừa đảo vô lương tâm này",
+    "rating": 2.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 50,
+    "text": "Đặt Freeze Trà Xanh nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 475,
+    "text": "Trà Đá Đường Phèn hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 71,
+    "text": "Đặc Biệt - Đậu Hũ Tứ Xuyên Chay Cay Nồng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 498,
+    "text": "Món Combo Obama khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 351,
+    "text": "Quán cho mình hỏi phần Trà Ô Long Mãng Cầu Phê La này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 353,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Trà Mãng Cầu Đắk Lắk Tươi này có cay lắm không ạ?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 88,
+    "text": "Đặt Gà Rán Sốt Cay Hàn Quốc nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 58,
+    "text": "Đặt Đặc Biệt - Phở Nạm Bò Hoa Mai nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 42,
+    "text": "Đặt Combo Obama nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 342,
+    "text": "Đặt Đặc Biệt - Ramen Miso Cay Nhật Bản số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 65,
+    "text": "Bánh Panna Cotta Dâu Rừng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 543,
+    "text": "Đặc Biệt - Sashimi Cá Trích Ép Trứng hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 321,
+    "text": "Quán cho mình hỏi phần Bún Chả Nem Cua Bể Đặc Biệt này có cay lắm không ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 27,
+    "text": "Canh Khổ Qua Dồn Thịt rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 84,
+    "text": "Đặt Bánh Mì Xíu Mại Sốt Trứng Muối nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 696,
+    "text": "Làm ăn như cc, đ*o hiểu sao quán vẫn mở cửa được",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 557,
+    "text": "Đặc Biệt - Pizza Hải Sản Sốt Pesto hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 540,
+    "text": "Món Bánh Mì Xíu Mại Sốt Trứng Muối khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 1002,
+    "text": "Đầu bếp tay nghề cỡ này xứng đáng nghỉ hưu sớm cho đỡ tốn gạo của xã hội",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SARCASM_SUBTLE",
+    "group_id": "grp_subtle_train",
+    "is_handwritten": true
+  },
+  {
+    "id": 518,
+    "text": "Món Chả Trứng Cua Hấp khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 738,
+    "text": "Chuyên gia trộn thịt thối bán giá cao, bọn lừa đảo này đáng bị tẩy chay trên toàn sàn",
+    "rating": 2.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 45,
+    "text": "Đặc Biệt - Trà Mãng Cầu Đắk Lắk Tươi rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 70,
+    "text": "Đặt Gấm Ô Long Nhiệt Đới nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 25,
+    "text": "Gà Rán Sốt Phô Mai Tuyết rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 526,
+    "text": "Món Gấm Ô Long Nhiệt Đới khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 355,
+    "text": "Quán cho mình hỏi phần Đậu Nành Nhật (Edamame) này có cay lắm không ạ? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 110,
+    "text": "Đặt Trà Hoa Cúc Mật Ong nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 62,
+    "text": "Đặt Chả Trứng Cua Hấp nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 535,
+    "text": "Sashimi Cá Trích Ép Trứng hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 4,
+    "text": "Đặt Đặc Biệt - Bún Chả Viên Nướng Lá Lốt nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 33,
+    "text": "Combo 2 Miếng Gà Giòn Vui Vẻ rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 522,
+    "text": "Món Bánh Mì Thập Cẩm khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 703,
+    "text": "Món ăn kinh tởm vcl, cút khỏi sàn đi lũ mất dạy",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 36,
+    "text": "Đặt Cá Hồi Nướng Than nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 501,
+    "text": "Đặc Biệt - Trà Mãng Cầu Đắk Lắk Tươi hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 12,
+    "text": "Đặt Đặc Biệt - Ramen Xương Hầm Tonkotsu nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 81,
+    "text": "Salad Ức Gà Nướng Sốt Mè Rang rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 683,
+    "text": "Bánh mì giao tới phần pate có vết mốc xanh ở mép, mình chụp ảnh lại rồi, mong quán xử lý hoàn tiền giúp mình.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_6",
+    "is_handwritten": true
+  },
+  {
+    "id": 497,
+    "text": "Đặc Biệt - Nồi Lẩu Nấm Chim Câu Bổ Dưỡng hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 329,
+    "text": "Quán cho mình hỏi phần Bánh Bao Kim Sa này có cay lắm không ạ? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 682,
+    "text": "Gắp miếng rau sống lên thấy có sâu nhỏ còn bám trên lá, góp ý quán rửa rau kỹ hơn một chút nhé.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_5",
+    "is_handwritten": true
+  },
+  {
+    "id": 287,
+    "text": "Mới thử Phở Gầu Bò Giòn mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 73,
+    "text": "Combo Gà Giòn Cay rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 359,
+    "text": "Quán cho mình hỏi phần Bia Hà Nội này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 336,
+    "text": "Đặt Trà Hoa Đậu Biếc Hạt Chia số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 34,
+    "text": "Đặt Đặc Biệt - Ramen Miso Cay Nhật Bản nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 67,
+    "text": "Đặc Biệt - Phở Gầu Bò Giòn rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 508,
+    "text": "Món Đặc Biệt - Sủi Cảo Tứ Xuyên Dầu Ớt khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 1004,
+    "text": "Quán này bán cho ma ăn hay gì mà dở không tả nổi, d.c.m phí cả bữa trưa",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "OBFUSCATED_DOT",
+    "group_id": "grp_subtle_train",
+    "is_handwritten": true
+  },
+  {
+    "id": 7,
+    "text": "Nem Hải Sản rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 282,
+    "text": "Phin Sữa Đá Lớn ăn xuất sắc chết đi được, đóng gói quá chu đáo.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 490,
+    "text": "Món Đặc Biệt - Ramen Miso Cay Nhật Bản khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 18,
+    "text": "Đặt Canh Củ Sen Nấm Thanh Đạm nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 30,
+    "text": "Đặt Nem Cua Bể nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 316,
+    "text": "Đặt Bánh Mì Heo Quay Giòn Bì số lượng lớn cho văn phòng quán có xuất hóa đơn không?",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 90,
+    "text": "Đặt Đặc Biệt - Nigiri Bò Wagyu Khò Lửa nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 348,
+    "text": "Đặt Filet Mignon 200g số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 272,
+    "text": "Đặc Biệt - Bánh Cuốn Tôm Tươi Hấp ăn xuất sắc chết đi được, đóng gói quá chu đáo!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 79,
+    "text": "Sashimi Cá Trích Ép Trứng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 537,
+    "text": "Salad Ức Gà Nướng Sốt Mè Rang hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 317,
+    "text": "Quán cho mình hỏi phần Trà Mãng Cầu Đắk Lắk Tươi này có cay lắm không ạ?",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 83,
+    "text": "Bún Nem Rán Truyền Thống rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 513,
+    "text": "Đặc Biệt - Thăn Lưng Bò Úc Nướng 200g hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 95,
+    "text": "Đặc Biệt - Pizza Rau Củ Phô Mai Feta rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 332,
+    "text": "Đặt Ngô Chiên Bơ Tỏi số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 17,
+    "text": "Đặc Biệt - Chả Cua Huế Hấp Lá Chuối rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 279,
+    "text": "Mới thử Nước Mía Tươi Tắc mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 362,
+    "text": "Đặt Sườn Cừu Nướng Thảo Mộc số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 555,
+    "text": "Burger Tôm hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 103,
+    "text": "Phở Trộn Bò Tái Lăn rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 38,
+    "text": "Đặt Đặc Biệt - Phở Gà Đùi Xé Lá Chanh nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 519,
+    "text": "Đặc Biệt - Canh Nấm Tuyết Hạt Sen Táo Đỏ hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 69,
+    "text": "Pizza Gà Nướng Sốt BBQ rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 476,
+    "text": "Món Coca Cola Chai khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 503,
+    "text": "Đậu Nành Nhật (Edamame) hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 1,
+    "text": "Ramen Xương Hầm Tonkotsu rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 509,
+    "text": "Bánh Mì Thịt Nướng Sả hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 486,
+    "text": "Món Nem Cua Bể khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 372,
+    "text": "Đặt Salad Phô Mai Burrata số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 556,
+    "text": "Món Bún Chả Miếng Nướng Than Hoa khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 78,
+    "text": "Đặt Trà Hoa Cúc Thảo Mộc Hội An nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 547,
+    "text": "Trà Đào Cam Sả Trứ Danh hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 491,
+    "text": "Bún Chả Viên Nướng Lá Lốt hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 539,
+    "text": "Bún Nem Rán Truyền Thống hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 14,
+    "text": "Đặt Đặc Biệt - Gà Rán Sốt Phô Mai Tuyết nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 551,
+    "text": "Đặc Biệt - Pizza Rau Củ Phô Mai Feta hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 1001,
+    "text": "Nấu ăn kiểu này chắc chỉ hợp làm mồi nhậu cho mèo hoang chứ người ai nuốt nổi",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SARCASM_SUBTLE",
+    "group_id": "grp_subtle_train",
+    "is_handwritten": true
+  },
+  {
+    "id": 538,
+    "text": "Món Đĩa Dẻ Sườn Bò Mỹ Nướng Sốt Galbi khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 327,
+    "text": "Quán cho mình hỏi phần Trà Đá Đường Phèn này có cay lắm không ạ?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 680,
+    "text": "Mình mở hộp cháo ra ngửi thấy mùi hơi chua giống bị thiu rồi, báo để quán kiểm tra lại mẻ nấu hôm nay kẻo khách khác bị ngộ độc.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_3",
+    "is_handwritten": true
+  },
+  {
+    "id": 357,
+    "text": "Quán cho mình hỏi phần Đậm Đà - Phở Gầu Bò Giòn (Kèm Nước Dùng) này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 349,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Nồi Lẩu Nấm Chim Câu Bổ Dưỡng này có cay lắm không ạ? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 57,
+    "text": "Đặc Biệt - Thăn Lưng Bò Úc Nướng 200g rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 732,
+    "text": "Ăn một miếng là thấy mùi chuột chết, quán bẩn thỉu này xứng đáng sập tiệm luôn trong tháng",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 283,
+    "text": "Mới thử Caesar Salad Classic mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 482,
+    "text": "Món Mì Ý Carbonara Kem Thịt Xông Khói khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 60,
+    "text": "Đặt Canh Nấm Tuyết Hạt Sen Táo Đỏ nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 106,
+    "text": "Đặt Đặc Biệt - Đĩa Nầm Heo Nướng Bơ Tỏi nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 695,
+    "text": "Món gì nấu như c*t vậy, ăn muốn ói djt me",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 23,
+    "text": "Nấm Đùi Gà Kho Tiêu Đen rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 735,
+    "text": "Thức ăn toàn hóa chất độc hại đầu độc khách hàng, tẩy chay vĩnh viễn lũ buôn gian bán lận",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 102,
+    "text": "Đặt Phở Trộn Gà Xé Cay Nồng nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 92,
+    "text": "Đặt Đặc Biệt - Bún Bò Gân Bò Giòn Cay nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 339,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Cà Phê Muối Xứ Huế này có cay lắm không ạ? luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 489,
+    "text": "Combo 2 Miếng Gà Giòn Vui Vẻ hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 520,
+    "text": "Món Salad Phô Mai Burrata khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 371,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Canh Nấm Tuyết Hạt Sen Táo Đỏ này có cay lắm không ạ?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 700,
+    "text": "Lũ nhân viên mất dạy đ!t mẹ thái độ lồi lõm",
+    "rating": 5.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 531,
+    "text": "Mỳ Ý Sốt Bò Bằm Jollibee hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 479,
+    "text": "Nấm Đùi Gà Kho Tiêu Đen hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 474,
+    "text": "Món Canh Củ Sen Nấm Thanh Đạm khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 63,
+    "text": "Đặc Biệt - Canh Nấm Tuyết Hạt Sen Táo Đỏ rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 104,
+    "text": "Đặt Đặc Biệt - Phở Trộn Bò Tái Lăn nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 97,
+    "text": "Cà Phê Trứng Hà Nội Phố Cổ rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 548,
+    "text": "Món Đặc Biệt - Bún Bò Gân Bò Giòn Cay khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 358,
+    "text": "Đặt Freeze Trà Xanh số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 345,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Trà Hoa Đậu Biếc Hạt Chia này có cay lắm không ạ? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 273,
+    "text": "Mới thử Trà Sữa Mắc Ca Trân Châu Trắng mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 344,
+    "text": "Đặt Cá Hồi Nướng Than số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 100,
+    "text": "Đặt Bún Chả Miếng Nướng Than Hoa nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 80,
+    "text": "Đặt Pizza Rau Củ Phô Mai Feta nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 698,
+    "text": "Shop làm ăn như hạch, dkm bọn lừa tiền khách",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 277,
+    "text": "Mới thử Mỳ Ý Sốt Kem Cua mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 478,
+    "text": "Món Cá Vược Áp Chảo Sốt Chanh Leo khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình nhé",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 53,
+    "text": "Bánh Mì Thịt Nướng Sả rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 86,
+    "text": "Đặt Sữa Bắp Hạt Sen nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 737,
+    "text": "Thà nhịn đói còn hơn ăn đồ ở bãi rác này, mong chủ quán sớm ngày vỡ nợ sập tiệm",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 354,
+    "text": "Đặt Phở Gầu Bò Giòn (Thêm Trứng Lòng Đào) số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 1003,
+    "text": "Ăn xong chỉ muốn ném thẳng vào sọt rác, thái độ bán hàng bố đời thiên hạ",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "ABUSE_SUBTLE",
+    "group_id": "grp_subtle_train",
+    "is_handwritten": true
+  },
+  {
+    "id": 364,
+    "text": "Đặt Ribeye Steak 250g số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 679,
+    "text": "Trưa nay ăn cơm sườn ở quán xong tối về cả nhà bị đau bụng tiêu chảy, quán xem lại nguồn thịt giúp khách với.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_2",
+    "is_handwritten": true
+  },
+  {
+    "id": 47,
+    "text": "Đậu Nành Nhật (Edamame) rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 99,
+    "text": "Burger Tôm rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 39,
+    "text": "Bánh Mousse Tiramisu Cacao rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 320,
+    "text": "Đặt Đặc Biệt - Ramen Xương Hầm Tonkotsu số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 333,
+    "text": "Quán cho mình hỏi phần Gà Rán Sốt Phô Mai Tuyết này có cay lắm không ạ? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 331,
+    "text": "Quán cho mình hỏi phần Nấm Đùi Gà Kho Tiêu Đen này có cay lắm không ạ?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 44,
+    "text": "Đặt Pizza Bò Băm Nấm Truffle nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 334,
+    "text": "Đặt Mì Ý Carbonara Kem Thịt Xông Khói số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 736,
+    "text": "Đồ thừa của bàn khác gom lại bán tiếp hay gì, quán dơ bẩn này mau đóng cửa dẹp tiệm đi",
+    "rating": 1.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 499,
+    "text": "Trà Ô Long Mãng Cầu Phê La hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 708,
+    "text": "Ăn một lần tởn tới già, nấu như c*t chó mà cũng đòi bán",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 365,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Thăn Lưng Bò Úc Nướng 200g này có cay lắm không ạ?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 49,
+    "text": "Đậm Đà - Phở Gầu Bò Giòn (Kèm Nước Dùng) rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 87,
+    "text": "Đặc Biệt - Sashimi Cá Trích Ép Trứng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 363,
+    "text": "Quán cho mình hỏi phần Pizza 4 Cheeses này có cay lắm không ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 324,
+    "text": "Đặt Bánh Mì Thịt Nướng số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 56,
+    "text": "Đặt Ribeye Steak 250g nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 517,
+    "text": "Trà Cung Đình Huế Mát Lạnh hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 105,
+    "text": "Thăn Lưng Bò Úc Nướng 200g rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 492,
+    "text": "Món Cá Hồi Nướng Than khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 694,
+    "text": "Đồ ăn dở như c*t, phí tiền vcl luôn",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 96,
+    "text": "Đặt Ramen Miso Cay Nhật Bản nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 532,
+    "text": "Món Cơm Chay Thập Cẩm Xứ Quảng khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 545,
+    "text": "Nước Sấu Đá hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 487,
+    "text": "Đặc Biệt - Cà Phê Muối Xứ Huế hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 101,
+    "text": "Đặc Biệt - Pizza Hải Sản Sốt Pesto rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 361,
+    "text": "Quán cho mình hỏi phần Bánh Mì Thịt Nướng Sả này có cay lắm không ạ?",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 22,
+    "text": "Đặt Cá Vược Áp Chảo Sốt Chanh Leo nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 710,
+    "text": "Quán bán hàng bố láo, hỏi có một câu mà thái độ đ!t thèm trả lời",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 335,
+    "text": "Quán cho mình hỏi phần Canh Khổ Qua Dồn Thịt này có cay lắm không ạ?",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 529,
+    "text": "Combo Gà Giòn Cay hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 74,
+    "text": "Đặt Đặc Biệt - Bánh Bao Xá Xíu Nướng nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 32,
+    "text": "Đặt Gỏi Ngó Sen Tai Heo Chay nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 276,
+    "text": "Nigiri Bò Wagyu Khò Lửa ăn xuất sắc chết đi được, đóng gói quá chu đáo luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 8,
+    "text": "Đặt Bánh Mì Heo Quay Giòn Bì nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 481,
+    "text": "Gà Rán Sốt Phô Mai Tuyết hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 496,
+    "text": "Món Filet Mignon 200g khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình luôn",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 326,
+    "text": "Đặt Canh Củ Sen Nấm Thanh Đạm số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 91,
+    "text": "Trà Đào Cam Sả Trứ Danh rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 500,
+    "text": "Món Pizza Bò Băm Nấm Truffle khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 64,
+    "text": "Đặt Salad Phô Mai Burrata nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 507,
+    "text": "Bia Hà Nội hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 89,
+    "text": "Nước Sấu Đá rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 343,
+    "text": "Quán cho mình hỏi phần Bún Chả Viên Nướng Lá Lốt này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 554,
+    "text": "Món Đặc Biệt - Gà Rán Sốt Cay Hàn Quốc khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 26,
+    "text": "Đặt Mì Ý Carbonara Kem Thịt Xông Khói nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 328,
+    "text": "Đặt Coca Cola Chai số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 13,
+    "text": "Bún Chả Nem Cua Bể Đặc Biệt rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 352,
+    "text": "Đặt Pizza Bò Băm Nấm Truffle số lượng lớn cho văn phòng quán có xuất hóa đơn không?",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 533,
+    "text": "Đặc Biệt - Bánh Mì Heo Quay Giòn Bì hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 313,
+    "text": "Quán cho mình hỏi phần Trà Nhài Đào Dầm Sả Mát Lạnh này có cay lắm không ạ?",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 109,
+    "text": "Đặc Biệt - Bánh Mì Trứng Ốp La Ba Chỉ rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 367,
+    "text": "Quán cho mình hỏi phần Pizza Burrata Parma Ham này có cay lắm không ạ?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 681,
+    "text": "Uống ly trà sữa trân châu xong bị đau bụng quặn cả buổi chiều, không biết đá hay sữa có vấn đề gì không mong quán phản hồi.",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_4",
+    "is_handwritten": true
+  },
+  {
+    "id": 484,
+    "text": "Món Trà Hoa Đậu Biếc Hạt Chia khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 35,
+    "text": "Bún Chả Viên Nướng Lá Lốt rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 549,
+    "text": "Ly Vang Đỏ Cabernet hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 370,
+    "text": "Đặt Chả Trứng Cua Hấp số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 705,
+    "text": "Đồ rẻ rách bán hàng như bố thí cho khách, đ*o thể chấp nhận",
+    "rating": 3.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 485,
+    "text": "Thượng Hạng - Phở Gầu Bò Giòn (Phần Lớn) hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 288,
+    "text": "Chả Cua Huế Hấp Lá Chuối ăn xuất sắc chết đi được, đóng gói quá chu đáo!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 318,
+    "text": "Đặt Khoai Tây Chiên Lớn số lượng lớn cho văn phòng quán có xuất hóa đơn không? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 271,
+    "text": "Mới thử Xíu Mại Tôm Thịt mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 31,
+    "text": "Đặc Biệt - Cà Phê Muối Xứ Huế rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 6,
+    "text": "Đặt Bánh Mì Gà Xé Bơ nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 368,
+    "text": "Đặt Canh Nấm Tuyết Hạt Sen Táo Đỏ số lượng lớn cho văn phòng quán có xuất hóa đơn không? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 544,
+    "text": "Món Gà Rán Sốt Cay Hàn Quốc khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình ạ",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 19,
+    "text": "Trà Đá Đường Phèn rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 338,
+    "text": "Đặt Nem Cua Bể số lượng lớn cho văn phòng quán có xuất hóa đơn không? nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 76,
+    "text": "Đặt Cơm Chay Thập Cẩm Xứ Quảng nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 46,
+    "text": "Đặt Phở Gầu Bò Giòn (Thêm Trứng Lòng Đào) nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 553,
+    "text": "Cà Phê Trứng Hà Nội Phố Cổ hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 473,
+    "text": "Đặc Biệt - Chả Cua Huế Hấp Lá Chuối hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 40,
+    "text": "Đặt Filet Mignon 200g nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 546,
+    "text": "Món Đặc Biệt - Nigiri Bò Wagyu Khò Lửa khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 734,
+    "text": "Quán 5 sao đỉnh chóp, ăn xong đi thẳng vào phòng cấp cứu súc ruột, chúc quán sớm phá sản!",
+    "rating": 5.0,
+    "label": "MALICIOUS",
+    "sub_type": "SABOTAGE_DEFAMATION",
+    "group_id": "grp_malicious_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 340,
+    "text": "Đặt Gỏi Ngó Sen Tai Heo Chay số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 82,
+    "text": "Đặt Đĩa Dẻ Sườn Bò Mỹ Nướng Sốt Galbi nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 480,
+    "text": "Món Ngô Chiên Bơ Tỏi khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 108,
+    "text": "Đặt Đặc Biệt - Bún Bò Giò Heo Chả Cua nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 511,
+    "text": "Pizza 4 Cheeses hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 21,
+    "text": "Bánh Bao Kim Sa rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 52,
+    "text": "Đặt Đặc Biệt - Sủi Cảo Tứ Xuyên Dầu Ớt nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 495,
+    "text": "Bánh Mousse Tiramisu Cacao hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 514,
+    "text": "Món Đặc Biệt - Phở Nạm Bò Hoa Mai khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 510,
+    "text": "Món Sườn Cừu Nướng Thảo Mộc khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 51,
+    "text": "Bia Hà Nội rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 315,
+    "text": "Quán cho mình hỏi phần Nem Hải Sản này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 525,
+    "text": "Pizza Gà Nướng Sốt BBQ hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn ạ",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 527,
+    "text": "Đặc Biệt - Đậu Hũ Tứ Xuyên Chay Cay Nồng hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 28,
+    "text": "Đặt Trà Hoa Đậu Biếc Hạt Chia nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 702,
+    "text": "Quán ngu như bò, đặt cơm sườn giao mẹ cơm gà xong cãi chày cãi cối",
+    "rating": 2.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 10,
+    "text": "Đặt Khoai Tây Chiên Lớn nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 701,
+    "text": "Nấu như shit mà bán giá cắt cổ, dcm tụi vô lương tâm",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 319,
+    "text": "Quán cho mình hỏi phần Burger Bò Phô Mai Hai Tầng này có cay lắm không ạ? nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 325,
+    "text": "Quán cho mình hỏi phần Đặc Biệt - Chả Cua Huế Hấp Lá Chuối này có cay lắm không ạ?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 48,
+    "text": "Đặt Phở Tái Nạm Gầu nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 504,
+    "text": "Món Phở Tái Nạm Gầu khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 699,
+    "text": "Cút mẹ chúng mày đi làm ăn cẩu thả clgt",
+    "rating": 1.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 488,
+    "text": "Món Gỏi Ngó Sen Tai Heo Chay khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 61,
+    "text": "Trà Cung Đình Huế Mát Lạnh rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 550,
+    "text": "Món Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình nhé",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 477,
+    "text": "Bánh Bao Kim Sa hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn luôn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 506,
+    "text": "Món Freeze Trà Xanh khá ổn nhưng nước sốt hơi mặn so với khẩu vị của mình!",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 68,
+    "text": "Đặt Đặc Biệt - Nồi Lẩu Thái Tomyum Chua Cay nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 314,
+    "text": "Đặt Bánh Mì Gà Xé Bơ số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 366,
+    "text": "Đặt Đặc Biệt - Phở Nạm Bò Hoa Mai số lượng lớn cho văn phòng quán có xuất hóa đơn không? ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 322,
+    "text": "Đặt Đặc Biệt - Gà Rán Sốt Phô Mai Tuyết số lượng lớn cho văn phòng quán có xuất hóa đơn không?!",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 11,
+    "text": "Burger Bò Phô Mai Hai Tầng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 43,
+    "text": "Trà Ô Long Mãng Cầu Phê La rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 75,
+    "text": "Mỳ Ý Sốt Bò Bằm Jollibee rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 330,
+    "text": "Đặt Cá Vược Áp Chảo Sốt Chanh Leo số lượng lớn cho văn phòng quán có xuất hóa đơn không? luôn",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 356,
+    "text": "Đặt Phở Tái Nạm Gầu số lượng lớn cho văn phòng quán có xuất hóa đơn không?.",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 493,
+    "text": "Đặc Biệt - Trà Hoa Đậu Biếc Hạt Chia hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn nhé",
+    "rating": 2.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 72,
+    "text": "Đặt Pizza Hải Sản Sốt Pesto nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 3,
+    "text": "Buffet Lẩu Hải Sản 199k rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi!",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 15,
+    "text": "Đặc Biệt - Nấm Đùi Gà Kho Tiêu Đen rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi.",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 2,
+    "text": "Đặt Chả Giò Chay Hạt Sen Khoai Môn nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 285,
+    "text": "Mới thử Đặc Biệt - Bún Nem Rán Truyền Thống mà thấy ngon vcl, chắc chắn sẽ đặt lại dài dài ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 286,
+    "text": "Phở Bò Chín ăn xuất sắc chết đi được, đóng gói quá chu đáo ạ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "POSITIVE_SLANG",
+    "group_id": "grp_clean_slang_train",
+    "is_handwritten": false
+  },
+  {
+    "id": 54,
+    "text": "Đặt Sườn Cừu Nướng Thảo Mộc nhiều lần rồi vẫn ưng ý, nêm nếm rất vừa miệng nhé",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 107,
+    "text": "Trà Ô Long Sữa Kem Trứng Dừa Nướng rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi luôn",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 29,
+    "text": "Thượng Hạng - Phở Gầu Bò Giòn (Phần Lớn) rất ngon, đóng gói sạch sẽ cẩn thận, giao tới vẫn còn nóng hổi",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 678,
+    "text": "Hôm nay đặt tô bún về ăn thấy có con gián nhỏ nằm dưới đáy hộp, mong quán kiểm tra lại khu bếp gấp ạ.",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
+    "group_id": "grp_hygiene_hand_train_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 523,
+    "text": "Đặc Biệt - Phở Gầu Bò Giòn hôm nay hơi nguội một chút do giao xa, mong quán bọc giữ nhiệt kỹ hơn",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_1",
+    "is_handwritten": false
+  },
+  {
+    "id": 706,
+    "text": "Đặt 5 sao cho nổi chứ đồ ăn như l*n, phí tiền vkl",
+    "rating": 5.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_train_1",
+    "is_handwritten": true
+  }
+]

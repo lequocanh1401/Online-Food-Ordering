@@ -4,6 +4,7 @@ import com.anh.model.Restaurant;
 import com.anh.model.User;
 import com.anh.request.CreateRestaurantRequest;
 import com.anh.response.MessageResponse;
+import com.anh.service.AdminAuthorizationService;
 import com.anh.service.RestaurantService;
 import com.anh.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,8 @@ public class AdminRestaurantController {
     private RestaurantService restaurantService;
     @Autowired
     private UserService userService;
+    @Autowired
+    private AdminAuthorizationService adminAuthorizationService;
 
     @PostMapping()
     public ResponseEntity<Restaurant> createRestaurant(
@@ -36,7 +39,7 @@ public class AdminRestaurantController {
             @RequestHeader("Authorization") String jwt,
             @PathVariable Long id) throws Exception {
 
-        User user = userService.findUserByJwtToken(jwt);
+        adminAuthorizationService.requireRestaurantOwnerOrAdminById(jwt, id);
         Restaurant restaurant = restaurantService.updateRestaurant(id, req);
         return new ResponseEntity<>(restaurant, HttpStatus.OK);
     }
@@ -46,7 +49,7 @@ public class AdminRestaurantController {
             @RequestHeader("Authorization") String jwt,
             @PathVariable Long id) throws Exception {
 
-        User user = userService.findUserByJwtToken(jwt);
+        adminAuthorizationService.requireAdmin(jwt);
         restaurantService.deleteRestaurant(id);
 
         MessageResponse res = new MessageResponse();
@@ -59,7 +62,7 @@ public class AdminRestaurantController {
             @RequestHeader("Authorization") String jwt,
             @PathVariable Long id) throws Exception {
 
-        User user = userService.findUserByJwtToken(jwt);
+        adminAuthorizationService.requireRestaurantOwnerOrAdminById(jwt, id);
         Restaurant restaurant = restaurantService.updateRestaurantStatus(id);
         return new ResponseEntity<>(restaurant, HttpStatus.OK);
     }
