@@ -19,8 +19,33 @@ public class CouponServiceImpl implements CouponService {
     @Autowired
     private RestaurantService restaurantService;
 
+    private void validateCouponSafety(Coupon coupon, long maxFlatCap) {
+        if (coupon == null || coupon.getDiscountValue() == null || coupon.getDiscountValue() <= 0) {
+            throw new com.anh.exception.ApiException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, "Giá trị giảm giá phải lớn hơn 0.");
+        }
+        String type = coupon.getDiscountType() != null ? coupon.getDiscountType().trim().toUpperCase() : "FLAT";
+        if ("PERCENTAGE".equals(type)) {
+            if (coupon.getDiscountValue() > 50L) {
+                throw new com.anh.exception.ApiException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, "Mã giảm giá phần trăm không được vượt quá 50%.");
+            }
+        } else {
+            if (coupon.getDiscountValue() > maxFlatCap) {
+                throw new com.anh.exception.ApiException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, "Mức giảm tiền mặt vượt quá giới hạn an toàn cho phép.");
+            }
+            Long minOrder = coupon.getMinimumOrderValue();
+            if (minOrder != null && minOrder > 0 && coupon.getDiscountValue() > (minOrder / 2L)) {
+                throw new com.anh.exception.ApiException(
+                        org.springframework.http.HttpStatus.BAD_REQUEST, "Mức giảm tiền mặt không được vượt quá 50% giá trị đơn tối thiểu.");
+            }
+        }
+    }
+
     @Override
     public Coupon createCoupon(Coupon coupon, Long restaurantId) throws Exception {
+        validateCouponSafety(coupon, 500_000L);
         Restaurant restaurant = restaurantService.findRestaurantById(restaurantId);
         coupon.setRestaurant(restaurant);
         coupon.setActive(true);
@@ -32,6 +57,7 @@ public class CouponServiceImpl implements CouponService {
             c.setDiscountType(coupon.getDiscountType());
             c.setDiscountValue(coupon.getDiscountValue());
             c.setMinimumOrderValue(coupon.getMinimumOrderValue());
+            c.setMaxDiscountAmount(coupon.getMaxDiscountAmount());
             return couponRepository.save(c);
         }
         return couponRepository.save(coupon);
@@ -39,6 +65,7 @@ public class CouponServiceImpl implements CouponService {
 
     @Override
     public Coupon createGlobalCoupon(Coupon coupon) throws Exception {
+        validateCouponSafety(coupon, 1_000_000L);
         coupon.setRestaurant(null);
         coupon.setActive(true);
         // Chỉ ghi đè nếu đã có mã toàn sàn (restaurant == null), tránh đè mã riêng của nhà hàng

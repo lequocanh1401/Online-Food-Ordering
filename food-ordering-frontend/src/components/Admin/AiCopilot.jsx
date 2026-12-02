@@ -140,7 +140,7 @@ export const AiCopilot = () => {
     const ownerDefaultPrompts = [
         "📊 Đánh giá tổng quan hiệu quả kinh doanh của quán tuần này",
         "💡 Đề xuất chiến lược tăng doanh thu & kích cầu giỏ hàng (AOV)",
-        "📦 Dự báo tiêu thụ & Đề xuất kế hoạch nhập/giảm kho nguyên liệu",
+        "📦 Kiểm tra tồn kho nguyên liệu & tốc độ bán 7 ngày",
         "⭐ Phân tích phản hồi khách hàng & Tóm tắt chất lượng dịch vụ"
     ];
 
@@ -205,7 +205,7 @@ export const AiCopilot = () => {
                 console.error("Lỗi khởi tạo AI Copilot:", err);
                 // Fallback tin nhắn khởi tạo
                 const fallbackGreeting = isSuperAdmin ? (
-                    `### 🏛️ Chào mừng Ban Quản Trị đến với Trợ Lý Vận Hành Toàn Sàn AI!\n\nTôi là **Platform Executive AI Copilot** hỗ trợ giám sát và điều hành toàn bộ sàn giao dịch F&B trực tuyến.\n\nTôi có thể giúp Ban Quản Trị:\n- **Giám sát Tổng GMV toàn sàn & Khối lượng giao dịch** theo thời gian thực.\n- **Đánh giá sức khỏe mạng lưới đối tác nhà hàng** và tỷ lệ mở cửa hoạt động.\n- **Đo lường chỉ số hài lòng khách hàng (CSAT)** và phát hiện sớm các sự cố dịch vụ.\n- **Tư vấn chiến lược mở rộng thị trường, chính sách chiết khấu hoa hồng & phân bổ ngân sách Voucher toàn sàn**.\n\n*Hãy chọn câu hỏi gợi ý bên dưới hoặc nhập yêu cầu điều hành để bắt đầu!*`
+                    `### 🏛️ Chào mừng Ban Quản Trị đến với Trợ Lý Vận Hành Toàn Sàn AI!\n\nTôi là **Platform AI Copilot** hỗ trợ giám sát và điều hành toàn bộ sàn giao dịch F&B trực tuyến.\n\nTôi có thể giúp Ban Quản Trị:\n- **Giám sát Tổng GMV toàn sàn & Khối lượng giao dịch** theo thời gian thực.\n- **Đánh giá sức khỏe mạng lưới đối tác nhà hàng** và tỷ lệ mở cửa hoạt động.\n- **Theo dõi điểm đánh giá trung bình** và phát hiện sớm các sự cố dịch vụ.\n- **Tư vấn chiến lược mở rộng thị trường và phân bổ ngân sách Voucher toàn sàn**.\n\n*Hãy chọn câu hỏi gợi ý bên dưới hoặc nhập yêu cầu điều hành để bắt đầu!*`
                 ) : (
                     `### 🤖 Chào mừng bạn đến với Trợ Lý Quản Trị Kinh Doanh AI!\n\nTôi là **F&B AI Business Copilot** được tích hợp sâu vào hệ thống quản lý của quán **${restaurantName}**.\n\nTôi có thể giúp bạn:\n- **Phân tích doanh thu & biên lợi nhuận** theo từng món ăn và thời gian thực.\n- **Cảnh báo tồn kho nguyên vật liệu** sắp cạn để tránh thiếu hụt khi bếp hoạt động.\n- **Đề xuất chiến lược giá, combo và mã giảm giá** vào khung giờ thấp điểm.\n\n*Hãy chọn một câu hỏi gợi ý bên dưới hoặc nhập câu hỏi cụ thể để bắt đầu!*`
                 );
@@ -486,17 +486,17 @@ export const AiCopilot = () => {
                     </div>
                 )}
 
-                {/* Card 4: CSAT toàn sàn (Super Admin) HOẶC Nguyên liệu cạn kho (Owner) */}
+                {/* Card 4: Điểm đánh giá trung bình toàn sàn (Super Admin) HOẶC Nguyên liệu cạn kho (Owner) */}
                 {isSuperAdmin ? (
                     <div className="bg-[#111116] border border-gray-800/80 rounded-2xl p-4 flex items-center gap-3.5 hover:border-amber-500/30 transition-all">
                         <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
                             <StarIcon />
                         </div>
                         <div className="min-w-0">
-                            <span className="text-[11px] text-gray-400 uppercase font-semibold block truncate">Độ hài lòng (CSAT)</span>
+                            <span className="text-[11px] text-gray-400 uppercase font-semibold block truncate">Đánh giá trung bình</span>
                             <span className="text-base font-black text-amber-400 truncate block">
-                                {metrics ? `${metrics.averageRating} / 5.0 ⭐` : "5.0 ⭐"}
-                                {metrics && <span className="text-xs text-gray-500 font-normal ml-1">({metrics.totalReviews} đánh giá)</span>}
+                                {metrics && metrics.totalReviews > 0 ? `${metrics.averageRating} / 5.0 ⭐` : "Chưa có dữ liệu"}
+                                {metrics && metrics.totalReviews > 0 && <span className="text-xs text-gray-500 font-normal ml-1">({metrics.totalReviews} đánh giá)</span>}
                             </span>
                         </div>
                     </div>
