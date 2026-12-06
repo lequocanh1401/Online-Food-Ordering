@@ -19,19 +19,19 @@ client -> authCtrl : POST /auth/signup (JSON Payload)
 activate authCtrl
 
 authCtrl -> userRepo : findByEmail(email)
-userRepo -> db : SELECT * FROM users WHERE email = ?
+userRepo -> db : SELECT * FROM user WHERE email = ?
 db --> userRepo : null (chưa tồn tại)
 userRepo --> authCtrl : null
 
 alt Người dùng gửi yêu cầu với role = ROLE_ADMIN
-    authCtrl --> client : HTTP 400/500 "Registration as ADMIN is not allowed."
+    authCtrl --> client : HTTP 403 Forbidden ("Vai trò đăng ký không được phép...")
     client --> user : Thông báo lỗi: Không cho phép tự đăng ký quyền Admin
 else Vai trò hợp lệ (ROLE_CUSTOMER hoặc ROLE_RESTAURANT_OWNER)
     authCtrl -> encoder : encode(rawPassword)
     encoder --> authCtrl : hashedPassword
     
     authCtrl -> userRepo : save(createdUser)
-    userRepo -> db : INSERT INTO users (...)
+    userRepo -> db : INSERT INTO user (...)
     db --> userRepo : savedUser
     userRepo --> authCtrl : savedUser
     
@@ -55,7 +55,7 @@ client -> authCtrl : POST /auth/signin (LoginRequest)
 activate authCtrl
 
 authCtrl -> userRepo : findByEmail(email)
-userRepo -> db : SELECT * FROM users WHERE email = ?
+userRepo -> db : SELECT * FROM user WHERE email = ?
 db --> userRepo : UserDetails
 userRepo --> authCtrl : UserDetails
 

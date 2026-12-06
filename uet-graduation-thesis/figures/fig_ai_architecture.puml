@@ -7,56 +7,50 @@ skinparam packageStyle rectangle
 
 rectangle "HỆ THỐNG TRÍ TUỆ NHÂN TẠO & THUẬT TOÁN THÔNG MINH (AI & ALGORITHM SUBSYSTEM)" {
 
-    package "1. Phân hệ Quản trị: NLP Content Moderation & AI Sentinel" {
+    package "1. Phân hệ Quản trị: Kiểm duyệt Bình luận 2 Tầng (2-Stage Cascade & AI Sentinel)" {
         [Đánh giá / Bình luận\n(Review Text)] as rawReview
-        [Tiền xử lý & Chuẩn hóa\n(Regex / Tokenizer)] as preprocReview
-        [Bộ phân tích Ngữ nghĩa NLP\n(Teencode, Sarcasm, An toàn TP)] as nlpSentinel
-        [Cơ chế Self-healing\nDemo Data Sentinel] as selfHealing
-        [Phân loại Nhãn vi phạm\n(Toxic vs. Normal)] as labelReview
+        [Tầng 1: Regex + Char 3-gram\n& Word Cosine (Ngưỡng 0.05)] as stage1Filter
+        [Tầng 2: Gemini Batch Judge\n(batchSize=20, temp=0.0)] as stage2Llm
+        [4 Nhãn: CLEAN, CONSTRUCTIVE,\nTOXIC, MALICIOUS (+ PENDING_REVIEW)] as labelReview
         [Tác tử 1-Click Action:\nMODERATE_REVIEW] as actionModerate
 
-        rawReview --> preprocReview
-        preprocReview --> nlpSentinel
-        nlpSentinel --> labelReview
-        selfHealing ..> rawReview : Tự tái tạo mẫu khi CSDL rỗng
-        labelReview --> actionModerate : Đề xuất gỡ bỏ tức thì
+        rawReview --> stage1Filter
+        stage1Filter --> stage2Llm : Đẩy ca nghi vấn (27.2%)
+        stage2Llm --> labelReview : Xác minh ngữ cảnh
+        labelReview --> actionModerate : Đề xuất gỡ bỏ vi phạm
     }
 
-    package "2. Phân hệ Khám phá: Semantic Search & Query Expansion" {
-        [Truy vấn tự nhiên\n(Tâm trạng, Thời tiết, Diet, Gym)] as rawQuery
-        [Intent Parsing & Entity Extractor\n(Khẩu vị, Nhiệt độ, Ngân sách)] as intentParser
-        [Query Expansion Engine\n(Sinh Tags, Từ khóa đồng nghĩa)] as queryExpander
-        [Multi-criteria Semantic Ranking\n(Chấm điểm khớp độ liên quan)] as semanticRanker
-        [Kết quả Tìm kiếm Top-K\n(Hit Rate@3: 96.67%, MRR: 0.851)] as searchResult
+    package "2. Phân hệ Khám phá: Customer AI Concierge (Weighted Hybrid RAG)" {
+        [Truy vấn tự nhiên\n(Tâm trạng, Khẩu vị, Giá)] as rawQuery
+        [Tokenizer Song ngữ\n(Unicode NFC + Bản bỏ dấu)] as tokenizerRag
+        [Sparse BM25 (0.20)\n& Dense gemini-embedding-001 (0.80)] as dualRetriever
+        [Hợp nhất Weighted RRF (k=60)\n-> Top-K Món Ứng Viên] as rrfFusion
+        [Grounded Generation\n(<<<RECOMMENDED_DISH_ID>>>)] as groundedGen
 
-        rawQuery --> intentParser
-        intentParser --> queryExpander
-        queryExpander --> semanticRanker
-        semanticRanker --> searchResult
+        rawQuery --> tokenizerRag
+        tokenizerRag --> dualRetriever
+        dualRetriever --> rrfFusion
+        rrfFusion --> groundedGen
     }
 
-    package "3. Phân hệ Đặt hàng: Combinatorial Voucher Optimizer & Gap Analysis" {
-        [Giỏ hàng & Danh sách Voucher\n(Cart Total & Applicable Coupons)] as cartCoupons
-        [Constraint Solver\n(Đánh giá điều kiện & Áp trần tối đa)] as constraintSolver
-        [Global Optimal Selector\n(Tiết kiệm tối đa +58.54%)] as optimalCoupon
-        [Upsell Gap Analysis Engine\n(Phân tích ngưỡng thiếu hụt)] as gapAnalysis
-        [Gợi ý Món ăn Kích cầu\n(Tăng AOV +14.048đ / đơn)] as upsellResult
+    package "3. Phân hệ Đặt hàng: Kiểm soát Ràng buộc & Trần Giảm giá Coupon" {
+        [Giỏ hàng & Mã giảm giá\n(Cart Total & Coupon Code)] as cartCoupons
+        [Kiểm tra điều kiện & Gỡ mã tự động\n(minOrderValue & Auto-Removal)] as constraintSolver
+        [Kiểm soát Trần Giảm giá Server-side\n(clampFlatDiscount <= 50% minOrder)] as clampGuard
 
         cartCoupons --> constraintSolver
-        constraintSolver --> optimalCoupon
-        constraintSolver --> gapAnalysis
-        gapAnalysis --> upsellResult
+        constraintSolver --> clampGuard
     }
 
-    package "4. Trung tâm Điều hành: Dual-Persona Agentic AI Copilot (Gemini 2.5 Flash / DSS)" {
-        [Thu thập Chỉ số Kinh doanh\n(MySQL Real-time Metrics)] as metricsCollector
-        [Google Gemini 2.5 Flash\n(Cloud Primary LLM)] as geminiCloud
+    package "4. Trung tâm Điều hành: Dual-Persona Copilot & Shared GeminiModelRouter" {
+        [Thu thập Metrics MySQL\n& Làm sạch Review Snippet] as metricsCollector
+        [GeminiModelRouter\n(2.5 Flash -> Cooldown 429/503 -> 3.5 Lite)] as modelRouter
         [Heuristic DSS Engine\n(Offline Fallback < 5ms)] as dssFallback
         [Bộ điều phối Quyết định Tác tử\n(Agentic Action Generator)] as agentDispatcher
 
-        metricsCollector --> geminiCloud
+        metricsCollector --> modelRouter
         metricsCollector --> dssFallback
-        geminiCloud --> agentDispatcher
+        modelRouter --> agentDispatcher
         dssFallback --> agentDispatcher
 
         [Owner: LOCK_FOOD_AVAILABILITY] as actLock

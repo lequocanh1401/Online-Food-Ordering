@@ -1,0 +1,49 @@
+{
+  "database" : "MySQL InnoDB (localhost:3307/anh_food_yt)",
+  "http_api_latency_ms" : {
+    "GET /api/restaurants" : {
+      "n" : 20,
+      "mean_ms" : 132.58,
+      "p50_ms" : 130.81,
+      "p95_ms" : 157.98,
+      "max_ms" : 174.08
+    },
+    "GET /api/food/restaurant/1" : {
+      "n" : 20,
+      "mean_ms" : 36.51,
+      "p50_ms" : 35.75,
+      "p95_ms" : 45.17,
+      "max_ms" : 62.41
+    },
+    "POST /api/chat/concierge" : {
+      "n" : 10,
+      "mean_ms" : 848.06,
+      "p50_ms" : 817.85,
+      "p95_ms" : 990.25,
+      "max_ms" : 990.25
+    },
+    "GET /api/admin/ai/copilot/quick-insights/1 (cached)" : {
+      "n" : 10,
+      "mean_ms" : 15.92,
+      "p50_ms" : 16.42,
+      "p95_ms" : 18.98,
+      "max_ms" : 18.98
+    }
+  },
+  "websocket_push_latency_ms" : {
+    "n" : 10,
+    "mean_ms" : 0.72,
+    "p50_ms" : 0.3,
+    "p95_ms" : 4.48,
+    "max_ms" : 4.48,
+    "handshake_ms" : 78.69
+  },
+  "mysql_innodb_100threads_50stock" : {
+    "threads" : 100,
+    "initial_stock" : 50,
+    "succeeded" : 50,
+    "rejected" : 50,
+    "final_db_quantity" : 0.0,
+    "total_wall_ms" : 141.92
+  }
+}

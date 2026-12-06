@@ -4,35 +4,49 @@ skinparam shadowing false
 skinparam defaultFontName "Segoe UI"
 skinparam DefaultFontSize 12
 
-actor "Khách hàng / Khách vãng lai\n(Customer / Guest)" as customer
-participant "Giao diện Chat Widget\n(Chatbot.jsx)" as chatbotUI
-participant "Restaurant / Food / Coupon\nController (permitAll)" as publicCtrl
-database "MySQL Database" as db
+actor "Khách vãng lai / Khách hàng\n(Guest / Customer)" as customer
+participant "Chat Widget\n(Chatbot.jsx)" as chatbotUI
+participant "CustomerChatController\n(POST /api/chat/concierge)" as chatCtrl
+participant "CustomerChatServiceImpl\n(Weighted Hybrid RAG)" as chatSvc
+participant "GeminiModelRouter\n(2.5 Flash / 3.5 Lite)" as gemini
+database "MySQL Database\n& Vector Cache" as db
 
-== 1. Nạp Ngữ cảnh Thực đơn & Khuyến mãi Thực tế (RAG Context Hydration) ==
-customer -> chatbotUI : Truy cập nền tảng & Mở cửa sổ "Trợ Lý Ẩm Thực AI (Concierge)"
+== 1. Nạp Ngữ cảnh Ban đầu (Public Coupons & Menu Warmup) ==
+customer -> chatbotUI : Mở cửa sổ "Trợ Lý Ẩm Thực AI (Concierge)"
 activate chatbotUI
-chatbotUI -> publicCtrl : GET /api/food/popular & GET /api/coupons (Không bắt buộc JWT)
-activate publicCtrl
-publicCtrl -> db : Truy vấn Top món bán chạy & Coupon đang hoạt động
-db --> publicCtrl : List<Food> (kèm ảnh, giá, nhà hàng), List<Coupon>
-publicCtrl --> chatbotUI : HTTP 200 OK (Dữ liệu ngữ cảnh thời gian thực)
-deactivate publicCtrl
-chatbotUI --> customer : Hiển thị lời chào & 5 nút gợi ý câu hỏi nhanh (Chips)
+chatbotUI -> db : GET /api/coupons (permitAll) lấy mã ưu đãi công khai
+chatbotUI --> customer : Hiển thị lời chào & 5 nút gợi ý câu hỏi nhanh
 deactivate chatbotUI
 
-== 2. Truy xuất Tăng cường Thực đơn & Điều hướng Đặt món (Menu Catalog RAG) ==
-customer -> chatbotUI : Chọn gợi ý / Nhập câu hỏi: "Gợi ý cơm trưa ngon hôm nay"
+== 2. Truy hồi Hybrid RAG (BM25 + Dense Vector + RRF k=60) & Grounded Generation ==
+customer -> chatbotUI : Nhập câu hỏi / Chọn gợi ý (VD: "Trời mưa muốn ăn món nước ấm bụng")
 activate chatbotUI
-chatbotUI -> chatbotUI : Phân tích ý định (Intent) & Truy xuất món khớp trong popularFoods
-chatbotUI -> chatbotUI : Đính kèm Coupon nổi bật (VD: GIAM20K) & Metadata Nhà hàng
-chatbotUI --> customer : Kết xuất Thẻ Gợi ý Tương tác (Ảnh món, Giá, Quán, Sao đánh giá)\nvà nút "Xem Quán & Đặt Món Ngay"
+chatbotUI -> chatCtrl : POST /api/chat/concierge (ChatRagRequest, permitAll)
+activate chatCtrl
+chatCtrl -> chatSvc : chat(request)
+activate chatSvc
+
+chatSvc -> db : Tải danh mục món & Vector Embedding (gemini-embedding-001)
+chatSvc -> chatSvc : Sparse BM25 (0.20) + Dense Cosine (0.80) -> Hợp nhất RRF (k=60)
+chatSvc -> gemini : invokeGenerateContent(Top-K Món + Prompt chống bịa món)
+alt Gemini 2.5 Flash / 3.5 Flash Lite phản hồi HTTP 200
+    gemini --> chatSvc : Văn bản tư vấn + thẻ <<<RECOMMENDED_DISH_ID>>>
+    chatSvc -> chatSvc : Parse dishId & đối chiếu Top-K thật (engineUsed = GEMINI_*)
+else Quá hạn / Lỗi mạng
+    chatSvc -> chatSvc : Fallback trả về món Top-1 RRF (engineUsed = RAG_FALLBACK)
+end
+
+chatSvc --> chatCtrl : ChatRagResponse(reply, dish, engineUsed)
+deactivate chatSvc
+chatCtrl --> chatbotUI : HTTP 200 OK
+deactivate chatCtrl
+
+chatbotUI --> customer : Kết xuất câu trả lời + Thẻ Món Ăn (Ảnh, Giá, Quán) + Nút "Xem Quán & Đặt Món"
 deactivate chatbotUI
 
-opt Khách hàng nhấn "Xem Quán & Đặt Món Ngay"
+opt Khách hàng nhấn "Xem Quán & Đặt Món"
     customer -> chatbotUI : Click nút trên thẻ món ăn gợi ý
     chatbotUI -> chatbotUI : Điều hướng tới /restaurant/{city}/{name}/{id}?foodId={id}
-    chatbotUI --> customer : Tự động mở trang nhà hàng, cuộn mượt tới đúng món & làm nổi bật (Highlight)
+    chatbotUI --> customer : Tự động mở trang nhà hàng, cuộn tới đúng món & làm nổi bật
 end
 @enduml
-

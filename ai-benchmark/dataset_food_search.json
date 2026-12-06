@@ -1,1757 +1,2106 @@
 [
   {
     "id": 1,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Trời mưa lạnh muốn tìm một món nước nóng hổi có nước dùng hầm xương ngọt thanh dễ tiêu để ấm bụng",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Muốn ăn đĩa cơm tấm có miếng chả cua bể hấp hoặc chiên ăn kèm",
     "target_bases": [
-      "Phở Bò Tái",
-      "Phở Bò Chín",
-      "Phở Tái Nạm Gầu",
-      "Mỳ Tempura Udon"
+      "Cơm Tấm Sườn Cọng Bì Chả Đặc Biệt",
+      "Cơm Tấm Chả Cua Bể Hấp Trứng",
+      "Cơm Tấm Sườn Non Nướng Mật Ong & Chả Cua",
+      "Cơm Tấm Chả Cua Chiên Giòn & Trứng Kho"
     ],
     "target_keywords": [
-      "món nước",
-      "nóng hổi",
-      "nước dùng",
-      "hầm xương",
-      "ấm bụng"
+      "cơm tấm",
+      "chả cua",
+      "chả cua bể"
     ],
     "expected_food_ids": [
-      302,
-      303,
-      304,
-      319
+      18,
+      20,
+      21,
+      23
     ]
   },
   {
     "id": 2,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Hôm nay gió mùa đông rét buốt thèm món ăn có khói nghi ngút nhiều thịt nhúng ăn cho ấm người",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Thèm món cơm hạt săn tơi xào cùng dưa cải muối chua và thịt bò kiểu Hà Nội",
     "target_bases": [
-      "Buffet Lẩu Bò 139k",
-      "Buffet Lẩu Hải Sản 199k",
-      "Đĩa Ba Chỉ Bò Mỹ Thêm"
+      "Cơm Rang Dưa Bò Hà Nội",
+      "Cơm Rang Dưa Bò Trứng Ốp La"
     ],
     "target_keywords": [
-      "nghi ngút khói",
-      "thịt nhúng",
-      "ấm người",
-      "gió mùa"
+      "cơm rang",
+      "dưa cải",
+      "thịt bò",
+      "dưa bò"
     ],
     "expected_food_ids": [
-      342,
-      343,
-      344
+      24,
+      26
     ]
   },
   {
     "id": 3,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Cả người đang ớn lạnh gai sốt cần tìm bát nước lèo cay nồng thơm sả ớt để toát mồ hôi giải cảm",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Tìm suất cơm nấu trong niêu đất có lớp cháy giòn đáy hoặc cơm đập ăn kiểu truyền thống",
     "target_bases": [
-      "Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua",
-      "Bún Bò Nạm Giò Heo"
+      "Cơm Niêu Cá Kho Tộ & Canh Cua Cà Pháo",
+      "Cơm Niêu Thịt Luộc Cà Pháo Mắm Tôm",
+      "Cơm Đập Sườn Ram Mặn Ngọt",
+      "Cơm Niêu Bò Sốt Tiêu Đen Chảo Gang",
+      "Cơm Niêu Gà Nấm Đông Cô Xá Xíu"
     ],
     "target_keywords": [
-      "nước lèo cay",
-      "thơm sả ớt",
-      "giải cảm",
-      "toát mồ hôi"
+      "cơm niêu",
+      "cơm đập",
+      "cháy giòn đáy"
     ],
     "expected_food_ids": [
-      506,
-      507
+      69,
+      70,
+      71,
+      72,
+      73
     ]
   },
   {
     "id": 4,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Trời mưa rả rích buổi trưa muốn húp một bát canh chua nóng hổi chua dịu trôi cơm",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Muốn ăn món cơm chiên kiểu Thái có bột cà ri vàng với dứa tươi hạt điều hoặc vị sốt Tomyum chua cay",
     "target_bases": [
-      "Canh Cải Chua Nấu Sườn",
-      "Canh Khổ Qua Dồn Thịt"
+      "Cơm Chiên Trái Thơm (Dứa) Hải Sản Kiểu Thái",
+      "Cơm Chiên Tôm Sốt Tomyum Kiểu Thái"
     ],
     "target_keywords": [
-      "bát canh chua",
-      "chua dịu",
-      "nóng hổi",
-      "trời mưa"
+      "cơm chiên",
+      "kiểu thái",
+      "dứa",
+      "tomyum"
     ],
     "expected_food_ids": [
-      407,
-      408
+      45,
+      47
     ]
   },
   {
     "id": 5,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Tối muộn tan làm thời tiết se lạnh cần món gì đậm đà nướng than thơm lức ăn kèm cơm dẻo nóng",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Tìm món cơm cháy đáy nồi chiên phồng giòn rụm để chấm cùng niêu kho quẹt tóp mỡ",
     "target_bases": [
-      "Cơm Sườn Cây Nướng Mật Ong",
-      "Cơm Tấm Ba Rọi Nướng Giòn",
-      "Đùi Gà Nướng Mật Ong"
+      "Cơm Cháy Kho Quẹt Tóp Mỡ Tôm Khô",
+      "Cơm Cháy Chiên Phồng Kèm Cá Bống Kho Quẹt"
     ],
     "target_keywords": [
-      "nướng than thơm",
-      "đậm đà",
-      "cơm dẻo nóng",
-      "se lạnh"
+      "cơm cháy",
+      "kho quẹt",
+      "tóp mỡ"
     ],
     "expected_food_ids": [
-      402,
-      403,
-      406
+      103,
+      106
     ]
   },
   {
     "id": 6,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Phở bò tái nạm gầu",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "natural_context",
+    "query": "Tìm suất cơm nấu nước luộc gà có màu nghệ vàng óng đặc sản miền Trung ăn với gà ta xé phay hoặc đùi luộc",
     "target_bases": [
-      "Phở Tái Nạm Gầu",
-      "Phở Bò Tái"
+      "Cơm Gà Hội An Xé Phay Hành Tây",
+      "Cơm Gà Tam Kỳ Đùi Góc Tư Luộc"
     ],
     "target_keywords": [
-      "phở bò",
-      "tái nạm gầu",
-      "gầu"
+      "cơm gà",
+      "nghệ",
+      "gà ta",
+      "miền trung"
     ],
     "expected_food_ids": [
-      302,
-      304
+      64,
+      66
     ]
   },
   {
     "id": 7,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Mỳ tempura udon",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "partial_name",
+    "query": "cơm tấm ba rọi",
     "target_bases": [
-      "Mỳ Tempura Udon"
+      "Cơm Tấm Ba Rọi Nướng Sả Ớt",
+      "Cơm Tấm Thịt Kho Tiêu & Ba Rọi Quay",
+      "Cơm Tấm Ba Rọi Nướng Chẩm Chéo",
+      "Cơm Tấm Ba Rọi Nướng Giòn"
     ],
     "target_keywords": [
-      "mỳ tempura udon",
-      "udon",
-      "nhật"
+      "cơm tấm",
+      "ba rọi"
     ],
     "expected_food_ids": [
-      319
+      6,
+      7,
+      8,
+      403
     ]
   },
   {
     "id": 8,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Buffet lẩu bò 139k",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "partial_name",
+    "query": "cơm gà xối mỡ",
     "target_bases": [
-      "Buffet Lẩu Bò 139k",
-      "Đĩa Ba Chỉ Bò Mỹ Thêm"
+      "Cơm Đùi Gà Xối Mỡ Da Giòn Tan",
+      "Cơm Gà Xối Mỡ Sốt Mắm Me Chua Cay"
     ],
     "target_keywords": [
-      "buffet lẩu bò",
-      "ba chỉ",
-      "139k"
+      "cơm gà",
+      "xối mỡ"
     ],
     "expected_food_ids": [
-      342,
-      344
+      74,
+      78
     ]
   },
   {
     "id": 9,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Canh cải chua nấu sườn",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "partial_name",
+    "query": "cơm cà ri nhật",
     "target_bases": [
-      "Canh Cải Chua Nấu Sườn"
+      "Cơm Cà Ri Nhật Bản Thịt Heo Chiên Xù (Katsu Curry)",
+      "Cơm Cà Ri Tôm Chiên Xù Phô Mai Nhật"
     ],
     "target_keywords": [
-      "canh cải chua nấu sườn",
-      "sườn heo",
-      "cải chua"
+      "cơm cà ri",
+      "nhật bản"
     ],
     "expected_food_ids": [
-      408
+      89,
+      93
     ]
   },
   {
     "id": 10,
-    "scenario": "1. Thời tiết & Tâm trạng (Mưa, Lạnh, Ấm bụng)",
-    "query": "Bún bò Huế bắp bò chả cua",
+    "scenario": "1. Cơm Tấm, Cơm Rang & Cơm Gia Đình",
+    "query_type": "partial_name",
+    "query": "cơm nắm onigiri",
     "target_bases": [
-      "Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua"
+      "Cơm Nắm Onigiri Cá Hồi Nướng Muối",
+      "Cơm Nắm Onigiri Cá Ngừ Sốt Mayo"
     ],
     "target_keywords": [
-      "bún bò huế",
-      "bắp bò",
-      "chả cua"
+      "cơm nắm",
+      "onigiri"
     ],
     "expected_food_ids": [
-      506
+      108,
+      109
     ]
   },
   {
     "id": 11,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Tập gym vừa xong cần nạp lượng lớn protein cơ bắp từ thịt đỏ nguyên tảng không dầu mỡ xấu",
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Đang muốn ăn tô bún nước dùng đậm mùi mắm ruốc sả ớt sa tế cay nồng đặc trưng cố đô Huế",
     "target_bases": [
-      "Ribeye Steak 250g",
-      "Filet Mignon 200g",
-      "Thăn Lưng Bò Úc Nướng 200g"
-    ],
-    "target_keywords": [
-      "protein cơ bắp",
-      "thịt đỏ",
-      "tập gym",
-      "không mỡ thừa"
-    ],
-    "expected_food_ids": [
-      347,
-      348,
-      1043
-    ]
-  },
-  {
-    "id": 12,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Đang trong chế độ siết cơ giảm mỡ muốn tìm món rau trộn thanh mát nhiều chất xơ ít calo",
-    "target_bases": [
-      "Caesar Salad Classic",
-      "Salad Phô Mai Burrata",
-      "Salad Ức Gà Nướng Sốt Mè Rang"
-    ],
-    "target_keywords": [
-      "rau trộn",
-      "chất xơ",
-      "ít calo",
-      "siết cơ"
-    ],
-    "expected_food_ids": [
-      315,
-      350,
-      1017
-    ]
-  },
-  {
-    "id": 13,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Cần bổ sung nguồn chất béo tốt Omega 3 từ hải sản nướng áp chảo cho thực đơn ăn kiêng lành mạnh",
-    "target_bases": [
-      "Cá Hồi Nướng Than",
-      "Sashimi Cá Hồi"
-    ],
-    "target_keywords": [
-      "omega 3",
-      "chất béo tốt",
-      "hải sản nướng",
-      "ăn kiêng"
-    ],
-    "expected_food_ids": [
-      317,
-      349
-    ]
-  },
-  {
-    "id": 14,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Bữa phụ ăn xế nạp đạm thực vật nguyên vỏ tươi giòn bổ dưỡng không chất béo động vật",
-    "target_bases": [
-      "Đậu Nành Nhật (Edamame)"
-    ],
-    "target_keywords": [
-      "đạm thực vật",
-      "ăn xế",
-      "không chất béo",
-      "tươi giòn"
-    ],
-    "expected_food_ids": [
-      320
-    ]
-  },
-  {
-    "id": 15,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Bữa sáng giàu đạm nạc ninh kỹ loại bỏ váng mỡ cho người kiểm soát cân nặng",
-    "target_bases": [
-      "Phở Bò Chín"
-    ],
-    "target_keywords": [
-      "đạm nạc",
-      "không váng mỡ",
-      "kiểm soát cân nặng"
-    ],
-    "expected_food_ids": [
-      303
-    ]
-  },
-  {
-    "id": 16,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Ribeye steak 250g",
-    "target_bases": [
-      "Ribeye Steak 250g"
-    ],
-    "target_keywords": [
-      "ribeye steak 250g",
-      "bít tết",
-      "nướng than"
-    ],
-    "expected_food_ids": [
-      347
-    ]
-  },
-  {
-    "id": 17,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Cá hồi nướng than",
-    "target_bases": [
-      "Cá Hồi Nướng Than"
-    ],
-    "target_keywords": [
-      "cá hồi nướng than",
-      "cá hồi",
-      "phi lê"
-    ],
-    "expected_food_ids": [
-      349
-    ]
-  },
-  {
-    "id": 18,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Đậu nành Nhật Edamame",
-    "target_bases": [
-      "Đậu Nành Nhật (Edamame)"
-    ],
-    "target_keywords": [
-      "đậu nành nhật",
-      "edamame",
-      "luộc"
-    ],
-    "expected_food_ids": [
-      320
-    ]
-  },
-  {
-    "id": 19,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Salad phô mai Burrata",
-    "target_bases": [
-      "Salad Phô Mai Burrata"
-    ],
-    "target_keywords": [
-      "salad phô mai burrata",
-      "phô mai burrata",
-      "salad"
-    ],
-    "expected_food_ids": [
-      315
-    ]
-  },
-  {
-    "id": 20,
-    "scenario": "2. Dinh dưỡng, Gym & Eat Clean (Nhiều đạm, ít mỡ)",
-    "query": "Filet Mignon 200g",
-    "target_bases": [
-      "Filet Mignon 200g"
-    ],
-    "target_keywords": [
-      "filet mignon 200g",
-      "thăn nội bò",
-      "không mỡ"
-    ],
-    "expected_food_ids": [
-      348
-    ]
-  },
-  {
-    "id": 21,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Hôm nay ngày mùng một thanh tịnh muốn ăn món sợi làm từ bột gạo kèm nấm và đậu hũ hoàn toàn không thịt",
-    "target_bases": [
-      "Cao Lầu Chay Hội An"
-    ],
-    "target_keywords": [
-      "món sợi",
-      "đậu hũ",
-      "nấm",
-      "không thịt",
-      "thanh tịnh"
-    ],
-    "expected_food_ids": [
-      552
-    ]
-  },
-  {
-    "id": 22,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Tìm bữa trưa thuần chay nhiều màu sắc rau củ và các món kho đậm vị cho người ăn thực dưỡng",
-    "target_bases": [
-      "Cơm Chay Thập Cẩm Xứ Quảng",
-      "Nấm Đùi Gà Kho Tiêu Đen"
-    ],
-    "target_keywords": [
-      "thuần chay",
-      "rau củ",
-      "món kho",
-      "thực dưỡng"
-    ],
-    "expected_food_ids": [
-      553,
-      1054
-    ]
-  },
-  {
-    "id": 23,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Ngày rằm muốn tìm món nước ninh từ củ quả tự nhiên vị ngọt thanh giải nhiệt cơ thể",
-    "target_bases": [
-      "Canh Củ Sen Nấm Thanh Đạm",
-      "Canh Nấm Tuyết Hạt Sen Táo Đỏ"
-    ],
-    "target_keywords": [
-      "củ quả tự nhiên",
-      "ngọt thanh",
-      "ngày rằm",
-      "giải nhiệt"
-    ],
-    "expected_food_ids": [
-      555,
-      1057
-    ]
-  },
-  {
-    "id": 24,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Thức uống thảo dược thảo mộc tự nhiên thơm hương hoa giúp ngủ ngon và an thần",
-    "target_bases": [
-      "Trà Hoa Cúc Thảo Mộc Hội An"
-    ],
-    "target_keywords": [
-      "thảo dược",
-      "thảo mộc",
-      "hoa cúc",
-      "an thần",
-      "ngủ ngon"
-    ],
-    "expected_food_ids": [
-      556
-    ]
-  },
-  {
-    "id": 25,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Món ăn nhẹ vỏ vàng giòn rụm cuốn rau sống ăn kèm nước mắm thực vật chua ngọt ngày chay",
-    "target_bases": [
-      "Bánh Xèo Chay Giòn Rụm"
-    ],
-    "target_keywords": [
-      "vàng giòn rụm",
-      "cuốn rau sống",
-      "ngày chay",
-      "thực vật"
-    ],
-    "expected_food_ids": [
-      554
-    ]
-  },
-  {
-    "id": 26,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Cao lầu chay Hội An",
-    "target_bases": [
-      "Cao Lầu Chay Hội An"
-    ],
-    "target_keywords": [
-      "cao lầu chay hội an",
-      "cao lầu chay",
-      "hội an"
-    ],
-    "expected_food_ids": [
-      552
-    ]
-  },
-  {
-    "id": 27,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Cơm chay thập cẩm xứ Quảng",
-    "target_bases": [
-      "Cơm Chay Thập Cẩm Xứ Quảng"
-    ],
-    "target_keywords": [
-      "cơm chay thập cẩm",
-      "cơm chay",
-      "xứ quảng"
-    ],
-    "expected_food_ids": [
-      553
-    ]
-  },
-  {
-    "id": 28,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Bánh xèo chay giòn rụm",
-    "target_bases": [
-      "Bánh Xèo Chay Giòn Rụm"
-    ],
-    "target_keywords": [
-      "bánh xèo chay",
-      "giòn rụm",
-      "giá đỗ"
-    ],
-    "expected_food_ids": [
-      554
-    ]
-  },
-  {
-    "id": 29,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Canh củ sen nấm thanh đạm",
-    "target_bases": [
-      "Canh Củ Sen Nấm Thanh Đạm"
-    ],
-    "target_keywords": [
-      "canh củ sen nấm",
-      "củ sen",
-      "nấm thanh đạm"
-    ],
-    "expected_food_ids": [
-      555
-    ]
-  },
-  {
-    "id": 30,
-    "scenario": "3. Ăn chay & Thực dưỡng (Thanh tịnh, không thịt)",
-    "query": "Trà hoa cúc thảo mộc Hội An",
-    "target_bases": [
-      "Trà Hoa Cúc Thảo Mộc Hội An"
-    ],
-    "target_keywords": [
-      "trà hoa cúc thảo mộc",
-      "hoa cúc",
-      "hội an"
-    ],
-    "expected_food_ids": [
-      556
-    ]
-  },
-  {
-    "id": 31,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Cuối tháng túi tiền eo hẹp cần bữa ăn nhanh gọn bình dân ăn chắc dạ no lâu",
-    "target_bases": [
-      "Bánh Mì Thập Cẩm",
-      "Bánh Mì Gà Xé Bơ",
-      "Bánh Mì Thịt Nướng",
-      "Bánh Bao Xá Xíu Nướng"
-    ],
-    "target_keywords": [
-      "cuối tháng",
-      "tiết kiệm",
-      "bình dân",
-      "chắc dạ"
-    ],
-    "expected_food_ids": [
-      322,
-      323,
-      330,
-      1034
-    ]
-  },
-  {
-    "id": 32,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Sinh viên tìm món ăn sáng vừa rẻ vừa ngon bình dân gần trường học mang đi tiện lợi",
-    "target_bases": [
-      "Bánh Mì Thịt Nướng",
-      "Bánh Bao Kim Sa",
-      "Bánh Bao Xá Xíu Nướng",
-      "Bánh Mì Gà Xé Bơ"
-    ],
-    "target_keywords": [
-      "ăn sáng",
-      "sinh viên",
-      "giá rẻ",
-      "mang đi tiện lợi"
-    ],
-    "expected_food_ids": [
-      323,
-      330,
-      334,
-      1034
-    ]
-  },
-  {
-    "id": 33,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Muốn gọi thêm món ăn phụ giá rẻ dưới hai mươi nghìn để ăn kèm cho đỡ đói",
-    "target_bases": [
-      "Trứng Ốp La Lòng Đào",
-      "Canh Khổ Qua Dồn Thịt",
-      "Canh Cải Chua Nấu Sườn",
-      "Bánh Pie Xoài Đào Giòn Rụm"
-    ],
-    "target_keywords": [
-      "món ăn phụ",
-      "dưới hai mươi nghìn",
-      "giá rẻ",
-      "ăn kèm"
-    ],
-    "expected_food_ids": [
-      405,
-      407,
-      408,
-      455
-    ]
-  },
-  {
-    "id": 34,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Món ăn vặt thơm bùi béo ngậy giá học sinh sinh viên để nhâm nhi giờ giải lao",
-    "target_bases": [
-      "Ngô Chiên Bơ Tỏi",
-      "Bánh Bao Kim Sa",
-      "Bánh Pie Xoài Đào Giòn Rụm"
-    ],
-    "target_keywords": [
-      "ăn vặt",
-      "giá học sinh",
-      "thơm bùi",
-      "nhâm nhi"
-    ],
-    "expected_food_ids": [
-      334,
-      345,
-      455
-    ]
-  },
-  {
-    "id": 35,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Thức uống giải khát mát lạnh giá bình dân hai mươi nghìn cho bữa trưa tiết kiệm",
-    "target_bases": [
-      "Trà Hoa Cúc Thảo Mộc Hội An"
-    ],
-    "target_keywords": [
-      "thức uống giải khát",
-      "hai mươi nghìn",
-      "bình dân",
-      "tiết kiệm"
-    ],
-    "expected_food_ids": [
-      556
-    ]
-  },
-  {
-    "id": 36,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Bánh mì gà xé bơ",
-    "target_bases": [
-      "Bánh Mì Gà Xé Bơ"
-    ],
-    "target_keywords": [
-      "bánh mì gà xé",
-      "gà xé bơ",
-      "giá rẻ"
-    ],
-    "expected_food_ids": [
-      323
-    ]
-  },
-  {
-    "id": 37,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Bánh mì thịt nướng sả",
-    "target_bases": [
-      "Bánh Mì Thịt Nướng Sả",
-      "Bánh Mì Thịt Nướng"
-    ],
-    "target_keywords": [
-      "bánh mì thịt nướng",
-      "thịt nướng sả",
-      "35k"
-    ],
-    "expected_food_ids": [
-      324,
-      330
-    ]
-  },
-  {
-    "id": 38,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Bánh bao xá xíu nướng",
-    "target_bases": [
-      "Bánh Bao Xá Xíu Nướng"
-    ],
-    "target_keywords": [
-      "bánh bao xá xíu",
-      "bánh bao",
-      "xá xíu nướng"
-    ],
-    "expected_food_ids": [
-      1034
-    ]
-  },
-  {
-    "id": 39,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Ngô chiên bơ tỏi",
-    "target_bases": [
-      "Ngô Chiên Bơ Tỏi"
-    ],
-    "target_keywords": [
-      "ngô chiên bơ tỏi",
-      "ngô chiên",
-      "35k"
-    ],
-    "expected_food_ids": [
-      345
-    ]
-  },
-  {
-    "id": 40,
-    "scenario": "4. Ngân sách & Giá rẻ (Sinh viên, tiết kiệm)",
-    "query": "Trứng ốp la lòng đào",
-    "target_bases": [
-      "Trứng Ốp La Lòng Đào"
-    ],
-    "target_keywords": [
-      "trứng ốp la",
-      "lòng đào",
-      "10k"
-    ],
-    "expected_food_ids": [
-      405
-    ]
-  },
-  {
-    "id": 41,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Sáng sớm vội đi làm muốn tìm đồ ăn cầm tay nhỏ gọn dễ xách lên văn phòng ăn trước giờ họp",
-    "target_bases": [
-      "Bánh Mì Thập Cẩm",
-      "Bánh Mì Gà Xé Bơ",
-      "Bánh Bao Xá Xíu Nướng",
-      "Bánh Croissant Nướng Bơ Pháp"
-    ],
-    "target_keywords": [
-      "cầm tay nhỏ gọn",
-      "vội đi làm",
-      "văn phòng",
-      "ăn sáng"
-    ],
-    "expected_food_ids": [
-      322,
-      323,
-      1034,
-      505
-    ]
-  },
-  {
-    "id": 42,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bữa sáng truyền thống Hà Nội nước dùng trong thơm mùi quế hồi cho ngày mới tràn đầy năng lượng",
-    "target_bases": [
-      "Phở Bò Tái",
-      "Phở Bò Chín",
-      "Phở Tái Nạm Gầu"
-    ],
-    "target_keywords": [
-      "truyền thống hà nội",
-      "quế hồi",
-      "nước dùng trong",
-      "ngày mới"
-    ],
-    "expected_food_ids": [
-      302,
-      303,
-      304
-    ]
-  },
-  {
-    "id": 43,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Món điểm tâm nhân trứng muối thơm lừng béo ngậy ăn xốp mềm ấm bụng lúc 7 giờ sáng",
-    "target_bases": [
-      "Bánh Bao Kim Sa"
-    ],
-    "target_keywords": [
-      "trứng muối",
-      "điểm tâm",
-      "xốp mềm",
-      "ấm bụng"
-    ],
-    "expected_food_ids": [
-      334
-    ]
-  },
-  {
-    "id": 44,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Món bánh nướng vỏ ngàn lớp giòn rụm thơm bơ hảo hạng phong cách châu Âu cho bữa sáng thư thả",
-    "target_bases": [
-      "Bánh Croissant Nướng Bơ Pháp"
-    ],
-    "target_keywords": [
-      "ngàn lớp",
-      "thơm bơ",
-      "châu âu",
-      "bữa sáng"
-    ],
-    "expected_food_ids": [
-      505
-    ]
-  },
-  {
-    "id": 45,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Món kẹp nhân thập cẩm thịt chả pate giòn rụm vỏ nướng đặc trưng đường phố Việt Nam",
-    "target_bases": [
-      "Bánh Mì Thập Cẩm",
-      "Bánh Mì Thịt Nướng Sả"
-    ],
-    "target_keywords": [
-      "kẹp nhân thập cẩm",
-      "pate",
-      "giòn rụm",
-      "đường phố"
-    ],
-    "expected_food_ids": [
-      322,
-      324
-    ]
-  },
-  {
-    "id": 46,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Phở bò chín",
-    "target_bases": [
-      "Phở Bò Chín",
-      "Phở Bò Tái"
-    ],
-    "target_keywords": [
-      "phở bò chín",
-      "phở bò",
-      "bữa sáng"
-    ],
-    "expected_food_ids": [
-      302,
-      303
-    ]
-  },
-  {
-    "id": 47,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bánh mì thập cẩm",
-    "target_bases": [
-      "Bánh Mì Thập Cẩm"
-    ],
-    "target_keywords": [
-      "bánh mì thập cẩm",
-      "pate chả lụa",
-      "bánh mì"
-    ],
-    "expected_food_ids": [
-      322
-    ]
-  },
-  {
-    "id": 48,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bánh bao kim sa",
-    "target_bases": [
-      "Bánh Bao Kim Sa"
-    ],
-    "target_keywords": [
-      "bánh bao kim sa",
-      "trứng muối",
-      "bánh bao"
-    ],
-    "expected_food_ids": [
-      334
-    ]
-  },
-  {
-    "id": 49,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bánh croissant nướng bơ Pháp",
-    "target_bases": [
-      "Bánh Croissant Nướng Bơ Pháp"
-    ],
-    "target_keywords": [
-      "bánh croissant",
-      "nướng bơ pháp",
-      "ngàn lớp"
-    ],
-    "expected_food_ids": [
-      505
-    ]
-  },
-  {
-    "id": 50,
-    "scenario": "5. Điểm tâm & Bữa sáng (Nhanh gọn, tỉnh táo)",
-    "query": "Bánh bao xá xíu nướng",
-    "target_bases": [
-      "Bánh Bao Xá Xíu Nướng"
-    ],
-    "target_keywords": [
-      "bánh bao xá xíu",
-      "nhân thịt",
-      "xá xíu nướng"
-    ],
-    "expected_food_ids": [
-      1034
-    ]
-  },
-  {
-    "id": 51,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Cuối tuần liên hoan phòng 6 người muốn đặt set ăn ngập tràn thịt nhúng ăn không giới hạn ngồi lai rai",
-    "target_bases": [
-      "Buffet Lẩu Bò 139k",
-      "Buffet Lẩu Hải Sản 199k",
-      "Đĩa Ba Chỉ Bò Mỹ Thêm"
-    ],
-    "target_keywords": [
-      "set ăn ngập tràn thịt",
-      "liên hoan",
-      "lai rai",
-      "đông người"
-    ],
-    "expected_food_ids": [
-      342,
-      343,
-      344
-    ]
-  },
-  {
-    "id": 52,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Tụ tập bạn bè xem bóng đá cần món ăn nhanh giòn rụm vỏ chiên thơm cay kèm nước ngọt ăn bốc tay",
-    "target_bases": [
-      "Combo Gà Giòn Cay",
-      "Ngô Chiên Bơ Tỏi"
-    ],
-    "target_keywords": [
-      "xem bóng đá",
-      "vỏ chiên",
-      "thơm cay",
-      "tụ tập"
-    ],
-    "expected_food_ids": [
-      337,
-      345
-    ]
-  },
-  {
-    "id": 53,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Bữa tiệc sinh nhật kiểu Âu cần món bánh tròn nướng củi size lớn phủ nhiều phô mai tươi và thịt nguội chia miếng",
-    "target_bases": [
-      "Pizza Burrata Parma Ham"
-    ],
-    "target_keywords": [
-      "bánh tròn nướng củi",
-      "phủ phô mai",
-      "tiệc sinh nhật",
-      "chia miếng"
-    ],
-    "expected_food_ids": [
-      313
-    ]
-  },
-  {
-    "id": 54,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Họp mặt gia đình thèm đĩa món cuốn giòn tan nhân thịt hải sản ngọt thơm chấm nước mắm chua ngọt",
-    "target_bases": [
-      "Nem Cua Bể"
-    ],
-    "target_keywords": [
-      "cuốn giòn tan",
-      "họp mặt gia đình",
-      "chấm mắm chua ngọt"
-    ],
-    "expected_food_ids": [
-      309
-    ]
-  },
-  {
-    "id": 55,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Tiệc liên hoan công ty muốn ăn hải sản tươi nhúng nước súp chua cay sôi sục đầy ắp tôm mực",
-    "target_bases": [
-      "Buffet Lẩu Hải Sản 199k"
-    ],
-    "target_keywords": [
-      "hải sản tươi",
-      "súp chua cay",
-      "liên hoan công ty",
-      "tôm mực"
-    ],
-    "expected_food_ids": [
-      343
-    ]
-  },
-  {
-    "id": 56,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Buffet lẩu bò 139k",
-    "target_bases": [
-      "Buffet Lẩu Bò 139k",
-      "Đĩa Ba Chỉ Bò Mỹ Thêm"
-    ],
-    "target_keywords": [
-      "buffet lẩu bò",
-      "139k",
-      "ba chỉ bò mỹ"
-    ],
-    "expected_food_ids": [
-      342,
-      344
-    ]
-  },
-  {
-    "id": 57,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Buffet lẩu hải sản 199k",
-    "target_bases": [
-      "Buffet Lẩu Hải Sản 199k"
-    ],
-    "target_keywords": [
-      "buffet lẩu hải sản",
-      "199k",
-      "tôm mực"
-    ],
-    "expected_food_ids": [
-      343
-    ]
-  },
-  {
-    "id": 58,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Pizza Burrata Parma Ham",
-    "target_bases": [
-      "Pizza Burrata Parma Ham"
-    ],
-    "target_keywords": [
-      "pizza burrata",
-      "parma ham",
-      "pizza"
-    ],
-    "expected_food_ids": [
-      313
-    ]
-  },
-  {
-    "id": 59,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Combo gà giòn cay",
-    "target_bases": [
-      "Combo Gà Giòn Cay"
-    ],
-    "target_keywords": [
-      "combo gà giòn cay",
-      "gà giòn cay",
-      "khoai tây chiên"
-    ],
-    "expected_food_ids": [
-      337
-    ]
-  },
-  {
-    "id": 60,
-    "scenario": "6. Ăn nhóm, Tụ tập & Tiệc tùng (Đông người, vui vẻ)",
-    "query": "Nem cua bể",
-    "target_bases": [
-      "Nem Cua Bể"
-    ],
-    "target_keywords": [
-      "nem cua bể",
-      "nem cua",
-      "rán giòn"
-    ],
-    "expected_food_ids": [
-      309
-    ]
-  },
-  {
-    "id": 61,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Trưa hè oi bức 40 độ cần đồ uống mát lạnh hương trái cây chua ngọt thơm mùi thảo mộc giải khát tức thì",
-    "target_bases": [
-      "Trà Đào Cam Sả Trứ Danh",
-      "Trà Sen Vàng",
-      "Trà Nhài Đào Dầm Sả Mát Lạnh"
-    ],
-    "target_keywords": [
-      "trưa hè oi bức",
-      "mát lạnh",
-      "chua ngọt",
-      "giải khát tức thì"
-    ],
-    "expected_food_ids": [
-      456,
-      328,
-      1049
-    ]
-  },
-  {
-    "id": 62,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Đi đường nắng gắt khát khô cổ thèm ly nước ngọt lịm ép từ cây mía tươi thêm chút vị quất chua dịu",
-    "target_bases": [
-      "Nước Mía Tươi Tắc"
-    ],
-    "target_keywords": [
-      "khát khô cổ",
-      "ép từ cây mía",
-      "chua dịu",
-      "nắng gắt"
-    ],
-    "expected_food_ids": [
-      410
-    ]
-  },
-  {
-    "id": 63,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Buổi chiều buồn ngủ cần ly đồ uống béo ngậy ngọt ngào kèm topping dai giòn sần sật để nạp đường làm việc",
-    "target_bases": [
-      "Trà Sữa Mắc Ca Trân Châu Trắng",
-      "Trà Ô Long Sữa Kem Trứng Dừa Nướng"
-    ],
-    "target_keywords": [
-      "béo ngậy",
-      "topping dai giòn",
-      "nạp đường",
-      "buồn ngủ"
-    ],
-    "expected_food_ids": [
-      458,
-      1048
-    ]
-  },
-  {
-    "id": 64,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Thức uống đặc trưng phố cổ Hà Nội ngâm quả chua mặn ngọt mát lạnh xua tan cái nóng",
-    "target_bases": [
-      "Nước Sấu Đá"
-    ],
-    "target_keywords": [
-      "phố cổ hà nội",
-      "ngâm quả chua mặn",
-      "xua tan cái nóng"
-    ],
-    "expected_food_ids": [
-      326
-    ]
-  },
-  {
-    "id": 65,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Đồ uống thanh lọc thảo mộc thanh tao dịu nhẹ giúp mát gan giải độc cơ thể sau bữa ăn dầu mỡ",
-    "target_bases": [
-      "Trà Hoa Cúc Thảo Mộc Hội An",
-      "Trà Cung Đình Huế Mát Lạnh",
-      "Trà Hoa Đậu Biếc Hạt Chia"
-    ],
-    "target_keywords": [
-      "thảo mộc thanh tao",
-      "mát gan giải độc",
-      "thanh lọc"
-    ],
-    "expected_food_ids": [
-      509,
-      556,
-      1058
-    ]
-  },
-  {
-    "id": 66,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Trà đào cam sả trứ danh",
-    "target_bases": [
-      "Trà Đào Cam Sả Trứ Danh"
-    ],
-    "target_keywords": [
-      "trà đào cam sả",
-      "cam sả",
-      "đào"
-    ],
-    "expected_food_ids": [
-      456
-    ]
-  },
-  {
-    "id": 67,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Nước mía tươi tắc",
-    "target_bases": [
-      "Nước Mía Tươi Tắc"
-    ],
-    "target_keywords": [
-      "nước mía tươi tắc",
-      "nước mía",
-      "tắc"
-    ],
-    "expected_food_ids": [
-      410
-    ]
-  },
-  {
-    "id": 68,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Trà sữa mắc ca trân châu trắng",
-    "target_bases": [
-      "Trà Sữa Mắc Ca Trân Châu Trắng"
-    ],
-    "target_keywords": [
-      "trà sữa mắc ca",
-      "trân châu trắng",
-      "trà sữa"
-    ],
-    "expected_food_ids": [
-      458
-    ]
-  },
-  {
-    "id": 69,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Nước sấu đá",
-    "target_bases": [
-      "Nước Sấu Đá"
-    ],
-    "target_keywords": [
-      "nước sấu đá",
-      "nước sấu",
-      "hà nội"
-    ],
-    "expected_food_ids": [
-      326
-    ]
-  },
-  {
-    "id": 70,
-    "scenario": "7. Đồ uống, Trà & Giải nhiệt (Thanh mát, sảng khoái)",
-    "query": "Trà sen vàng",
-    "target_bases": [
-      "Trà Sen Vàng"
-    ],
-    "target_keywords": [
-      "trà sen vàng",
-      "sen vàng",
-      "hạt sen"
-    ],
-    "expected_food_ids": [
-      328
-    ]
-  },
-  {
-    "id": 71,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Đang nhạt miệng cần tìm món nước có nước dùng đỏ au sa tế thơm lừng mùi mắm ruốc cay xé lưỡi kích thích vị giác",
-    "target_bases": [
+      "Bún Bò Huế Chả Bò Huyết Mềm",
+      "Bún Bò Huế Tái Bắp Hoa Thố Đá",
       "Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua",
       "Bún Bò Nạm Giò Heo",
       "Bún Bò Gân Bò Giòn Cay"
     ],
     "target_keywords": [
-      "nước dùng đỏ au",
-      "sa tế",
+      "bún bò huế",
       "mắm ruốc",
-      "cay xé lưỡi"
+      "sa tế",
+      "sả ớt"
     ],
     "expected_food_ids": [
+      118,
+      119,
       506,
       507,
       1051
     ]
   },
   {
-    "id": 72,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Thèm món chiên giòn rụm tẩm ướp bột ớt cay nồng xé họng ăn cùng tương ớt cay cay",
+    "id": 12,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Thèm một mẹt bún lá kiểu Hà Nội chấm mắm tôm đánh bông ăn kèm đậu mơ rán nóng, thịt luộc, chả cốm hoặc dồi sụn",
     "target_bases": [
-      "Combo Gà Giòn Cay"
+      "Bún Đậu Mắm Tôm Đầy Đủ Thập Cẩm",
+      "Bún Đậu Thịt Chân Giò Chả Cốm",
+      "Bún Đậu Nem Chua Rán Dồi Sụn Nướng",
+      "Bún Đậu Mẹt Lớn Chả Cua & Lòng Dồi"
     ],
     "target_keywords": [
-      "chiên giòn rụm",
-      "bột ớt cay nồng",
-      "tương ớt"
+      "bún đậu",
+      "mắm tôm",
+      "đậu mơ",
+      "chả cốm"
     ],
     "expected_food_ids": [
-      337
+      149,
+      150,
+      151,
+      152
+    ]
+  },
+  {
+    "id": 13,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Trời nắng muốn tìm món bún ốc chấm bát nước nguội thanh mát vị giấm bỗng đặc sản Tây Hồ",
+    "target_bases": [
+      "Bún Ốc Nguội Tây Hồ Truyền Thống"
+    ],
+    "target_keywords": [
+      "bún ốc nguội",
+      "tây hồ",
+      "giấm bỗng"
+    ],
+    "expected_food_ids": [
+      205
+    ]
+  },
+  {
+    "id": 14,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Muốn ăn bún nước đậm vị mắm cá linh hoặc mắm bò hóc nấu sả kèm bông súng, heo quay đặc sản miền Tây",
+    "target_bases": [
+      "Bún Mắm Miền Tây Tôm Mực Heo Quay",
+      "Bún Nước Lèo Sóc Trăng Cá Lóc Quay",
+      "Bún Mắm Cá Linh Bông Súng Điên Điển",
+      "Bún Mắm Hải Sản Chả Cá Thác Lác",
+      "Bún Nước Lèo Trà Vinh Đầu Cá Lóc"
+    ],
+    "target_keywords": [
+      "bún mắm",
+      "bún nước lèo",
+      "miền tây",
+      "mắm cá linh"
+    ],
+    "expected_food_ids": [
+      135,
+      136,
+      137,
+      138,
+      139
+    ]
+  },
+  {
+    "id": 15,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Tìm món bún nước thanh tao đất Hà Nội nấu nước dùng tôm khô mực khô kèm trứng tráng thái chỉ, giò lụa và gà xé",
+    "target_bases": [
+      "Bún Thang Hà Nội Đầy Đủ 20 Vị",
+      "Bún Thang Gà Ta Trứng Muối Cà Cuống",
+      "Bún Thang Nhỏ Gọn Sáng Nhẹ Nhàng"
+    ],
+    "target_keywords": [
+      "bún thang",
+      "hà nội",
+      "trứng tráng",
+      "giò lụa"
+    ],
+    "expected_food_ids": [
+      140,
+      142,
+      144
+    ]
+  },
+  {
+    "id": 16,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "natural_context",
+    "query": "Thèm món sợi bún xào nghệ tươi vàng óng đậm vị miền Trung tốt cho dạ dày",
+    "target_bases": [
+      "Bún Xào Nghệ Lòng Heo Chuẩn Vị Huế",
+      "Bún Xào Nghệ Lòng Gà Trứng Non",
+      "Bún Xào Nghệ Ba Chỉ & Cải Chua",
+      "Bún Xào Nghệ Bò Mềm Rau Cần",
+      "Bún Xào Nghệ Hến Xúc Bánh Tráng"
+    ],
+    "target_keywords": [
+      "bún xào nghệ",
+      "nghệ tươi",
+      "miền trung"
+    ],
+    "expected_food_ids": [
+      189,
+      190,
+      191,
+      192,
+      193
+    ]
+  },
+  {
+    "id": 17,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "partial_name",
+    "query": "bún bò nam bộ",
+    "target_bases": [
+      "Bún Bò Nam Bộ Truyền Thống",
+      "Bún Bò Nam Bộ Trộn Chả Giò Rán",
+      "Bún Bò Nam Bộ Ba Chỉ Mỹ Nướng Sả",
+      "Bún Bò Nam Bộ Không Hành Phi Ít Dầu",
+      "Bún Bò Nam Bộ Đặc Biệt Bò Xào & Nem Nướng"
+    ],
+    "target_keywords": [
+      "bún bò nam bộ"
+    ],
+    "expected_food_ids": [
+      164,
+      165,
+      166,
+      167,
+      168
+    ]
+  },
+  {
+    "id": 18,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "partial_name",
+    "query": "bún quậy",
+    "target_bases": [
+      "Bún Quậy Phú Quốc Tôm Mực Quết Tươi",
+      "Bún Quậy Đặc Biệt Bò Chần & Chả Tôm"
+    ],
+    "target_keywords": [
+      "bún quậy",
+      "phú quốc"
+    ],
+    "expected_food_ids": [
+      199,
+      201
+    ]
+  },
+  {
+    "id": 19,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "partial_name",
+    "query": "bún chả hà nội",
+    "target_bases": [
+      "Bún Chả Hà Nội Chả Miếng Chả Viên Than Hoa",
+      "Bún Chả Quạt Kẹp Tre & Nem Cua Bể",
+      "Bún Chả Lá Lốt Nướng Mỡ Chài",
+      "Bún Chả Phố Cổ Đầy Đủ 2 Người"
+    ],
+    "target_keywords": [
+      "bún chả",
+      "hà nội"
+    ],
+    "expected_food_ids": [
+      145,
+      146,
+      147,
+      148
+    ]
+  },
+  {
+    "id": 20,
+    "scenario": "2. Bún Nước, Bún Chấm & Bún Trộn",
+    "query_type": "partial_name",
+    "query": "bún riêu cua",
+    "target_bases": [
+      "Bún Riêu Cua Đồng Giò Tai Tóp Mỡ",
+      "Bún Riêu Cua Bắp Bò Chần Tái",
+      "Bún Riêu Ốc Mít Giòn Sần Sật",
+      "Bún Riêu Chả Cá Đậu Rán Miền Nam",
+      "Bún Riêu Cua Đặc Biệt Thập Cẩm"
+    ],
+    "target_keywords": [
+      "bún riêu",
+      "cua đồng"
+    ],
+    "expected_food_ids": [
+      120,
+      121,
+      122,
+      123,
+      124
+    ]
+  },
+  {
+    "id": 21,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Muốn ăn món phở khô hai tô riêng một bát trộn khô đậm vị và một bát nước súp nóng đặc sản Gia Lai",
+    "target_bases": [
+      "Phở Khô Gia Lai Hai Tô Thịt Bò Tái",
+      "Phở Khô Gia Lai Gà Xé & Thịt Bằm",
+      "Phở Khô Gia Lai Thập Cẩm Bò Viên",
+      "Phở Khô Đùi Gà Nướng Tương Đen",
+      "Phở Khô Sa Tế Bò Sợi Dẹt"
+    ],
+    "target_keywords": [
+      "phở khô",
+      "hai tô",
+      "gia lai"
+    ],
+    "expected_food_ids": [
+      246,
+      247,
+      248,
+      249,
+      250
+    ]
+  },
+  {
+    "id": 22,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Thèm món bánh phở cắt vuông chiên phồng giòn xốp chấm sốt thịt bò xào cải ngọt đặc sản Ngũ Xã",
+    "target_bases": [
+      "Phở Chiên Phồng Bò Xào Cải Ngọt Ngũ Xã"
+    ],
+    "target_keywords": [
+      "phở chiên phồng",
+      "bò xào cải ngọt",
+      "ngũ xã"
+    ],
+    "expected_food_ids": [
+      266
+    ]
+  },
+  {
+    "id": 23,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Trời se lạnh thèm bát phở bò hầm rượu vang đỏ sánh đậm thơm mùi quế hồi",
+    "target_bases": [
+      "Phở Bò Sốt Vang Rượu Đỏ Thảo Mộc"
+    ],
+    "target_keywords": [
+      "phở bò",
+      "sốt vang",
+      "rượu vang đỏ"
+    ],
+    "expected_food_ids": [
+      217
+    ]
+  },
+  {
+    "id": 24,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Muốn ăn tô phở nước thịt vịt quay da nâu cánh gián thơm lá mắc mật đặc sản Lạng Sơn",
+    "target_bases": [
+      "Phở Vịt Quay Lạng Sơn Lá Mắc Mật"
+    ],
+    "target_keywords": [
+      "phở vịt",
+      "mắc mật",
+      "lạng sơn"
+    ],
+    "expected_food_ids": [
+      236
+    ]
+  },
+  {
+    "id": 25,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Tìm món phở bò cao cấp dùng thịt bò Wagyu hoặc Kobe thượng hạng hay phục vụ trong thố đá giữ sôi tại bàn",
+    "target_bases": [
+      "Phở Bò Thố Đá Nóng Bắp Hoa & Tái",
+      "Phở Bò Wagyu Nhật Bản Cắt Lát Mỏng",
+      "Phở Bò Kobe Nhúng Thố Đá Trứng Chần"
+    ],
+    "target_keywords": [
+      "phở bò",
+      "thố đá",
+      "wagyu",
+      "kobe"
+    ],
+    "expected_food_ids": [
+      226,
+      227,
+      228
+    ]
+  },
+  {
+    "id": 26,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "natural_context",
+    "query": "Trưa nóng muốn ăn món bánh phở lá trắng mịn cuốn nhân thịt và rau sống thanh mát chấm mắm kiểu Hà Nội",
+    "target_bases": [
+      "Phở Cuốn Thịt Bò Xào Ngũ Sắc Hà Nội",
+      "Phở Cuốn Tôm Thịt Trứng Chiên",
+      "Phở Cuốn Chả Lụa Giò Tai Mắm Nêm",
+      "Phở Cuốn Gà Nướng Sả & Xoài Xanh",
+      "Phở Cuốn Lá Lốt Bò Nướng Mỡ Chài"
+    ],
+    "target_keywords": [
+      "phở cuốn",
+      "bánh phở",
+      "cuốn rau sống"
+    ],
+    "expected_food_ids": [
+      251,
+      252,
+      253,
+      254,
+      255
+    ]
+  },
+  {
+    "id": 27,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "partial_name",
+    "query": "phở tái lăn",
+    "target_bases": [
+      "Phở Bò Tái Lăn Xào Tỏi Thơm",
+      "Phở Trộn Bò Tái Lăn Tỏi Phi"
+    ],
+    "target_keywords": [
+      "phở",
+      "tái lăn"
+    ],
+    "expected_food_ids": [
+      216,
+      242
+    ]
+  },
+  {
+    "id": 28,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "partial_name",
+    "query": "phở xào giòn",
+    "target_bases": [
+      "Phở Xào Giòn Thịt Bò Sốt Sệt",
+      "Phở Xào Giòn Hải Sản Tôm Cua Mực",
+      "Phở Xào Giòn Tim Cật & Bông Cải",
+      "Phở Xào Giòn Thập Cẩm Gà Nấm",
+      "Phở Xào Giòn Ba Chỉ Heo Cải Chua"
+    ],
+    "target_keywords": [
+      "phở xào giòn"
+    ],
+    "expected_food_ids": [
+      261,
+      262,
+      263,
+      264,
+      265
+    ]
+  },
+  {
+    "id": 29,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "partial_name",
+    "query": "phở chua lạng sơn",
+    "target_bases": [
+      "Phở Chua Lạng Sơn Khoai Môn & Lạp Xưởng"
+    ],
+    "target_keywords": [
+      "phở chua",
+      "lạng sơn"
+    ],
+    "expected_food_ids": [
+      245
+    ]
+  },
+  {
+    "id": 30,
+    "scenario": "3. Phở Nước, Phở Trộn, Phở Cuốn & Phở Chiên",
+    "query_type": "partial_name",
+    "query": "phở bò viên",
+    "target_bases": [
+      "Phở Bò Viên Gân Sài Gòn",
+      "Phở Bò Tái Bò Viên Khổng Lồ",
+      "Phở Bò Thập Cẩm Tái Chín Nạm Gân Sách Viên",
+      "Phở Bò Viên Trứng Chần Rau Giá",
+      "Phở Khô Gia Lai Thập Cẩm Bò Viên"
+    ],
+    "target_keywords": [
+      "phở",
+      "bò viên"
+    ],
+    "expected_food_ids": [
+      221,
+      223,
+      224,
+      225,
+      248
+    ]
+  },
+  {
+    "id": 31,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Thèm tô mì sợi nghệ vàng đặc sản xứ Quảng kho củ nén ăn với thịt ếch đồng hoặc cá lóc đồng",
+    "target_bases": [
+      "Mì Quảng Ếch Đồng Kho Nghệ Sả Ớt",
+      "Mì Quảng Cá Lóc Đồng Nướng Nghệ"
+    ],
+    "target_keywords": [
+      "mì quảng",
+      "ếch đồng",
+      "cá lóc",
+      "củ nén"
+    ],
+    "expected_food_ids": [
+      273,
+      274
+    ]
+  },
+  {
+    "id": 32,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Muốn ăn bát mì Nhật nước dùng xương heo hầm lâu trắng đục béo ngậy kèm thịt chashu và trứng lòng đào",
+    "target_bases": [
+      "Ramen Tonkotsu Xương Heo Hầm Trứng Lòng Đào"
+    ],
+    "target_keywords": [
+      "ramen",
+      "tonkotsu",
+      "xương heo",
+      "chashu"
+    ],
+    "expected_food_ids": [
+      296
+    ]
+  },
+  {
+    "id": 33,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Trưa hè nóng bức muốn ăn sợi mì kiều mạch ướp lạnh thanh mát của Nhật hoặc mì lạnh đá bào Hàn Quốc",
+    "target_bases": [
+      "Mì Soba Lạnh Chấm Tương Mù Tạt (Zaru Soba)",
+      "Mì Lạnh Nước Đá Bào Hàn Quốc (Mul Naengmyeon)",
+      "Mì Lạnh Trộn Sốt Cay Ngọt (Bibim Naengmyeon)"
+    ],
+    "target_keywords": [
+      "mì lạnh",
+      "soba",
+      "naengmyeon",
+      "kiều mạch"
+    ],
+    "expected_food_ids": [
+      305,
+      329,
+      332
+    ]
+  },
+  {
+    "id": 34,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Thèm món mì Ý đút lò nướng vàng ngập phô mai như các lớp lá mì thịt bò bằm hoặc nui ống khuỷu kéo sợi",
+    "target_bases": [
+      "Lasagna Bò Bằm Đút Lò Phô Mai 3 Lớp",
+      "Mac & Cheese Nui Ống Phô Mai Thịt Xông Khói",
+      "Mì Ý Đút Lò Hải Sản Sốt Kem Phô Mai",
+      "Mac & Cheese Bốn Loại Phô Mai Đút Lò",
+      "Mì Ý Bò Bằm Phủ Phô Mai Nướng Lò"
+    ],
+    "target_keywords": [
+      "mì ý đút lò",
+      "lasagna",
+      "mac and cheese",
+      "phô mai"
+    ],
+    "expected_food_ids": [
+      364,
+      365,
+      366,
+      367,
+      368
+    ]
+  },
+  {
+    "id": 35,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Đêm khuya muốn ăn cháo trắng thơm lá dứa ăn kèm thố đất thịt ếch kho tiêu xì dầu cay nồng kiểu Singapore",
+    "target_bases": [
+      "Cháo Ếch Singapore Kho Tiêu Xì Dầu Thố Đất"
+    ],
+    "target_keywords": [
+      "cháo ếch",
+      "singapore",
+      "thố đất"
+    ],
+    "expected_food_ids": [
+      411
+    ]
+  },
+  {
+    "id": 36,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "natural_context",
+    "query": "Muốn tìm món mì nước kiểu Hoa có thịt vịt hoặc gà ác hầm thuốc Bắc cùng táo đỏ kỷ tử bồi bổ sức khỏe",
+    "target_bases": [
+      "Mì Vịt Tiềm Đùi Góc Tư Thuốc Bắc",
+      "Mì Gà Ác Tiềm Ngải Cứu Hạt Sen"
+    ],
+    "target_keywords": [
+      "mì vịt tiềm",
+      "mì gà ác",
+      "thuốc bắc"
+    ],
+    "expected_food_ids": [
+      286,
+      288
+    ]
+  },
+  {
+    "id": 37,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "partial_name",
+    "query": "bánh canh cua",
+    "target_bases": [
+      "Bánh Canh Cua Hoàng Đế Đặc Biệt Giò Heo",
+      "Bánh Canh Cua Chả Cá Trứng Cút Bình Dân",
+      "Bánh Canh Cua Sườn Sụn Bột Lọc Dai"
+    ],
+    "target_keywords": [
+      "bánh canh cua"
+    ],
+    "expected_food_ids": [
+      379,
+      381,
+      383
+    ]
+  },
+  {
+    "id": 38,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "partial_name",
+    "query": "mì cay 7 cấp độ",
+    "target_bases": [
+      "Mì Cay Hải Sản 7 Cấp Độ Hàn Quốc",
+      "Mì Cay Bò Mỹ Ba Chỉ & Xúc Xích Phô Mai",
+      "Mì Cay Thập Cẩm Bạch Tuộc & Chả Cá Hàn",
+      "Mì Cay Đùi Gà Chiên Giòn Phô Mai",
+      "Mì Cay Sườn Sụn Bò & Nấm Kim Châm"
+    ],
+    "target_keywords": [
+      "mì cay",
+      "7 cấp độ"
+    ],
+    "expected_food_ids": [
+      308,
+      310,
+      311,
+      312,
+      318
+    ]
+  },
+  {
+    "id": 39,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "partial_name",
+    "query": "miến lươn",
+    "target_bases": [
+      "Miến Lươn Nước Nghệ An Lươn Giòn",
+      "Miến Lươn Nước Lươn Mềm Xào Nghệ",
+      "Miến Lươn Trộn Giòn Rau Răm Lạc Rang"
+    ],
+    "target_keywords": [
+      "miến lươn"
+    ],
+    "expected_food_ids": [
+      389,
+      393,
+      395
+    ]
+  },
+  {
+    "id": 40,
+    "scenario": "4. Mì, Miến, Hủ Tiếu, Bánh Canh & Cháo",
+    "query_type": "partial_name",
+    "query": "mì tương đen",
+    "target_bases": [
+      "Mì Tương Đen Hàn Quốc Jajangmyeon Thịt Bằm",
+      "Mì Tương Đen Hải Sản Tôm Mực Giòn",
+      "Mì Tương Đen Trứng Ốp La & Củ Cải Muối Vàng"
+    ],
+    "target_keywords": [
+      "mì tương đen",
+      "jajangmyeon"
+    ],
+    "expected_food_ids": [
+      325,
+      327,
+      333
+    ]
+  },
+  {
+    "id": 41,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Sáng se lạnh muốn ăn món bánh mì chấm trên chảo gang nóng xèo xèo có pate, bò né hoặc xíu mại chén",
+    "target_bases": [
+      "Bánh Mì Chảo Đầy Đủ Pate Trứng Xúc Xích",
+      "Bánh Mì Bò Né Chảo Gang Phô Mai",
+      "Bánh Mì Chảo Sốt Vang Khoai Tây Hầm",
+      "Bánh Mì Chảo Xíu Mại Chén Đà Lạt",
+      "Bánh Mì Chảo Bò Bằm Trứng Sốt Cà Phô Mai"
+    ],
+    "target_keywords": [
+      "bánh mì chảo",
+      "chảo gang",
+      "bò né",
+      "xíu mại"
+    ],
+    "expected_food_ids": [
+      427,
+      428,
+      429,
+      430,
+      431
+    ]
+  },
+  {
+    "id": 42,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Thèm đĩa bánh cuốn tráng nóng mỏng tang kiểu Hà Nội ăn kèm chả quế, chả cốm hoặc chả mực Hạ Long",
+    "target_bases": [
+      "Bánh Cuốn Nóng Thanh Trì Chả Quế",
+      "Bánh Cuốn Nhân Thịt Mộc Nhĩ Chả Lụa",
+      "Bánh Cuốn Trứng Gà Lòng Đào & Chả Cốm",
+      "Bánh Cuốn Chả Mực Giã Tay Hạ Long",
+      "Bánh Cuốn Nhân Tôm Tươi Ruốc Tôm"
+    ],
+    "target_keywords": [
+      "bánh cuốn nóng",
+      "chả quế",
+      "chả cốm",
+      "chả mực"
+    ],
+    "expected_food_ids": [
+      461,
+      462,
+      463,
+      464,
+      465
+    ]
+  },
+  {
+    "id": 43,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Muốn đặt xửng điểm tâm dimsum kiểu Hoa hấp nóng buổi sáng như há cảo tôm, xíu mại, chân gà tàu xì hay tiểu long bao",
+    "target_bases": [
+      "Há Cảo Tôm Tươi Vỏ Trong 4 Viên",
+      "Xíu Mại Tôm Thịt Trứng Cua Hấp",
+      "Chân Gà Hấp Tàu Xì Đậu Đen Mềm Rục",
+      "Bánh Cuốn Tôm Tươi Sốt Xì Dầu Hồng Kông",
+      "Tiểu Long Bao Nhân Thịt Nước Súp Đậm Đà"
+    ],
+    "target_keywords": [
+      "dimsum",
+      "há cảo",
+      "xíu mại",
+      "tiểu long bao"
+    ],
+    "expected_food_ids": [
+      471,
+      472,
+      473,
+      474,
+      475
+    ]
+  },
+  {
+    "id": 44,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Tìm món bánh mì que nhỏ giòn tan đặc sản Hải Phòng nhân pate chấm tương ớt chí chương hoặc kẹp chà bông bơ tỏi",
+    "target_bases": [
+      "Bánh Mì Que Hải Phòng Pate Chí Chương (5 Cây)",
+      "Bánh Mì Que Nhân Chà Bông Bơ Tỏi (5 Cây)"
+    ],
+    "target_keywords": [
+      "bánh mì que",
+      "hải phòng",
+      "chí chương"
+    ],
+    "expected_food_ids": [
+      433,
+      435
+    ]
+  },
+  {
+    "id": 45,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Sáng sớm thèm gói xôi nếp cái hoa vàng đồ nghệ phủ đậu xanh nắm thái mỏng và hành phi giòn kiểu Hà Nội",
+    "target_bases": [
+      "Xôi Xéo Hà Nội Đỗ Xanh Mỡ Hành Ruốc",
+      "Xôi Xéo Chả Cốm Giò Lụa Đầy Đủ",
+      "Xôi Xéo Chay Đỗ Xanh Hành Phi Dầu Thực Vật"
+    ],
+    "target_keywords": [
+      "xôi xéo",
+      "đỗ xanh",
+      "hành phi",
+      "hà nội"
+    ],
+    "expected_food_ids": [
+      437,
+      438,
+      441
+    ]
+  },
+  {
+    "id": 46,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "natural_context",
+    "query": "Muốn ăn bữa sáng kiểu Âu gồm bánh sừng bò kẹp jambon, cá hồi xông khói hoặc bánh mặn nướng Quiche kiểu Pháp",
+    "target_bases": [
+      "Croissant Kẹp Jambon Phô Mai Emmental",
+      "Croissant Cá Hồi Xông Khói Cream Cheese",
+      "Bánh Mặn Quiche Lorraine Thịt Xông Khói",
+      "Croissant Trứng Bác Bơ & Thịt Xông Khói",
+      "Bánh Quiche Nấm Cải Bó Xôi Phô Mai"
+    ],
+    "target_keywords": [
+      "croissant",
+      "quiche",
+      "bánh mặn pháp"
+    ],
+    "expected_food_ids": [
+      489,
+      490,
+      491,
+      492,
+      493
+    ]
+  },
+  {
+    "id": 47,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "partial_name",
+    "query": "bánh ướt lòng gà",
+    "target_bases": [
+      "Bánh Ướt Lòng Gà Trứng Non Đà Lạt"
+    ],
+    "target_keywords": [
+      "bánh ướt lòng gà",
+      "đà lạt"
+    ],
+    "expected_food_ids": [
+      466
+    ]
+  },
+  {
+    "id": 48,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "partial_name",
+    "query": "xôi xoài thái",
+    "target_bases": [
+      "Xôi Xoài Thái Lan Nước Cốt Dừa Đậu Xanh Rang"
+    ],
+    "target_keywords": [
+      "xôi xoài",
+      "thái lan"
+    ],
+    "expected_food_ids": [
+      452
+    ]
+  },
+  {
+    "id": 49,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "partial_name",
+    "query": "bánh mì nướng muối ớt",
+    "target_bases": [
+      "Bánh Mì Nướng Muối Ớt Bơ Hành Chà Bông",
+      "Bánh Mì Nướng Muối Ớt Phô Mai Khô Gà"
+    ],
+    "target_keywords": [
+      "bánh mì nướng muối ớt"
+    ],
+    "expected_food_ids": [
+      432,
+      434
+    ]
+  },
+  {
+    "id": 50,
+    "scenario": "5. Bánh Mì, Xôi & Điểm Tâm Sáng",
+    "query_type": "partial_name",
+    "query": "panini",
+    "target_bases": [
+      "Panini Nướng Gà Nướng Pesto & Mozzarella",
+      "Panini Bò Nướng Phô Mai Hành Tây Caramel",
+      "Panini Cá Ngừ Cay Jalapeno Phô Mai"
+    ],
+    "target_keywords": [
+      "panini"
+    ],
+    "expected_food_ids": [
+      484,
+      486,
+      488
+    ]
+  },
+  {
+    "id": 51,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Cuối tuần trời lạnh muốn đặt nồi lẩu hai ngăn kiểu Tứ Xuyên có một ngăn hoa tiêu cay tê nồng nàn",
+    "target_bases": [
+      "Lẩu Mala Tứ Xuyên Hai Ngăn Cay Tê & Xương Hầm",
+      "Lẩu Uyên Ương Hai Ngăn Mala & Cà Chua"
+    ],
+    "target_keywords": [
+      "lẩu",
+      "hai ngăn",
+      "mala",
+      "tứ xuyên"
+    ],
+    "expected_food_ids": [
+      497,
+      500
+    ]
+  },
+  {
+    "id": 52,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Muốn ăn nồi lẩu kiểu Nhật thanh đạm nhúng nước dùng tảo bẹ Dashi hoặc bò Wagyu nấu nước tương ngọt chấm trứng tươi",
+    "target_bases": [
+      "Lẩu Shabu-Shabu Bò Mỹ Nước Dùng Tảo Bẹ",
+      "Lẩu Sukiyaki Bò Wagyu Ngọt Thanh Chấm Trứng",
+      "Lẩu Shabu-Shabu 1 Người Thanh Nhẹ"
+    ],
+    "target_keywords": [
+      "lẩu nhật",
+      "shabu-shabu",
+      "sukiyaki",
+      "dashi"
+    ],
+    "expected_food_ids": [
+      512,
+      513,
+      516
+    ]
+  },
+  {
+    "id": 53,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Thèm nồi lẩu cua đồng riêu gạch béo thơm mùi giấm bỗng nhúng bắp bò, sườn sụn, ốc mít hoặc hải sản",
+    "target_bases": [
+      "Lẩu Riêu Cua Bắp Bò Sườn Sụn Hà Nội (2-3 Người)",
+      "Lẩu Riêu Cua Bắp Bò Cỡ Lớn (4-5 Người)",
+      "Lẩu Riêu Cua Ốc Mít Giòn Sần Sật",
+      "Lẩu Riêu Cua Bò Mỹ 1 Người Tiện Lợi",
+      "Lẩu Cua Đồng Hải Phòng Gạch Đầy & Tôm Sú"
+    ],
+    "target_keywords": [
+      "lẩu riêu cua",
+      "cua đồng",
+      "giấm bỗng"
+    ],
+    "expected_food_ids": [
+      517,
+      518,
+      519,
+      520,
+      521
+    ]
+  },
+  {
+    "id": 54,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Muốn gọi nồi lẩu cá đặc sản miền Tây nấu lá giang chua thanh hoặc nước mắm cá linh ăn cùng bông súng, điên điển",
+    "target_bases": [
+      "Lẩu Cá Kèo Lá Giang Miền Tây (2-3 Người)",
+      "Lẩu Mắm Miền Tây Hải Sản Bông Súng"
+    ],
+    "target_keywords": [
+      "lẩu cá kèo",
+      "lẩu mắm",
+      "miền tây",
+      "lá giang"
+    ],
+    "expected_food_ids": [
+      527,
+      528
+    ]
+  },
+  {
+    "id": 55,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Đi ăn nướng than hoa kiểu Hàn Nhật muốn gọi đĩa thịt bò Mỹ, bò Úc hoặc lưỡi bò ướp sốt nướng BBQ",
+    "target_bases": [
+      "Ba Chỉ Bò Mỹ Nướng Sốt Bulgogi (300g)",
+      "Dẻ Sườn Bò Nướng Sốt Galbi (300g)",
+      "Thăn Ngoại Bò Úc Nướng Muối Hồng & Tiêu Đen",
+      "Lưỡi Bò Nướng Muối Hành Giòn Sần Sật",
+      "Bò Cuộn Nấm Kim Châm Nướng Sốt Teriyaki"
+    ],
+    "target_keywords": [
+      "bò nướng",
+      "bbq",
+      "bulgogi",
+      "galbi"
+    ],
+    "expected_food_ids": [
+      537,
+      538,
+      539,
+      540,
+      541
+    ]
+  },
+  {
+    "id": 56,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "natural_context",
+    "query": "Ở nhà đang mở tiệc lẩu muốn đặt gọi thêm đĩa viên thả lẩu như đậu hũ phô mai, bò viên gân hay chả cá thác lác",
+    "target_bases": [
+      "Đĩa Đậu Hũ Phô Mai Malaysia Tan Chảy (10 Viên)",
+      "Đĩa Bò Viên Gân Tự Quết Dai Giòn (200g)",
+      "Đĩa Viên Thả Lẩu Thập Cẩm 6 Loại (300g)",
+      "Đĩa Chả Cá Thác Lác Quết Thì Là (200g)",
+      "Đĩa Mọc Nấm Hương Giò Sống (200g)"
+    ],
+    "target_keywords": [
+      "viên thả lẩu",
+      "đậu hũ phô mai",
+      "bò viên",
+      "cá thác lác"
+    ],
+    "expected_food_ids": [
+      570,
+      571,
+      572,
+      573,
+      574
+    ]
+  },
+  {
+    "id": 57,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "partial_name",
+    "query": "lẩu gà lá é",
+    "target_bases": [
+      "Lẩu Gà Lá É Phú Yên Thơm Nồng (2-3 Người)"
+    ],
+    "target_keywords": [
+      "lẩu gà lá é",
+      "phú yên"
+    ],
+    "expected_food_ids": [
+      523
+    ]
+  },
+  {
+    "id": 58,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "partial_name",
+    "query": "lẩu ếch măng cay",
+    "target_bases": [
+      "Lẩu Ếch Măng Cay Hà Nội (2-3 Người)",
+      "Lẩu Ếch Măng Cay & Ếch Chiên Bơ Combo"
+    ],
+    "target_keywords": [
+      "lẩu ếch",
+      "măng cay"
+    ],
+    "expected_food_ids": [
+      522,
+      525
+    ]
+  },
+  {
+    "id": 59,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "partial_name",
+    "query": "gà nướng cơm lam",
+    "target_bases": [
+      "Gà Ta Nướng Cơm Lam Tây Nguyên (Nguyên Con)"
+    ],
+    "target_keywords": [
+      "gà nướng cơm lam",
+      "tây nguyên"
+    ],
+    "expected_food_ids": [
+      547
+    ]
+  },
+  {
+    "id": 60,
+    "scenario": "6. Lẩu, Đồ Nướng BBQ & Nhúng Lẩu",
+    "query_type": "partial_name",
+    "query": "sườn nướng tảng",
+    "target_bases": [
+      "Sườn Heo Nướng Tảng Sốt BBQ Mỹ (500g)",
+      "Sườn Cốt Lết Nướng Tảng Sốt Mù Tạt Mật Ong"
+    ],
+    "target_keywords": [
+      "sườn nướng tảng",
+      "bbq"
+    ],
+    "expected_food_ids": [
+      551,
+      560
+    ]
+  },
+  {
+    "id": 61,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Muốn đặt chiếc bánh pizza đế nướng lò truyền thống Ý không thịt gồm 4 loại phô mai, Margherita hoặc phô mai Burrata",
+    "target_bases": [
+      "Pizza 4 Loại Phô Mai (Quattro Formaggi)",
+      "Pizza Margherita Truyền Thống Naples",
+      "Pizza Phô Mai Burrata Tươi & Cà Chua Bi"
+    ],
+    "target_keywords": [
+      "pizza",
+      "4 cheeses",
+      "margherita",
+      "burrata"
+    ],
+    "expected_food_ids": [
+      580,
+      581,
+      582
+    ]
+  },
+  {
+    "id": 62,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Thèm gà rán kiểu Hàn Quốc áo sốt cay ngọt Yangnyeom, mật ong tỏi, kem hành hay lắc bột phô mai tuyết",
+    "target_bases": [
+      "Gà Rán Sốt Cay Ngọt Hàn Quốc (Yangnyeom)",
+      "Gà Rán Sốt Mật Ong Tỏi Thơm (Honey Garlic)",
+      "Gà Rán Phủ Bột Phô Mai Tuyết (Snowing Cheese)",
+      "Gà Rán Sốt Kem Hành Tây (Padak Onion)",
+      "Gà Rán Nửa Sốt Cay Nửa Mật Ong (Half & Half)"
+    ],
+    "target_keywords": [
+      "gà rán sốt hàn",
+      "yangnyeom",
+      "phô mai tuyết"
+    ],
+    "expected_food_ids": [
+      619,
+      620,
+      621,
+      622,
+      623
+    ]
+  },
+  {
+    "id": 63,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Tối hẹn hò muốn đặt món thịt bò áp chảo nguyên tảng kiểu Âu như thăn nội, thăn lưng hay T-Bone dùng kèm sốt",
+    "target_bases": [
+      "Ribeye Steak 250g",
+      "Filet Mignon 200g",
+      "Bò Fuji Nhật Bản Áp Chảo Đá Nóng 200g",
+      "Bít Tết Bò Mỹ T-Bone 350g Kèm Khoai Tây Nghiền",
+      "Thăn Lưng Bò Úc Nướng 200g"
+    ],
+    "target_keywords": [
+      "steak",
+      "bít tết",
+      "thăn nội",
+      "thăn lưng"
+    ],
+    "expected_food_ids": [
+      347,
+      348,
+      633,
+      634,
+      1043
+    ]
+  },
+  {
+    "id": 64,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Khai vị bữa tối kiểu Âu muốn gọi chén súp kem sánh mịn như súp bí đỏ, súp nấm truffle hay súp hành tây kiểu Pháp",
+    "target_bases": [
+      "Súp Kem Bí Đỏ Hạt Bí Rang & Bánh Mì Bơ Tỏi",
+      "Súp Kem Nấm Rừng & Dầu Truffle Đen",
+      "Súp Kem Thịt Cua Bể & Bắp Ngọt Kiểu Âu",
+      "Súp Hành Tây Kiểu Pháp Phủ Phô Mai Nướng",
+      "Súp Kem Hải Sản Nghêu Tôm Chowder"
+    ],
+    "target_keywords": [
+      "súp âu",
+      "súp kem",
+      "bí đỏ",
+      "truffle"
+    ],
+    "expected_food_ids": [
+      639,
+      640,
+      641,
+      642,
+      643
+    ]
+  },
+  {
+    "id": 65,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Muốn đổi gió ăn đồ ăn nhanh kiểu Mexico vỏ bánh tortilla kẹp thịt nướng, đậu đen, phô mai và sốt salsa",
+    "target_bases": [
+      "Tacos Vỏ Giòn Nhân Bò Bằm & Sốt Salsa (3 Cái)",
+      "Burrito Cuộn Gà Nướng Đậu Đen & Bơ Sáp",
+      "Quesadilla Áp Chảo Gà Nướng Phô Mai Kéo Sợi",
+      "Tacos Hải Sản Tôm Nướng & Xoài Sốt Bơ"
+    ],
+    "target_keywords": [
+      "mexico",
+      "tacos",
+      "burrito",
+      "quesadilla"
+    ],
+    "expected_food_ids": [
+      649,
+      650,
+      651,
+      653
+    ]
+  },
+  {
+    "id": 66,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "natural_context",
+    "query": "Đang ăn chay muốn đặt bánh burger không thịt làm từ đậu đen nấm nướng hoặc đậu hũ chiên giòn",
+    "target_bases": [
+      "Burger Chay Nấm Đùi Gà Nướng & Đậu Đen",
+      "Burger Chay Đậu Hũ Chiên Giòn Sốt Mè Rang"
+    ],
+    "target_keywords": [
+      "burger chay",
+      "đậu đen",
+      "đậu hũ"
+    ],
+    "expected_food_ids": [
+      611,
+      612
+    ]
+  },
+  {
+    "id": 67,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "partial_name",
+    "query": "pizza hải sản",
+    "target_bases": [
+      "Pizza Hải Sản Tôm Mực Sốt Pesto Xanh",
+      "Pizza Hải Sản Sốt Cà Chua & Đế Phô Mai",
+      "Pizza Cá Hồi Xông Khói Nụ Bạch Hoa",
+      "Pizza Hải Sản Nhiệt Đới Sốt Mayonnaise",
+      "Pizza Tôm Sú Bơ Tỏi Ớt Chuông"
+    ],
+    "target_keywords": [
+      "pizza hải sản"
+    ],
+    "expected_food_ids": [
+      589,
+      590,
+      591,
+      592,
+      593
+    ]
+  },
+  {
+    "id": 68,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "partial_name",
+    "query": "burger bò phô mai",
+    "target_bases": [
+      "Burger Bò Phô Mai 2 Tầng (Double Cheeseburger)",
+      "Burger Bò Phô Mai Tiêu Chuẩn (Classic Beef Burger)"
+    ],
+    "target_keywords": [
+      "burger bò",
+      "phô mai"
+    ],
+    "expected_food_ids": [
+      599,
+      603
+    ]
+  },
+  {
+    "id": 69,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "partial_name",
+    "query": "cánh gà sốt buffalo",
+    "target_bases": [
+      "Cánh Gà Sốt Buffalo Cay Chua Kiểu Mỹ (6 Cánh)"
+    ],
+    "target_keywords": [
+      "cánh gà",
+      "buffalo"
+    ],
+    "expected_food_ids": [
+      625
+    ]
+  },
+  {
+    "id": 70,
+    "scenario": "7. Fastfood, Pizza, Burger & Món Âu",
+    "query_type": "partial_name",
+    "query": "phô mai que",
+    "target_bases": [
+      "Phô Mai Que Mozzarella Kéo Sợi (6 Thanh)"
+    ],
+    "target_keywords": [
+      "phô mai que"
+    ],
+    "expected_food_ids": [
+      646
+    ]
+  },
+  {
+    "id": 71,
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Muốn ăn hải sản tươi sống cắt lát dày ướp đá kiểu Nhật ăn cùng wasabi và củ cải trắng bào",
+    "target_bases": [
+      "Sashimi Cá Hồi",
+      "Sashimi Cá Ngừ Đại Dương (Maguro 5 Lát)",
+      "Sashimi Cá Trích Ép Trứng Vàng (5 Lát)",
+      "Sashimi Sò Đỏ Nhật Bản Tươi Ngọt (Hokkigai)",
+      "Set Sashimi Tổng Hợp 5 Loại (15 Lát)"
+    ],
+    "target_keywords": [
+      "sashimi",
+      "tươi sống",
+      "wasabi",
+      "nhật bản"
+    ],
+    "expected_food_ids": [
+      317,
+      654,
+      655,
+      656,
+      657
+    ]
+  },
+  {
+    "id": 72,
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Thèm bánh gạo dẻo Hàn Quốc ăn vặt nấu sốt kem hồng Rose béo mịn có thịt xông khói hoặc sốt tương đen không cay",
+    "target_bases": [
+      "Tokbokki Sốt Kem Hồng Rose Thịt Xông Khói",
+      "Tokbokki Sốt Tương Đen Jajang Chả Cá"
+    ],
+    "target_keywords": [
+      "tokbokki",
+      "sốt rose",
+      "tương đen"
+    ],
+    "expected_food_ids": [
+      674,
+      675
     ]
   },
   {
     "id": 73,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Cần một đĩa cơm nóng phủ sốt hạt tiêu đen cay the nồng bốc khói đậm đà kiểu Á",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Muốn ăn cơm cuộn rong biển dầu mè kiểu Hàn Quốc nhân bò Bulgogi, cá ngừ lá tía tô hoặc chiên xù phô mai",
     "target_bases": [
-      "Cơm Gà Giòn Sốt Tiêu Jollibee",
-      "Nấm Đùi Gà Kho Tiêu Đen"
+      "Gimbap Cuộn Bò Bulgogi Truyền Thống",
+      "Gimbap Cá Ngừ Mayo & Lá Tía Tô Hàn",
+      "Gimbap Chiên Xù Giòn Rụm Nhân Xúc Xích Phô Mai"
     ],
     "target_keywords": [
-      "sốt hạt tiêu đen",
-      "cay the nồng",
-      "cơm nóng",
-      "đậm đà"
+      "gimbap",
+      "cơm cuộn",
+      "hàn quốc"
     ],
     "expected_food_ids": [
-      352,
-      1054
+      677,
+      678,
+      679
     ]
   },
   {
     "id": 74,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Món ăn vặt bọc lá chuối trong suốt nhân tôm thịt chấm đẫm nước mắm ớt hiểm cay chảy nước mắt",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Bữa cơm gia đình muốn gọi đĩa thịt quay kiểu Trung Hoa da giòn rụm như vịt quay Bắc Kinh, heo quay Quảng Đông hay xá xíu mật ong",
     "target_bases": [
-      "Bánh Bột Lọc Tôm Thịt Cố Đô"
+      "Vịt Quay Bắc Kinh Da Giòn Kèm Bánh Tráng Mỏng (Nửa Con)",
+      "Heo Quay Da Giòn Xứ Quảng Đông (Đĩa 300g)",
+      "Thịt Xá Xíu Mật Ong Nướng Than (Đĩa 250g)",
+      "Vịt Quay Tiêu Đen Quảng Đông Chặt Miếng (Nửa Con)",
+      "Combo Tam Bảo Quay: Vịt Quay, Heo Quay & Xá Xíu"
     ],
     "target_keywords": [
-      "trong suốt nhân tôm thịt",
-      "mắm ớt hiểm",
-      "cay chảy nước mắt"
+      "vịt quay bắc kinh",
+      "heo quay",
+      "xá xíu",
+      "trung hoa"
     ],
     "expected_food_ids": [
-      508
+      692,
+      693,
+      694,
+      695,
+      696
     ]
   },
   {
     "id": 75,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Món nướng cháy cạnh ướp sốt cay tê lưỡi ăn kèm mỡ hành béo ngậy cho bữa trưa đậm vị",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Thèm món hủ tiếu sợi dẹt xào sốt me chua ngọt kiểu Thái ăn cùng đậu phộng rang và giá hẹ",
     "target_bases": [
-      "Cơm Tấm Ba Rọi Nướng Giòn"
+      "Pad Thái Tôm Sú Tươi Đậu Phộng Rang",
+      "Pad Thái Gà Xào Hành Tây & Trứng Chiên",
+      "Pad Thái Chay Đậu Hũ Nấm Đông Cô"
     ],
     "target_keywords": [
-      "nướng cháy cạnh",
-      "cay tê lưỡi",
-      "mỡ hành",
-      "đậm vị"
+      "pad thái",
+      "sốt me",
+      "thái lan"
     ],
     "expected_food_ids": [
-      403
+      707,
+      708,
+      709
     ]
   },
   {
     "id": 76,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Bún bò Huế đặc biệt bắp bò chả cua",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "natural_context",
+    "query": "Muốn tìm món gỏi chua cay kiểu Thái giã đu đủ xanh, tôm sống ngâm sốt ớt xanh hoặc gỏi xoài cá trê chiên xù",
     "target_bases": [
-      "Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua"
+      "Gỏi Đu Đủ Ba Khía Tôm Khô Kiểu Thái (Somtum)",
+      "Tôm Sống Ngâm Sốt Tương Ớt Xanh Kiểu Thái",
+      "Gỏi Xoài Xanh Cá Trê Chiên Xù Kiểu Thái"
     ],
     "target_keywords": [
-      "bún bò huế",
-      "bắp bò",
-      "chả cua",
-      "sa tế cay"
+      "somtum",
+      "tôm sốt thái",
+      "gỏi xoài",
+      "thái lan"
     ],
     "expected_food_ids": [
-      506
+      712,
+      713,
+      715
     ]
   },
   {
     "id": 77,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Combo gà giòn cay",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "partial_name",
+    "query": "sushi cuộn",
     "target_bases": [
-      "Combo Gà Giòn Cay"
+      "Sushi Cuộn Rồng Tôm Chiên Xù & Bơ Sáp (Dragon Roll)",
+      "Sushi Cuộn California Trứng Tôm Cam (8 Khoanh)",
+      "Sushi Cuộn Cá Hồi Bơ Sáp & Phô Mai Kem (8 Khoanh)",
+      "Sushi Cuộn Cá Ngừ Cay Sốt Sriracha (Spicy Tuna Roll)",
+      "Sushi Cuộn Nhỏ Cá Hồi & Dưa Leo (Hosomaki 12 Khoanh)"
     ],
     "target_keywords": [
-      "gà giòn cay",
-      "combo gà",
-      "giòn rụm"
+      "sushi cuộn",
+      "maki"
     ],
     "expected_food_ids": [
-      337
+      663,
+      664,
+      665,
+      666,
+      667
     ]
   },
   {
     "id": 78,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Cơm gà giòn sốt tiêu Jollibee",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "partial_name",
+    "query": "canh kim chi",
     "target_bases": [
-      "Cơm Gà Giòn Sốt Tiêu Jollibee"
+      "Canh Kim Chi Thịt Ba Chỉ & Đậu Phụ (Kimchi Jjigae)"
     ],
     "target_keywords": [
-      "cơm gà giòn sốt tiêu",
-      "jollibee",
-      "sốt tiêu"
+      "canh kim chi"
     ],
     "expected_food_ids": [
-      352
+      682
     ]
   },
   {
     "id": 79,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Bánh bột lọc tôm thịt Cố Đô",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "partial_name",
+    "query": "đậu phụ tứ xuyên",
     "target_bases": [
-      "Bánh Bột Lọc Tôm Thịt Cố Đô"
+      "Đậu Phụ Tứ Xuyên Sốt Thịt Bằm Cay Tê (Mapo Tofu)",
+      "Đậu Hũ Tứ Xuyên Chay Nấm Đông Cô Bằm"
     ],
     "target_keywords": [
-      "bánh bột lọc",
-      "tôm thịt",
-      "cố đô"
+      "đậu phụ tứ xuyên",
+      "mapo tofu"
     ],
     "expected_food_ids": [
-      508
+      697,
+      795
     ]
   },
   {
     "id": 80,
-    "scenario": "8. Món cay, Đậm đà & Kích thích vị giác (Cay nồng)",
-    "query": "Bún bò nạm giò heo",
+    "scenario": "8. Ẩm Thực Nhật – Hàn – Trung – Thái",
+    "query_type": "partial_name",
+    "query": "sườn cay khổng lồ",
     "target_bases": [
-      "Bún Bò Nạm Giò Heo"
+      "Sườn Cay Khổng Lồ Thái Lan (Leng Saeb)"
     ],
     "target_keywords": [
-      "bún bò nạm giò heo",
-      "nạm giò heo",
-      "bún bò"
+      "sườn cay khổng lồ",
+      "leng saeb"
     ],
     "expected_food_ids": [
-      507
+      717
     ]
   },
   {
     "id": 81,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Tìm những món ăn có thành phần thịt cua biển tươi ngọt thịt kết hợp sốt kem hoặc rán giòn",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Đi nhậu tối muốn gọi đĩa hải sản cua biển hoặc ghẹ chế biến như rang me, sốt tiêu đen, hấp sả hay rang muối Hồng Kông",
     "target_bases": [
-      "Nem Cua Bể",
-      "Mỳ Ý Sốt Kem Cua"
+      "Cua Biển Cà Mau Rang Me Chua Ngọt (1 Con ~450g)",
+      "Cua Sốt Tiêu Đen Kiểu Singapore (1 Con ~450g)",
+      "Ghẹ Xanh Hấp Sả Gừng Chấm Muối Ớt Xanh (2 Con)",
+      "Cua Lột Chiên Giòn Sốt Bơ Tỏi & Trứng Muối",
+      "Ghẹ Rang Muối Hồng Kông Tỏi Phi (2 Con)"
     ],
     "target_keywords": [
-      "thịt cua biển",
-      "sốt kem",
-      "rán giòn"
+      "cua biển",
+      "ghẹ",
+      "rang me",
+      "rang muối"
     ],
     "expected_food_ids": [
-      309,
-      314
+      727,
+      728,
+      729,
+      730,
+      731
     ]
   },
   {
     "id": 82,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Những món ăn sử dụng viên phô mai tươi dẻo béo ngậy của Ý ăn kèm thịt muối hoặc rau xanh",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Thèm các loại bánh đặc sản cố đô Huế nhân tôm thịt như bánh bèo chén, bánh nậm lá chuối, bánh bột lọc và bánh ram ít",
     "target_bases": [
-      "Pizza Burrata Parma Ham",
-      "Salad Phô Mai Burrata"
+      "Bánh Bột Lọc Tôm Thịt Cố Đô",
+      "Bánh Bèo Chén Chấy Tôm Da Heo Chiên Giòn (8 Chén)",
+      "Bánh Nậm Lá Chuối Nhân Tôm Thịt Bằm (6 Cái)",
+      "Bánh Ram Ít Giòn Dẻo Hai Tầng (6 Cái)",
+      "Mẹt Bánh Huế Thập Cẩm 4 Loại (Lọc, Nậm, Bèo, Ram Ít)"
     ],
     "target_keywords": [
-      "phô mai tươi",
-      "thịt muối",
-      "rau xanh"
+      "bánh huế",
+      "bánh bèo",
+      "bánh nậm",
+      "bánh bột lọc"
     ],
     "expected_food_ids": [
-      313,
-      315
+      508,
+      766,
+      767,
+      768,
+      769
     ]
   },
   {
     "id": 83,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Các món được chế biến từ phần dẻ sườn heo nướng mật ong hoặc ninh lấy nước canh ngọt",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Muốn ăn món bánh đổ khuôn đất nóng hổi đặc sản Đà Lạt chấm chén nước mắm xíu mại hành phi",
     "target_bases": [
-      "Cơm Sườn Cây Nướng Mật Ong",
-      "Canh Cải Chua Nấu Sườn"
+      "Bánh Căn Đà Lạt Nhân Trứng Cút & Hải Sản (6 Cặp)",
+      "Bánh Căn Bò Bằm Trứng Gà Ta (6 Cặp)"
     ],
     "target_keywords": [
-      "dẻ sườn heo",
-      "nướng mật ong",
-      "nước canh ngọt"
+      "bánh căn",
+      "đà lạt",
+      "khuôn đất"
     ],
     "expected_food_ids": [
-      402,
-      408
+      770,
+      774
     ]
   },
   {
     "id": 84,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Món ăn bổ dưỡng nấu từ những lát củ sen giòn ngọt bùi kết hợp nấm tươi thanh khiết",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Hôm nay ăn chay ngày rằm muốn đặt nồi lẩu hoàn toàn không thịt như lẩu nấm, lẩu Thái chay hay lẩu chao khoai môn",
     "target_bases": [
-      "Canh Củ Sen Nấm Thanh Đạm",
-      "Canh Nấm Tuyết Hạt Sen Táo Đỏ"
+      "Lẩu Nấm Thiên Nhiên Chay Thanh Ngọt (2 Người)",
+      "Lẩu Thái Chua Cay Chay Nấm & Tàu Hũ Ky (2 Người)",
+      "Lẩu Chay 1 Người Nấm Đông Cô & Mì Udon",
+      "Lẩu Chao Khoai Môn Chay Béo Bùi (2-3 Người)",
+      "Lẩu Kim Chi Chay Đậu Phụ Non & Miến Hàn"
     ],
     "target_keywords": [
-      "lát củ sen",
-      "nấm tươi",
-      "ngọt bùi",
-      "thanh khiết"
+      "lẩu chay",
+      "không thịt",
+      "lẩu chao",
+      "lẩu nấm chay"
     ],
     "expected_food_ids": [
-      555,
-      1057
+      806,
+      807,
+      808,
+      809,
+      810
     ]
   },
   {
     "id": 85,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Món ăn vặt thơm ngậy béo bùi từ hạt bắp ngô ngọt xào bơ",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Đang ăn Eat Clean muốn đặt tô cơm gạo lứt trộn lạnh kiểu Hawaii nhiều topping tươi như bơ sáp, cá hồi, tôm sú hay đậu Edamame",
     "target_bases": [
-      "Ngô Chiên Bơ Tỏi"
+      "Poké Bowl Cá Hồi Nauy Tươi Sốt Mè Cay",
+      "Poké Bowl Tôm Sú Bơ Sáp & Xoài Tươi",
+      "Poké Bowl Ức Gà Nướng & Hạt Diêm Mạch",
+      "Poké Bowl Cá Ngừ Đại Dương Sốt Tương Gừng",
+      "Poké Bowl Chay Đậu Hũ Nấm & Bơ Sáp"
     ],
     "target_keywords": [
-      "hạt bắp ngô ngọt",
-      "xào bơ",
-      "thơm ngậy"
+      "poké bowl",
+      "gạo lứt",
+      "eat clean",
+      "bơ sáp"
     ],
     "expected_food_ids": [
-      345
+      823,
+      824,
+      825,
+      826,
+      827
     ]
   },
   {
     "id": 86,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Nem cua bể",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "natural_context",
+    "query": "Bữa sáng Eat Clean lành mạnh muốn ăn yến mạch ngâm qua đêm, sữa chua Hy Lạp granola ngũ cốc hoặc smoothie bowl không đường",
     "target_bases": [
-      "Nem Cua Bể"
+      "Yến Mạch Ngâm Sữa Chua Hy Lạp & Dâu Tây (Overnight Oats)",
+      "Sữa Chua Hy Lạp Granola Ngũ Cốc & Việt Quất",
+      "Sinh Tố Bowl Xoài Chuối Yến Mạch & Hạt Hạnh Nhân"
     ],
     "target_keywords": [
-      "nem cua bể",
-      "thịt cua",
-      "nem cua"
+      "yến mạch",
+      "sữa chua hy lạp",
+      "granola",
+      "smoothie bowl"
     ],
     "expected_food_ids": [
-      309
+      834,
+      835,
+      837
     ]
   },
   {
     "id": 87,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Pizza Burrata Parma Ham",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "partial_name",
+    "query": "hàu sữa nướng",
     "target_bases": [
-      "Pizza Burrata Parma Ham"
+      "Hàu Sữa Nướng Mỡ Hành Đậu Phộng (6 Con)",
+      "Hàu Sữa Nướng Phô Mai Béo Ngậy (6 Con)"
     ],
     "target_keywords": [
-      "pizza phô mai burrata",
-      "parma ham",
-      "burrata"
+      "hàu sữa nướng"
     ],
     "expected_food_ids": [
-      313
+      734,
+      735
     ]
   },
   {
     "id": 88,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Cơm sườn cây nướng mật ong",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "partial_name",
+    "query": "gỏi cuốn",
     "target_bases": [
-      "Cơm Sườn Cây Nướng Mật Ong"
+      "Gỏi Cuốn Tôm Thịt Bún Rau Sống (3 Cuốn)",
+      "Gỏi Cuốn Tai Heo Thính Gạo & Rau Thơm (3 Cuốn)",
+      "Gỏi Cuốn Chay Đậu Hũ Bún Tươi (4 Cuốn)"
     ],
     "target_keywords": [
-      "cơm sườn cây",
-      "sườn cây nướng",
-      "mật ong"
+      "gỏi cuốn"
     ],
     "expected_food_ids": [
-      402
+      782,
+      785,
+      801
     ]
   },
   {
     "id": 89,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Mỳ Ý sốt kem cua",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "partial_name",
+    "query": "bánh bột lọc",
     "target_bases": [
-      "Mỳ Ý Sốt Kem Cua"
+      "Bánh Bột Lọc Tôm Thịt Cố Đô",
+      "Mẹt Bánh Huế Thập Cẩm 4 Loại (Lọc, Nậm, Bèo, Ram Ít)",
+      "Bánh Bột Lọc Chay Nhân Nấm Đậu Xanh (8 Cái)"
     ],
     "target_keywords": [
-      "mỳ ý sốt kem cua",
-      "mỳ ý",
-      "sốt kem cua"
+      "bánh bột lọc"
     ],
     "expected_food_ids": [
-      314
+      508,
+      769,
+      802
     ]
   },
   {
     "id": 90,
-    "scenario": "9. Tìm kiếm theo Nguyên liệu (BOM Inventory Intent)",
-    "query": "Bánh mì gà xé bơ",
+    "scenario": "9. Hải Sản, Đặc Sản 3 Miền & Chay / Eat Clean",
+    "query_type": "partial_name",
+    "query": "poké bowl",
     "target_bases": [
-      "Bánh Mì Gà Xé Bơ"
+      "Poké Bowl Cá Hồi Nauy Tươi Sốt Mè Cay",
+      "Poké Bowl Tôm Sú Bơ Sáp & Xoài Tươi",
+      "Poké Bowl Ức Gà Nướng & Hạt Diêm Mạch",
+      "Poké Bowl Cá Ngừ Đại Dương Sốt Tương Gừng",
+      "Poké Bowl Chay Đậu Hũ Nấm & Bơ Sáp"
     ],
     "target_keywords": [
-      "bánh mì gà xé",
-      "gà xé bơ",
-      "bánh mì"
+      "poké bowl"
     ],
     "expected_food_ids": [
-      323
+      823,
+      824,
+      825,
+      826,
+      827
     ]
   },
   {
     "id": 91,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Kết thúc bữa tối cần món tráng miệng hương vị cà phê cacao đắng nhẹ hòa quyện phô mai kem mềm mịn",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Buổi sáng thèm ly cà phê đặc sản Việt Nam phủ lớp kem trứng đánh mịn, kem trứng nướng hoặc kem muối biển mặn béo",
     "target_bases": [
-      "Bánh Tiramisu",
-      "Bánh Mousse Tiramisu Cacao"
+      "Cà Phê Muối Cố Đô Huế Kem Mặn Béo",
+      "Cà Phê Trứng Hà Nội Nóng Hổi Kem Mịn",
+      "Cà Phê Sầu Riêng Kem Trứng Nướng"
     ],
     "target_keywords": [
-      "cà phê cacao",
-      "phô mai kem",
-      "đắng nhẹ",
-      "mềm mịn"
+      "cà phê muối",
+      "cà phê trứng",
+      "kem trứng"
     ],
     "expected_food_ids": [
-      316,
-      459
+      843,
+      844,
+      847
     ]
   },
   {
     "id": 92,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Vừa ăn đồ cay nóng xong muốn tìm món đồ ngọt mát lạnh tê đầu lưỡi hương trà xanh Nhật Bản giải nhiệt",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Buổi trưa cần ly cà phê ủ lạnh 18 giờ vị thanh mượt ít chua, có thể kết hợp cam sả hoặc phúc bồn tử",
     "target_bases": [
-      "Kem Trà Xanh Matcha"
+      "Cold Brew Nguyên Bản Ủ Lạnh 18 Giờ",
+      "Cold Brew Cam Vàng & Sả Tươi",
+      "Cold Brew Vải Thiều Mát Lạnh",
+      "Cold Brew Phúc Bồn Tử Chua Thanh",
+      "Cold Brew Kem Sữa Muối Biển"
     ],
     "target_keywords": [
-      "mát lạnh tê đầu lưỡi",
-      "trà xanh nhật bản",
-      "giải nhiệt",
-      "đồ ngọt"
+      "cold brew",
+      "cà phê ủ lạnh"
     ],
     "expected_food_ids": [
-      321
+      853,
+      854,
+      855,
+      856,
+      857
     ]
   },
   {
     "id": 93,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Thèm một miếng đồ ngọt xốp nhẹ mát lạnh vị trái cây đào chín thơm dịu tan ngay trên đầu lưỡi",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Thèm đồ uống bột trà xanh Nhật Bản đánh chổi chasen hoặc trà rang Houjicha ít caffeine pha cùng sữa tươi hay sữa yến mạch",
     "target_bases": [
-      "Bánh Mousse Đào",
-      "Bánh Pie Xoài Đào Giòn Rụm"
+      "Matcha Latte Nhật Bản Uji Nguyên Chất",
+      "Matcha Kem Muối Biển (Salted Cream Matcha)",
+      "Houjicha Latte Trà Rang Nhật Bản Thơm Nồng",
+      "Matcha Sữa Đậu Nành & Đậu Đỏ Ngọt Dịu",
+      "Matcha Sữa Yến Mạch (Oatmilk Matcha Latte)"
     ],
     "target_keywords": [
-      "xốp nhẹ mát lạnh",
-      "đào chín",
-      "tan trên đầu lưỡi",
-      "đồ ngọt"
+      "matcha",
+      "houjicha",
+      "trà nhật"
     ],
     "expected_food_ids": [
-      331,
-      455
+      895,
+      896,
+      897,
+      898,
+      899
     ]
   },
   {
     "id": 94,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Món bánh tráng miệng vỏ ngàn lớp giòn xốp nướng bơ thơm nức mũi để nhâm nhi cùng tách trà chiều",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Trời gió mùa lạnh buốt buổi tối muốn ăn bát chè nóng nấu gừng hoặc cốt dừa ấm bụng như chè sắn, bánh trôi tàu hay chè mè đen",
     "target_bases": [
-      "Bánh Croissant Nướng Bơ Pháp"
+      "Chè Trôi Nước Tam Sắc Gừng Đường Thốt Nốt",
+      "Chè Sắn Nóng Gừng Dừa Sợi Hà Nội",
+      "Bánh Trôi Tàu Mè Đen & Đậu Xanh Nóng Hổi",
+      "Chè Mè Đen (Xí Mà Phù) Đậu Phộng Rang",
+      "Chè Khoai Môn Nếp Cẩm Nóng Cốt Dừa"
     ],
     "target_keywords": [
-      "vỏ ngàn lớp",
-      "giòn xốp",
-      "nướng bơ",
-      "trà chiều"
+      "chè nóng",
+      "chè sắn",
+      "bánh trôi tàu",
+      "chè mè đen"
     ],
     "expected_food_ids": [
-      505
+      938,
+      939,
+      940,
+      941,
+      942
     ]
   },
   {
     "id": 95,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Món ngọt vỏ bột nướng nóng hổi giòn rụm bên trong ngập tràn sốt mứt trái cây nhiệt đới thơm ngọt",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Muốn ăn món tráng miệng kiểu Âu là bánh phô mai nướng cháy xém mặt Tây Ban Nha hoặc cốt bánh nhung đỏ phủ kem phô mai",
     "target_bases": [
-      "Bánh Pie Xoài Đào Giòn Rụm"
+      "Cheesecake Cháy Tây Ban Nha (Basque Burnt Cheesecake)",
+      "Bánh Red Velvet Kem Phô Mai Tươi"
     ],
     "target_keywords": [
-      "vỏ bột nướng giòn",
-      "mứt trái cây nhiệt đới",
-      "món ngọt"
+      "cheesecake",
+      "red velvet",
+      "burnt basque"
     ],
     "expected_food_ids": [
-      455
+      950,
+      952
     ]
   },
   {
     "id": 96,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Bánh tiramisu Ý",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "natural_context",
+    "query": "Mùa hè nóng nực muốn ăn bát tàu hũ non đậu nành mềm mịn mát lạnh chan nước đường hoa nhài thạch găng hoặc trân châu đường đen",
     "target_bases": [
-      "Bánh Tiramisu",
-      "Bánh Mousse Tiramisu Cacao"
+      "Tàu Hũ Trân Châu Đường Đen Cốt Dừa",
+      "Tào Phớ Thạch Găng Hoa Nhài Truyền Thống",
+      "Tào Phớ Long Nhãn Hạt Sen Đá Bào",
+      "Tàu Hũ Lá Dứa Sầu Riêng Thạch Phô Mai"
     ],
     "target_keywords": [
-      "bánh tiramisu",
-      "mascarpone",
-      "tiramisu"
+      "tào phớ",
+      "tàu hũ",
+      "thạch găng"
     ],
     "expected_food_ids": [
-      316,
-      459
+      943,
+      944,
+      945,
+      947
     ]
   },
   {
     "id": 97,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Kem trà xanh matcha",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "partial_name",
+    "query": "trà chanh giã tay",
     "target_bases": [
-      "Kem Trà Xanh Matcha"
+      "Trà Chanh Giã Tay Quảng Đông Mát Lạnh",
+      "Trà Chanh Dây Giã Tay Mật Ong"
     ],
     "target_keywords": [
-      "kem trà xanh matcha",
-      "matcha",
-      "kem"
+      "trà chanh giã tay"
     ],
     "expected_food_ids": [
-      321
+      877,
+      879
     ]
   },
   {
     "id": 98,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Bánh mousse đào",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "partial_name",
+    "query": "sữa chua trân châu",
     "target_bases": [
-      "Bánh Mousse Đào"
+      "Sữa Chua Trân Châu Hạ Long Cốt Dừa Nóng"
     ],
     "target_keywords": [
-      "bánh mousse đào",
-      "mousse đào",
-      "bánh mousse"
+      "sữa chua trân châu"
     ],
     "expected_food_ids": [
-      331
+      967
     ]
   },
   {
     "id": 99,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Bánh pie xoài đào giòn rụm",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "partial_name",
+    "query": "chè khúc bạch",
     "target_bases": [
-      "Bánh Pie Xoài Đào Giòn Rụm"
+      "Chè Khúc Bạch Hạnh Nhân Trái Cây Tươi"
     ],
     "target_keywords": [
-      "bánh pie xoài đào",
-      "bánh pie",
-      "xoài đào"
+      "chè khúc bạch"
     ],
     "expected_food_ids": [
-      455
+      933
     ]
   },
   {
     "id": 100,
-    "scenario": "10. Tráng miệng, Bánh ngọt & Trà bánh (Ngọt ngào)",
-    "query": "Bánh croissant nướng bơ Pháp",
+    "scenario": "10. Đồ Uống, Cà Phê, Trà Sữa & Tráng Miệng",
+    "query_type": "partial_name",
+    "query": "panna cotta",
     "target_bases": [
-      "Bánh Croissant Nướng Bơ Pháp"
+      "Panna Cotta Sốt Dâu Rừng & Chanh Dây (2 Hũ)",
+      "Panna Cotta Trà Xanh Matcha & Đậu Đỏ"
     ],
     "target_keywords": [
-      "bánh croissant",
-      "croissant",
-      "bơ pháp"
+      "panna cotta"
     ],
     "expected_food_ids": [
-      505
+      972,
+      976
     ]
   }
 ]

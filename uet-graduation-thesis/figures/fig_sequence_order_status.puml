@@ -6,7 +6,7 @@ skinparam DefaultFontSize 12
 
 actor "Chủ nhà hàng\n(Restaurant Owner)" as owner
 participant "Admin Portal\n(OrderTable.jsx)" as adminUI
-participant "AdminOrderController\n(/api/admin/orders)" as adminOrderCtrl
+participant "AdminOrderController\n(/api/admin)" as adminOrderCtrl
 participant "OrderServiceImpl\n(State Guard)" as orderSvc
 participant "IngredientsService" as ingSvc
 participant "OrderWebSocketHandler\n(/ws/orders)" as wsHandler

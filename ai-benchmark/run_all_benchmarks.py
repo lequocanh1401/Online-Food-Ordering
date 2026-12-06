@@ -9,9 +9,22 @@ Tạo báo cáo tổng hợp chuẩn học thuật: AI_BENCHMARK_REPORT.md
 """
 
 import os
+import math
 import time
 from evaluate_content_moderation import run_evaluation as eval_mod
 from evaluate_semantic_search import evaluate_search_engine as eval_search
+
+
+def wilson_ci_95(k, n):
+    if n <= 0:
+        return [0.0, 0.0]
+    z = 1.959963984540054
+    p = k / n
+    z2 = z * z
+    denom = 1.0 + z2 / n
+    center = (p + z2 / (2.0 * n)) / denom
+    margin = (z * math.sqrt((p * (1.0 - p)) / n + z2 / (4.0 * n * n))) / denom
+    return [round(max(0.0, center - margin) * 100, 1), round(min(1.0, center + margin) * 100, 1)]
 
 BENCHMARK_DIR = os.path.dirname(os.path.abspath(__file__))
 REPORT_FILE = os.path.join(BENCHMARK_DIR, "AI_BENCHMARK_REPORT.md")
@@ -49,6 +62,9 @@ def generate_full_report():
     sub_nat = search_res["subset_eval"]["natural_only"]
     sub_ex = search_res["subset_eval"]["exact_name_only"]
     rrf_ab = search_res["rrf_k_ablation"]
+
+    jca_rec_ci = wilson_ci_95(jca_vb['TP'], jca_vb['TP'] + jca_vb['FN'])
+    jca_prec_ci = wilson_ci_95(jca_vb['TP'], jca_vb['TP'] + jca_vb['FP'])
 
     md_content = f"""# BÁO CÁO KẾT QUẢ ĐÁNH GIÁ THỰC NGHIỆM HỆ THỐNG TRÍ TUỆ NHÂN TẠO & THUẬT TOÁN
 **Đề tài:** Nghiên cứu và phát triển nền tảng thương mại điện tử F&B tích hợp quản trị thông minh  
@@ -95,6 +111,7 @@ Hệ thống tập trung đánh giá định lượng 2 bài toán AI trọng t�
 * **TOXIC:** $P = {round(jca.get('per_class', {}).get('TOXIC', {}).get('precision', 0)*100, 2)}\\%$, $R = {round(jca.get('per_class', {}).get('TOXIC', {}).get('recall', 0)*100, 2)}\\%$, $F1 = {round(jca.get('per_class', {}).get('TOXIC', {}).get('f1', 0)*100, 2)}\\%$
 * **MALICIOUS:** $P = {round(jca.get('per_class', {}).get('MALICIOUS', {}).get('precision', 0)*100, 2)}\\%$, $R = {round(jca.get('per_class', {}).get('MALICIOUS', {}).get('recall', 0)*100, 2)}\\%$, $F1 = {round(jca.get('per_class', {}).get('MALICIOUS', {}).get('f1', 0)*100, 2)}\\%$
 * **Ma trận Nhầm lẫn Vi phạm (`TOXIC` + `MALICIOUS`):** $TP = {jca_vb['TP']}$, $FP = {jca_vb['FP']}$, $TN = {jca_vb['TN']}$, $FN = {jca_vb['FN']}$, `PENDING_REVIEW` = `{jca.get('pending_review_count', 0)}`.
+* **Khoảng tin cậy Wilson 95% (`Java Two-Stage Cascade`):** Violation Recall = `{jca_rec_ci}%` ($18/20$), Violation Precision = `{jca_prec_ci}%` ($18/18$).
 * **Đối chiếu `Gemini Only` (Ablation B):** Gọi 100% mẫu test trực tiếp lên Gemini có giãn cách tránh rate-limit (`PENDING_REVIEW` = `{jgo.get('pending_review_count', 0)}/{splits['test']['total']}`, thời gian ~`{round(jgo.get('latency_total_ms', 0)/1000.0, 1)}s` so với `{round(jca.get('latency_total_ms', 0)/1000.0, 1)}s` của Cascade).
 * **Bảo vệ khiếu nại vệ sinh viết tay:** {jca_hyg['classified_constructive']}/{jca_hyg['total']} ca được Tầng 2 phân loại đúng là `CONSTRUCTIVE`, **{jca_hyg['falsely_flagged_as_violation']}/{jca_hyg['total']}** bị kết tội nhầm.
 

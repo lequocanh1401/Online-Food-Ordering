@@ -186,7 +186,7 @@
 }
 
 \newenvironment{preamble}[1]{%
-	\clearpage\thispagestyle{plain}\setlength\parindent{0cm}{\centering\large\textbf{\MakeUppercase{#1}}\par}\vspace{0.8cm}\normalsize\setlength\parindent{1cm}%
+	\clearpage\thispagestyle{empty}\setlength\parindent{0cm}{\centering\large\textbf{\MakeUppercase{#1}}\par}\vspace{0.8cm}\normalsize\setlength\parindent{1cm}%
 }{\normalsize}
 
 \newif\if@incontentlisting\@incontentlistingfalse

@@ -53,9 +53,9 @@ else Phương thức STRIPE (Thanh toán Thẻ Quốc tế)
     else Thanh toán Thành công (Payment Success)
         stripe --> client : Redirect về /payment/success/{orderId}
         activate client
-        client -> orderCtrl : PUT /api/order/{orderId}/complete-payment (permitAll)
+        client -> orderCtrl : PUT /api/order/{orderId}/complete-payment (Bearer JWT)
         activate orderCtrl
-        orderCtrl -> orderSvc : updateOrder(orderId, "PAID")
+        orderCtrl -> orderSvc : Kiểm tra chủ sở hữu đơn + Idempotent PAID + updateOrder(orderId, "PAID")
         orderSvc -> db : UPDATE orders SET orderStatus = 'PAID' WHERE id = ?
         db --> orderSvc : updatedOrder
         orderCtrl --> client : HTTP 200 OK (Order với trạng thái PAID)

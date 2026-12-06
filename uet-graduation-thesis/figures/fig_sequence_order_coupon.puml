@@ -60,7 +60,7 @@ cartSvc --> orderSvc : cart (danh sách món, tổng tiền)
 orderSvc -> couponRepo : findByCode(req.getCouponCode())
 couponRepo --> orderSvc : coupon
 
-orderSvc -> orderSvc : Kiểm tra tính hợp lệ & tính discount = Math.max(0, Math.min(discount, applicableTotal))
+orderSvc -> orderSvc : Kiểm tra tính hợp lệ, trần FLAT (clampFlatDiscount) & tính discount = Math.max(0, Math.min(discount, applicableTotal))
 orderSvc -> orderSvc : Tính finalPrice = Math.max(0, totalPrice - discount)
 
 orderSvc -> db : INSERT INTO orders (totalAmount, totalPrice, discountAmount, couponCode, ...)

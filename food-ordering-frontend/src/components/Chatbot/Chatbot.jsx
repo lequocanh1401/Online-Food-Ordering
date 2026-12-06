@@ -549,7 +549,7 @@ export const Chatbot = () => {
                 dislikedFoodIds: Array.from(dislikedDishIdsRef.current)
             }, { timeout: 8500 });
 
-            if (res.data && res.data.reply && res.data.engineUsed === 'GEMINI_2_5_FLASH') {
+            if (res.data && res.data.reply && res.data.engineUsed && res.data.engineUsed.startsWith('GEMINI')) {
                 const geminiDish = res.data.dish ? {
                     id: res.data.dish.id,
                     name: res.data.dish.name,

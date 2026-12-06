@@ -19,6 +19,7 @@ entity "User" as user {
   --
   fullName : VARCHAR(255)
   email : VARCHAR(255) <<Unique>>
+  avatar : VARCHAR(1000)
   password : VARCHAR(255)
   role : VARCHAR(50)
 }

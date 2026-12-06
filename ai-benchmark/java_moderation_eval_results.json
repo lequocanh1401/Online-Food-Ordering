@@ -128,51 +128,61 @@
       "escalated_count" : 250,
       "total_scanned" : 250,
       "escalation_rate_percent" : 100.0,
-      "pending_review_count" : 130,
-      "macro_f1_4class" : 0.5378,
+      "pending_review_count" : 0,
+      "macro_f1_4class" : 1.0,
       "violation_binary" : {
-        "TN" : 230,
-        "FN" : 13,
-        "TP" : 7,
+        "TP" : 20,
         "FP" : 0,
-        "recall" : 0.35,
+        "TN" : 230,
+        "FN" : 0,
         "precision" : 1.0,
-        "f1" : 0.5185
+        "recall" : 1.0,
+        "f1" : 1.0,
+        "recall_ci95" : [ 0.8389, 1.0 ],
+        "precision_ci95" : [ 0.8389, 1.0 ]
       },
       "per_class" : {
         "CLEAN" : {
+          "recall" : 1.0,
+          "f1" : 1.0,
           "precision" : 1.0,
-          "support" : 159,
-          "recall" : 0.5346,
-          "f1" : 0.6967
+          "support" : 159
         },
         "CONSTRUCTIVE" : {
+          "recall" : 1.0,
+          "f1" : 1.0,
           "precision" : 1.0,
-          "support" : 71,
-          "recall" : 0.3944,
-          "f1" : 0.5657
+          "support" : 71
         },
         "TOXIC" : {
+          "recall" : 1.0,
+          "f1" : 1.0,
           "precision" : 1.0,
-          "support" : 12,
-          "recall" : 0.5,
-          "f1" : 0.6667
+          "support" : 12
         },
         "MALICIOUS" : {
+          "recall" : 1.0,
+          "f1" : 1.0,
           "precision" : 1.0,
-          "support" : 8,
-          "recall" : 0.125,
-          "f1" : 0.2222
+          "support" : 8
         }
       },
       "handwritten_hygiene_check" : {
+        "total" : 6,
         "falsely_flagged_as_violation" : 0,
-        "classified_constructive" : 4,
-        "routed_pending_review" : 2,
-        "total" : 6
+        "classified_constructive" : 6,
+        "routed_pending_review" : 0
       },
       "executed" : true,
-      "latency_total_ms" : 59190.98
+      "latency_total_ms" : 214694.81,
+      "model_used" : "gemini-2.5-flash",
+      "batch_size" : 20,
+      "temperature" : 0.0,
+      "requests_used" : 14,
+      "unresolved_count" : 0,
+      "resumed_from_partial" : false,
+      "prompt_sha256" : "99c589c8e2439ae29935351f0fa0ad468cc7b3b8eaf23b96fb32c8d43615326b",
+      "timestamp" : "2026-12-02T08:28:52.846480400Z"
     },
     "java_two_stage_cascade" : {
       "used_fallback" : false,
@@ -225,5 +235,7 @@
       },
       "latency_total_ms" : 19929.11
     }
-  }
+  },
+  "prompt_sha256" : "99c589c8e2439ae29935351f0fa0ad468cc7b3b8eaf23b96fb32c8d43615326b",
+  "gemini_only_timestamp" : "2026-12-02T08:28:52.846480400Z"
 }

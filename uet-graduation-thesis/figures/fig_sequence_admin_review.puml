@@ -6,7 +6,7 @@ skinparam DefaultFontSize 12
 
 actor "Quản trị viên\n(Super Admin)" as admin
 participant "Super Admin UI\n(SuperAdminReviews.jsx)" as adminUI
-participant "ReviewController\n(/api/review)" as reviewCtrl
+participant "ReviewController\n(/api/reviews)" as reviewCtrl
 participant "AdminRestaurantController\n(/api/admin/restaurants)" as adminRestCtrl
 participant "ReviewService" as reviewSvc
 participant "RestaurantService" as restSvc
@@ -16,11 +16,11 @@ database "MySQL Database" as db
 
 == Kiểm duyệt và Xóa Đánh giá Vi phạm Chuẩn mực ==
 admin -> adminUI : Mở giao diện "Kiểm duyệt đánh giá" (/admin/restaurant/reviews)
-adminUI -> reviewCtrl : GET /api/reviews/all (Bearer JWT)
+adminUI -> reviewCtrl : GET /api/reviews/restaurant/{restaurantId} (sau khi nạp danh sách quán)
 activate reviewCtrl
 
-reviewCtrl -> reviewRepo : findAll()
-reviewRepo -> db : SELECT * FROM review
+reviewCtrl -> reviewRepo : findByRestaurantId(restaurantId)
+reviewRepo -> db : SELECT * FROM review WHERE restaurant_id = ?
 db --> reviewRepo : List<Review>
 reviewRepo --> reviewCtrl : List<Review>
 reviewCtrl --> adminUI : HTTP 200 OK (Danh sách toàn bộ đánh giá)
@@ -28,7 +28,7 @@ deactivate reviewCtrl
 adminUI --> admin : Hiển thị bảng đánh giá (Khách hàng, Món ăn, Số sao, Bình luận)
 
 admin -> adminUI : Nhấn nút "Xóa đánh giá vi phạm" (id = 45)
-adminUI -> reviewCtrl : DELETE /api/admin/reviews/45 (Bearer JWT)
+adminUI -> reviewCtrl : DELETE /api/reviews/45 (Bearer JWT)
 activate reviewCtrl
 
 reviewCtrl -> reviewSvc : deleteReview(45, adminUser)

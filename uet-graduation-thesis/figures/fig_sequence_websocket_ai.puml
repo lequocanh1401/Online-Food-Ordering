@@ -9,7 +9,7 @@ participant "Client React\n(AiCopilot / OrderListener)" as clientUI
 participant "Order / Food / Review\nController" as coreCtrl
 participant "OrderWebSocketHandler\n(/ws/orders)" as wsHandler
 participant "AiCopilotServiceImpl\n(Dual-Persona & Agentic)" as aiSvc
-participant "Google Gemini 2.5 Flash\n(hoặc Heuristic DSS)" as gemini
+participant "GeminiModelRouter\n(2.5 Flash / 3.5 Lite)" as gemini
 database "MySQL Database" as db
 
 == 1. Phát sóng Đơn hàng Thời gian thực & Trừ kho ACID ==
@@ -26,10 +26,10 @@ clientUI -> aiSvc : POST /api/admin/ai/copilot/chat (restaurantId hoặc null=Su
 activate aiSvc
 
 aiSvc -> db : collectRestaurantMetrics(restaurantId)\n(GMV, CSAT, Top món, Tồn kho, Đánh giá)
-aiSvc -> gemini : callGeminiApi(gemini-2.5-flash, Context Prompt)
-alt Gemini 2.5 Flash phản hồi HTTP 200
+aiSvc -> gemini : invokeGenerateContent(2.5 Flash -> Fallback 3.5 Lite khi 429/503)
+alt Gemini API phản hồi HTTP 200 (2.5 Flash hoặc 3.5 Lite)
     gemini --> aiSvc : Phân tích Markdown chuyên sâu
-else Quá hạn / Mất kết nối / Chưa cấu hình Key
+else Hết hạn mức cả 2 model / Mất kết nối / Chưa cấu hình Key
     aiSvc -> aiSvc : generateHeuristicBusinessInsight() (Fallback DSS < 5ms)
 end
 
@@ -46,13 +46,13 @@ opt Người dùng nhấn nút thực thi Tác tử AI 1-Click
         coreCtrl -> db : Cập nhật available = false (Đồng bộ Menu khách)
     else Owner: Phát hành mã tri ân khách hàng
         clientUI -> coreCtrl : POST /api/admin/coupons/restaurant/{restaurantId}
-        coreCtrl -> db : Lưu / Cập nhật mã TRIAN_AI (Giảm 15%)
+        coreCtrl -> db : Lưu / Cập nhật mã ưu đãi quán (đã kiểm soát trần FLAT)
     else Super Admin: Gỡ đánh giá vi phạm (Kèm Self-healing Sentinel)
         clientUI -> coreCtrl : DELETE /api/reviews/{reviewId}
         coreCtrl -> db : Xóa Review vi phạm & Phục hồi CSAT
     else Super Admin: Kích hoạt Mega Sale toàn sàn
         clientUI -> coreCtrl : POST /api/admin/coupons/global
-        coreCtrl -> db : Lưu / Cập nhật mã FREESHIP_AI (Freeship 15k)
+        coreCtrl -> db : Lưu / Cập nhật mã khuyến mãi toàn sàn (đã kiểm soát trần FLAT)
     end
     coreCtrl --> clientUI : HTTP 200 OK -> Hiển thị xác nhận đã thực thi
 end

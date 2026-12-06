@@ -54,6 +54,9 @@ public class CustomerChatServiceImpl implements CustomerChatService {
     @Autowired
     private CouponRepository couponRepository;
 
+    @Autowired(required = false)
+    private GeminiModelRouter geminiModelRouter;
+
     @Value("${gemini.api.key:}")
     private String geminiApiKey;
 
@@ -192,41 +195,25 @@ public class CustomerChatServiceImpl implements CustomerChatService {
                             "dishId", Map.of("type", "INTEGER", "nullable", true)),
                     "required", List.of("reply"));
 
-            Map<String, Object> requestBodyMap = Map.of(
-                    "contents", List.of(Map.of("role", "user", "parts", List.of(Map.of("text", promptContext)))),
-                    "generationConfig", Map.of(
-                            "temperature", 0.3,
-                            "topK", 30,
-                            "topP", 0.9,
-                            "maxOutputTokens", 1200,
-                            "responseMimeType", "application/json",
-                            "responseSchema", responseSchema,
-                            "thinkingConfig", Map.of("thinkingBudget", 0)));
+            Map<String, Object> baseGenConfig = Map.of(
+                    "temperature", 0.3,
+                    "topK", 30,
+                    "topP", 0.9,
+                    "maxOutputTokens", 1200,
+                    "responseMimeType", "application/json",
+                    "responseSchema", responseSchema);
 
-            String jsonPayload = objectMapper.writeValueAsString(requestBodyMap);
-            String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+            GeminiModelRouter router = this.geminiModelRouter != null ? this.geminiModelRouter : new GeminiModelRouter();
+            GeminiModelRouter.GeminiCallResult result = router.invokeGenerateContent(
+                    httpClient, objectMapper, geminiApiKey, promptContext, baseGenConfig, Duration.ofSeconds(8), true);
 
-            HttpRequest httpRequest = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .header("Content-Type", "application/json")
-                    .header("x-goog-api-key", geminiApiKey.trim())
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonPayload))
-                    .timeout(Duration.ofSeconds(8))
-                    .build();
-
-            HttpResponse<String> httpResponse = httpClient.send(httpRequest, HttpResponse.BodyHandlers.ofString());
-
-            if (httpResponse.statusCode() == 200) {
-                JsonNode root = objectMapper.readTree(httpResponse.body());
-                JsonNode candidates = root.path("candidates");
-                if (candidates.isArray() && candidates.size() > 0) {
-                    JsonNode textNode = candidates.get(0).path("content").path("parts").get(0).path("text");
-                    if (!textNode.isMissingNode()) {
-                        return parseAndGroundGenerationOutput(textNode.asText(), topFoodById);
-                    }
-                }
-            } else {
-                log.warn("Gemini RAG API returned status {}: {}", httpResponse.statusCode(), httpResponse.body());
+            if (result.isSuccess() && !result.rawText.isEmpty()) {
+                String engineSource = router.toEngineSource(result.modelUsed);
+                log.info("[AI Concierge RAG] Trả lời thành công bằng model {} ({})", result.modelUsed, engineSource);
+                return parseAndGroundGenerationOutput(result.rawText, topFoodById, engineSource);
+            } else if (result.statusCode != 0) {
+                log.warn("Gemini RAG API returned status {}: {}", result.statusCode,
+                        result.errorBody != null ? result.errorBody.substring(0, Math.min(200, result.errorBody.length())) : "");
             }
 
         } catch (Exception e) {
@@ -242,6 +229,10 @@ public class CustomerChatServiceImpl implements CustomerChatService {
      * ép về null.
      */
     public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById) {
+        return parseAndGroundGenerationOutput(rawText, topFoodById, "GEMINI_2_5_FLASH");
+    }
+
+    public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById, String engineUsed) {
         String reply = rawText != null ? rawText.trim() : "";
         Long recommendedDishId = null;
 
@@ -276,7 +267,7 @@ public class CustomerChatServiceImpl implements CustomerChatService {
                     recommendedDishId);
         }
 
-        return new ChatRagResponse(reply, recommendedFood, "GEMINI_2_5_FLASH");
+        return new ChatRagResponse(reply, recommendedFood, engineUsed != null ? engineUsed : "GEMINI_2_5_FLASH");
     }
 
     /**
