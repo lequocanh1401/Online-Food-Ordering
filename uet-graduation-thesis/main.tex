@@ -626,7 +626,7 @@ Món ăn bị chủ quán gỡ bỏ khỏi thực đơn trong lúc thao tác: H�
 \textbf{Luồng cơ bản} & 
 1. Khách hàng nhập mã (ví dụ: \tcode{GIAM10\%}) hoặc click nút ``Áp dụng'' từ danh sách mã khả dụng.\newline
 2. Giao diện mã hóa URL (\tcode{encode\allowbreak{}URIComponent}) và gửi yêu cầu thẩm định tới Backend: \tcode{/api/\allowbreak{}coupons/\allowbreak{}validate}.\newline
-3. Hệ thống tìm kiếm mã trong CSDL, kiểm tra trạng thái kích hoạt (\tcode{active == true}).\newline
+3. Hệ thống tìm kiếm mã trong CSDL, kiểm tra trạng thái kích hoạt (\tcode{active == true}); riêng ở bước tạo đơn chính thức, máy chủ kiểm tra bổ sung hạn sử dụng (\tcode{expirationDate}) và giới hạn lượt dùng (\tcode{usageLimit}, \tcode{perUserLimit}) nếu được cấu hình.\newline
 4. Hệ thống tính toán tổng tiền các món thuộc phạm vi áp dụng (theo từng nhà hàng hoặc toàn sàn).\newline
 5. Hệ thống so sánh tổng tiền này với giá trị đơn hàng tối thiểu (\tcode{minimum\allowbreak{}Order\allowbreak{}Value}).\newline
 6. Nếu thỏa mãn điều kiện, hệ thống tính toán số tiền giảm (theo \% hoặc số tiền cố định) với logic chặn biên \tcode{Math.\allowbreak{}max(0, Math.\allowbreak{}min(discount, applicable\allowbreak{}Total))}.\newline
@@ -1064,7 +1064,7 @@ Sau khi lấy \textbf{Top 12 món} đưa cho Gemini trả lời, máy chủ luô
 
 \section{Thiết kế Cơ sở Dữ liệu}
 \subsection{Mô hình Thực thể Liên kết Hoàn chỉnh (ERD)}
-Cơ sở dữ liệu của hệ thống được thiết kế theo chuẩn hóa dữ liệu quan hệ bậc ba (3NF) gồm 22 bảng/thực thể (15 thực thể chính, 5 bảng \texttt{@ElementCollection}, 1 bảng \texttt{@ManyToMany} \texttt{food\_ingredients} và 1 bảng nối \texttt{user\_addresses}; có bổ sung một số trường tính sẵn như tổng tiền hay điểm đánh giá để truy vấn nhanh hơn; lưu ý rằng khi Hibernate tự sinh DDL trên MySQL 8 theo chiến lược \texttt{GenerationType.AUTO}, cơ sở dữ liệu vật lý phát sinh thêm bảng nối \texttt{orders\_items} cùng các bảng \texttt{\_seq} cấp khóa tự tăng), đáp ứng toàn vẹn các mối quan hệ nghiệp vụ phức tạp của nền tảng ẩm thực. Sơ đồ thực thể liên kết được trình bày trong Hình~\ref{fig:erd_full}:
+Cơ sở dữ liệu của hệ thống được thiết kế theo hướng chuẩn hóa dữ liệu quan hệ bậc ba (3NF) gồm 22 bảng/thực thể (15 thực thể chính, 5 bảng \texttt{@ElementCollection}, 1 bảng \texttt{@ManyToMany} \texttt{food\_ingredients} và 1 bảng nối \texttt{user\_addresses}; có bổ sung một số trường tính sẵn như tổng tiền hay điểm đánh giá để truy vấn nhanh hơn; lưu ý rằng khi Hibernate tự sinh DDL trên MySQL 8 theo chiến lược \texttt{GenerationType.AUTO}, cơ sở dữ liệu vật lý phát sinh thêm bảng nối \texttt{orders\_items} cùng các bảng \texttt{\_seq} cấp khóa tự tăng), đáp ứng toàn vẹn các mối quan hệ nghiệp vụ phức tạp của nền tảng ẩm thực. Sơ đồ thực thể liên kết được trình bày trong Hình~\ref{fig:erd_full}:
 
 \begin{figure}[!htbp]{Mô hình Thực thể Liên kết (ERD) Hoàn chỉnh 22 Bảng của Hệ thống}
 \label{fig:erd_full}
@@ -1427,7 +1427,7 @@ Nhờ đoạn mã trên, trải nghiệm người dùng luôn đảm bảo tính
 Để chủ nhà hàng nhận đơn mới ngay lập tức mà không cần tải lại trang, hệ thống triển khai kênh truyền thông hai chiều qua WebSocket:
 \begin{itemize}
     \item \textbf{Quản lý kết nối theo từng quán:} Kết nối phải kèm JWT ở bước bắt tay (\texttt{WebSocketJwtHandshakeInterceptor}); chủ quán chỉ đăng ký được đúng nhà hàng của mình (\texttt{restaurantId}). Khi có đơn mới hoặc thay đổi trạng thái, hệ thống chỉ gửi thông báo tới đúng các màn hình thuộc nhà hàng đó.
-    \item \textbf{Phát chuông cảnh báo trên trình duyệt:} Khi nhận được tín hiệu đơn mới, giao diện tự động phát chuỗi chuông báo 3 âm bằng Web Audio API có sẵn trên trình duyệt mà không cần tải thêm tệp âm thanh MP3 từ bên ngoài.
+    \item \textbf{Phát chuông cảnh báo trên trình duyệt:} Khi nhận được tín hiệu đơn mới, giao diện tự động phát chuỗi chuông báo 3 nốt bằng Web Audio API có sẵn trên trình duyệt mà không cần tải thêm tệp âm thanh MP3 từ bên ngoài.
 \end{itemize}
 
 \subsection{Cài đặt Trợ lý AI Copilot Đa vai trò \& Kiểm duyệt Bình luận 2 Bước}
@@ -1471,7 +1471,7 @@ public ModerationRunSummary evaluateReviewsModeration(
 Bên cạnh đó, để bảo đảm vận hành ổn định trong mọi tình huống:
 \begin{itemize}
     \item \textbf{Giữ lại Khiếu nại Vệ sinh Có thật \& Làm sạch Trích đoạn Đánh giá:} Hàm \texttt{computeStage1TextScore()} đánh giá thuần văn bản (loại bỏ thiên vị số sao) và đặt ngưỡng an toàn riêng cho ca phản ánh ngộ độc/dị vật (\texttt{score >= 0.45} để đưa lên Gemini xác minh hoặc giữ ở hàng đợi \texttt{PENDING\_REVIEW} khi mất API). Đồng thời, \texttt{sanitizeReviewSnippet()} ẩn số điện thoại (\texttt{[SĐT]}), email (\texttt{[EMAIL]}), xóa thẻ \texttt{<<<AGENT\_ACTION>>>} giả mạo và loại đánh giá vi phạm Tầng 1 khỏi ngữ cảnh Prompt để chống bị bình luận độc hại chèn lệnh giả đánh lừa AI.
-    \item \textbf{Cập nhật Mã trùng tên \& Giới hạn Mức Giảm giá Tối đa:} Tại \texttt{CouponServiceImpl.java}, khi tái kích hoạt mã trùng tên (\texttt{TRIAN\_AI}, \texttt{FREESHIP\_AI}), hệ thống tự động cập nhật lại ngưỡng động thay vì ném lỗi trùng khóa; đồng thời hàm \texttt{validateCouponSafety()} (phối hợp \texttt{clampFlatDiscount()} ở Copilot) chặn mã phần trăm vượt quá \textbf{50\%}, áp trần tiền mặt tối đa (\texttt{500.000đ} cấp quán / \texttt{1.000.000đ} toàn sàn) và không vượt quá \textbf{50\% giá trị đơn tối thiểu}.
+    \item \textbf{Cập nhật Mã trùng tên \& Giới hạn Mức Giảm giá Tối đa:} Tại \texttt{CouponServiceImpl.java}, khi tái kích hoạt mã trùng tên (như mã sự kiện hoặc \texttt{MEGASALE\_100K}), hệ thống tự động cập nhật lại ngưỡng động thay vì ném lỗi trùng khóa; đồng thời hàm \texttt{validateCouponSafety()} (phối hợp \texttt{clampFlatDiscount()} ở Copilot) chặn mã phần trăm vượt quá \textbf{50\%}, áp trần tiền mặt tối đa (\texttt{500.000đ} cấp quán / \texttt{1.000.000đ} toàn sàn) và không vượt quá \textbf{50\% giá trị đơn tối thiểu}.
 \end{itemize}
 
 Phía giao diện người dùng \texttt{AiCopilot.jsx}, Tác tử AI hỗ trợ đầy đủ \textbf{Bộ 4 Tác tử AI Hành động 1-Click} (người quản trị xác nhận trước khi lưu):
