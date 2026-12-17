@@ -1,0 +1,922 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{vntex}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,tabularx,tikz,pgfplots,listings,colortbl}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.18}
+
+% Bảng màu sáng chuẩn máy chiếu học thuật (tương phản cao, sắc nét)
+\definecolor{darkbg}{HTML}{FFFFFF}    % Nền trắng tinh
+\definecolor{ink}{HTML}{1E293B}       % Chữ chính xanh than đậm
+\definecolor{rose}{HTML}{0F766E}      % Xanh ngọc đậm (chủ đạo học thuật)
+\definecolor{ochre}{HTML}{D97706}     % Vàng hổ phách nhấn phụ
+\definecolor{muted}{HTML}{64748B}     % Xám trung tính (chú thích)
+\definecolor{rulegray}{HTML}{CBD5E1}  % Viền xám mảnh
+\definecolor{wash}{HTML}{F8FAFC}      % Nền thẻ xám rất nhạt
+\definecolor{rosewash}{HTML}{F0FDFA}  % Nền hộp takeaway xanh ngọc nhạt
+\definecolor{danger}{HTML}{DC2626}    % Đỏ cảnh báo / mũi tên cấm
+\definecolor{dangerwash}{HTML}{FEE2E2}% Nền đỏ nhạt
+
+\setbeamercolor{normal text}{fg=ink,bg=darkbg}
+\setbeamercolor{background canvas}{bg=darkbg}
+\setbeamercolor{structure}{fg=rose}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{block body}{bg=rosewash,fg=ink}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{rose}\scriptsize$\bullet$}
+\setbeamersize{text margin left=0.65cm,text margin right=0.65cm}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.16cm}\insertframetitle\par\vspace{0.10cm}{\color{rulegray}\hrule}\vspace{0.12cm}%
+}
+\newif\ifinbackup\inbackupfalse
+\setbeamertemplate{footline}{%
+  \hbox to \paperwidth{%
+    \hskip0.65cm\raisebox{0.15cm}{\color{muted}\fontsize{7.5}{9}\selectfont\insertsectionhead}%
+    \hfil\raisebox{0.15cm}{\color{muted}\fontsize{7.5}{9}\selectfont%
+      \ifinbackup
+        B\the\numexpr\insertframenumber-18\relax\,/\,8%
+      \else
+        \insertframenumber\,/\,17%
+      \fi
+    }\hskip0.65cm%
+  }%
+}
+
+\setlength{\parskip}{0.11cm}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\takeaway}[1]{%
+  \par\vspace{0.10cm}%
+  \begin{beamercolorbox}[sep=0.13cm,wd=\linewidth]{block body}\footnotesize #1\end{beamercolorbox}%
+}
+\newcommand{\lead}[1]{{\color{rose}\bfseries #1}}
+\newcommand{\subhead}[1]{{\small\bfseries\color{ink}#1}\par}
+
+\tikzset{
+  arr/.style={-{Stealth[length=2mm]},thick,draw=ink},
+  softarr/.style={-{Stealth[length=1.7mm]},draw=muted},
+  banarr/.style={-{Stealth[length=2mm]},thick,dashed,draw=danger},
+  stage/.style={draw=rulegray,fill=wash,text=ink,rounded corners=2pt,minimum height=0.72cm,align=center,font=\footnotesize,inner sep=6pt},
+  accent/.style={stage,draw=rose,fill=rosewash,text=ink}
+}
+
+\lstset{
+  basicstyle=\ttfamily\fontsize{6.5}{7.8}\selectfont\color{ink},
+  backgroundcolor=\color{wash},
+  frame=single,
+  rulecolor=\color{rulegray},
+  breaklines=true,
+  showstringspaces=false,
+  keywordstyle=\color{rose}\bfseries,
+  commentstyle=\color{muted}\itshape
+}
+
+\pgfplotsset{
+  lightaxis/.style={
+    axis line style={draw=rulegray},
+    tick style={draw=none},
+    tick label style={font=\scriptsize,text=muted},
+    label style={font=\footnotesize,text=ink},
+    grid style={rulegray!70},
+    xmajorgrids=true,
+    axis x line*=bottom,
+    axis y line*=left
+  }
+}
+
+\hypersetup{
+  pdftitle={Nghiên cứu và phát triển nền tảng thương mại điện tử F\&B tích hợp quản trị thông minh},
+  pdfauthor={Lê Quốc Anh}
+}
+
+\begin{document}
+
+% ==============================================================================
+% SLIDE 1: TRANG BÌA
+% ==============================================================================
+\section{Bài toán \& Thách thức}
+\begin{frame}[plain]
+\vspace{0.20cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.66\textwidth}
+    \begin{tabular}{@{}l@{\hspace{0.28cm}}l@{}}
+      \raisebox{-0.35\height}{\includegraphics[height=1.10cm]{UET logo.pdf}} &
+      \parbox[c]{7.5cm}{\scriptsize\color{rose}\bfseries ĐẠI HỌC QUỐC GIA HÀ NỘI\\TRƯỜNG ĐẠI HỌC CÔNG NGHỆ (UET -- VNU)}
+    \end{tabular}\par
+    \vspace{0.38cm}
+    {\fontsize{17}{22}\selectfont\bfseries Nghiên cứu và phát triển nền tảng\\thương mại điện tử F\&B\\tích hợp quản trị thông minh\par}
+    \vspace{0.26cm}
+    {\color{rose}\rule{2.2cm}{1.5pt}}\par
+    \vspace{0.24cm}
+    {\scriptsize\color{muted}\bfseries KHÓA LUẬN TỐT NGHIỆP ĐẠI HỌC\\NGÀNH CÔNG NGHỆ THÔNG TIN\par}
+  \end{column}
+
+  \begin{column}{0.32\textwidth}
+    \vspace{1.45cm}
+    \begin{tikzpicture}
+      \node[
+        draw=rulegray,
+        fill=wash,
+        text=ink,
+        rounded corners=3pt,
+        inner sep=10pt,
+        text width=\dimexpr\linewidth-20pt\relax,
+        align=left
+      ] {
+        {\footnotesize\color{rose}\bfseries THÔNG TIN ĐỀ TÀI\par}
+        \vspace{0.20cm}
+        {\footnotesize
+        \textbf{Sinh viên thực hiện:}\\
+        Lê Quốc Anh -- 23020005\\[8pt]
+        \textbf{Giảng viên hướng dẫn:}\\
+        TS. Mẫn Đức Chức\\[8pt]
+        \textbf{Thời gian:}\\
+        Hà Nội, 12/2026
+        \par}
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 2: ĐẶT VẤN ĐỀ - 4 THÁCH THỨC THỰC TIỄN
+% ==============================================================================
+\begin{frame}{Thách thức thực tiễn trong chuyển đổi số F\&B}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.35cm]{
+        \lead{1. Sai lệch khuyến mãi và rủi ro thanh toán}\\[5pt]
+        {\scriptsize\color{muted}\raggedright Thay đổi giỏ hàng sau khi áp mã dễ gây thất thoát doanh thu; giao dịch trực tuyến đòi hỏi bảo mật thông tin thẻ và đối soát trạng thái đơn chính xác.}
+      };
+    \end{tikzpicture}
+    \par\vspace{0.22cm}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.45cm]{
+        \lead{3. Hạn chế khi tìm kiếm thực đơn tự nhiên}\\[5pt]
+        {\scriptsize\color{muted}\raggedright Thực khách thường mô tả theo khẩu vị, bữa ăn khiến tìm khớp chữ dễ trả về rỗng; dùng AI thuần túy lại dễ suy diễn món ăn không có thật.}
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.45cm]{
+        \lead{2. Xung đột tồn kho và độ trễ điều phối bếp}\\[5pt]
+        {\scriptsize\color{muted}\raggedright Nhiều đơn đặt đồng thời giờ cao điểm dễ gây bán vượt nguyên liệu thực tế; nhận thông báo đơn chậm làm gián đoạn nhịp chế biến của bếp.}
+      };
+    \end{tikzpicture}
+    \par\vspace{0.22cm}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.45cm]{
+        \lead{4. Khoảng trống hỗ trợ quyết định quản trị}\\[5pt]
+        {\scriptsize\color{muted}\raggedright Dữ liệu doanh thu và tồn kho thường chỉ dừng ở bảng thống kê thô, chưa chuyển hóa thành cảnh báo sớm hay đề xuất hành động kịp thời.}
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 3: KIẾN TRÚC VÀ PHẠM VI HỆ THỐNG
+% ==============================================================================
+\section{Giải pháp hệ thống}
+\begin{frame}{Kiến trúc và phạm vi hệ thống}
+\begin{center}
+\begin{tikzpicture}
+  \node[stage,text width=3.2cm,minimum height=2.25cm] (fe) {
+    \lead{Tầng trình diễn (SPA)}\\[4pt]
+    {\scriptsize React 19, Vite 8\\Redux Toolkit, MUI 9\\WebSocket Client}
+  };
+  \node[accent,right=1.45cm of fe,text width=3.5cm,minimum height=2.25cm] (be) {
+    \lead{Tầng nghiệp vụ (Backend)}\\[4pt]
+    {\scriptsize Spring Boot 3.4 (Java 17)\\Spring Security + JWT\\WebSocket, AI Router}
+  };
+  \node[stage,right=1.45cm of be,text width=3.5cm,minimum height=2.25cm] (db) {
+    \lead{Dữ liệu \& dịch vụ ngoài}\\[4pt]
+    {\scriptsize MySQL 8.0 (22 bảng 3NF)\\Stripe Checkout\\Gemini 2.5 / 3.5\\\& Embedding}
+  };
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},thick,draw=ink] (fe) -- node[above=3pt,font=\scriptsize]{REST} node[below=3pt,font=\scriptsize]{WS} (be);
+  \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},thick,draw=ink] (be) -- node[above=3pt,font=\scriptsize]{JDBC} node[below=3pt,font=\scriptsize]{HTTPS} (db);
+\end{tikzpicture}
+\end{center}
+\vspace{0.24cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    {\scriptsize\raggedright \lead{Phạm vi người dùng:} 4 vai trò -- Khách vãng lai (duyệt mở), Khách hàng, Chủ nhà hàng, Quản trị sàn.}
+  \end{column}
+  \begin{column}{0.38\textwidth}
+    {\scriptsize\raggedright \lead{Nhóm giải pháp:} giao dịch \& khuyến mãi; kho \& thời gian thực; AI tìm món (RAG); AI quản trị, trên nền bảo mật và phân quyền đa nhà hàng.}
+  \end{column}
+  \begin{column}{0.27\textwidth}
+    {\scriptsize\raggedright \lead{Kiểm thử \& đo lường:} JUnit 5, MockMvc, Mockito, JaCoCo 0.8.12.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 4: BẢO MẬT XÁC THỰC VÀ PHÂN QUYỀN ĐA NHÀ HÀNG
+% ==============================================================================
+\section{Bảo mật \& phân quyền}
+\begin{frame}{Bảo mật xác thực và phân quyền đa nhà hàng}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Xác thực phi trạng thái:} Dùng JWT kèm băm mật khẩu BCrypt; chặn tự đăng ký quyền quản trị từ bên ngoài.
+      \item \textbf{Cách ly dữ liệu theo quán (chống IDOR):} Xác minh đúng chủ sở hữu nhà hàng trên API quản trị, chặn truy cập chéo quán.
+      \item \textbf{Duyệt mở an toàn:} Khi token lỗi hoặc hết hạn, hệ thống tự hạ về chế độ khách để vẫn xem được thực đơn; các API riêng tư vẫn yêu cầu xác thực.
+      \item \textbf{Bảo vệ vận hành:} Khóa endpoint khởi tạo dữ liệu (chỉ Admin), ẩn chi tiết lỗi SQL nội bộ và ẩn giỏ hàng trên giao diện quản trị.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \subhead{Phân tầng kiểm soát truy cập}
+    \vspace{0.06cm}
+    \begin{tikzpicture}[node distance=0.35cm]
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left] (t1) {
+        \lead{Tầng 1 -- Công khai (Khách vãng lai)}\\[2pt]
+        {\scriptsize Xem nhà hàng, thực đơn, đánh giá, mã ưu đãi và chat AI (không cần đăng nhập).}
+      };
+      \node[stage,below=0.35cm of t1,text width=\dimexpr\linewidth-14pt\relax,align=left] (t2) {
+        \lead{Tầng 2 -- Người dùng xác thực (JWT)}\\[2pt]
+        {\scriptsize Giỏ hàng, đặt đơn, thanh toán, lịch sử đơn (chặn nếu chưa xác thực).}
+      };
+      \node[accent,below=0.35cm of t2,text width=\dimexpr\linewidth-14pt\relax,align=left] (t3) {
+        \lead{Tầng 3 -- Quản trị (RBAC + Chủ sở hữu)}\\[2pt]
+        {\scriptsize Quản lý quán, tồn kho, AI Copilot và kiểm duyệt sàn (sai quyền hoặc chéo quán $\rightarrow$ 403).}
+      };
+      \draw[arr] (t1) -- (t2);
+      \draw[arr] (t2) -- (t3);
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 5: KHUYẾN MÃI, THANH TOÁN & TRẠNG THÁI ĐƠN HÀNG
+% ==============================================================================
+\section{Giao dịch \& thời gian thực}
+\begin{frame}{Kiểm soát khuyến mãi, thanh toán và trạng thái đơn hàng}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Khuyến mãi hai cấp độ:} Tách mã riêng quán và mã toàn sàn; giao diện tự gỡ mã nếu giỏ hàng thiếu điều kiện, máy chủ kiểm tra độc lập trước khi tính tiền.
+      \item \textbf{Thanh toán Stripe và COD:} Ủy thác xử lý thẻ qua Stripe (chuẩn PCI DSS); bước xác nhận kiểm tra đúng chủ đơn, đối soát trực tiếp phiên thanh toán với Stripe và chỉ ghi nhận một lần; tự hủy và hoàn kho đối với đơn bỏ dở quá hạn.
+      \item \textbf{Kiểm soát trạng thái đơn:} Khóa cố định đơn đã hoàn thành hoặc đã hủy để tránh đổi ngược; chặn đơn Stripe chưa thanh toán nhảy cóc sang bước giao hàng.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \subhead{Máy trạng thái đơn hàng}
+    \begin{center}
+    \begin{tikzpicture}[node distance=0.45cm]
+      \node[stage,text width=2.0cm] (p) {\texttt{PENDING}};
+      \node[accent,below=0.45cm of p,text width=2.0cm] (paid) {\texttt{PAID}};
+      \node[stage,below=0.45cm of paid,text width=2.6cm] (del) {\texttt{OUT\_FOR\_DELIVERY}};
+      \node[stage,below=0.45cm of del,text width=2.0cm] (comp) {\texttt{COMPLETED}};
+      \node[stage,right=0.70cm of paid,text width=1.9cm] (can) {\texttt{CANCELLED}};
+
+      \draw[arr] (p) -- (paid);
+      \draw[arr] (paid) -- (del);
+      \draw[arr] (del) -- (comp);
+      \draw[softarr] (p.east) -| (can.north);
+      \draw[softarr] (p.south east) to[bend left=22] node[pos=0.82,right,font=\tiny,text=muted,xshift=1pt,yshift=-2pt]{COD} (del.north east);
+      \draw[banarr] (p.west) to[bend right=35] node[left,font=\tiny,text=danger,align=center]{Cấm\\(Stripe)} (del.west);
+    \end{tikzpicture}
+    \end{center}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 6: QUẢN LÝ KHO NGUYÊN LIỆU & KHẤU TRỪ NGUYÊN TỬ (ACID)
+% ==============================================================================
+\begin{frame}[fragile]{Quản lý kho nguyên liệu và khấu trừ nguyên tử (ACID)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.51\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Tránh khóa chéo (Deadlock):} Gom nguyên liệu của đơn hàng và sắp xếp theo ID tăng dần để các giao dịch đồng thời luôn xin khóa dòng trên MySQL theo cùng một thứ tự.
+      \item \textbf{Trừ kho một bước có điều kiện:} Thực thi cập nhật nguyên tử trong cùng một giao dịch; nếu bất kỳ nguyên liệu nào không đủ tồn kho, toàn bộ đơn được hoàn tác (rollback) để không bị âm kho.
+      \item \textbf{Tự động hóa vận hành:} Tự động khóa bán món khi nguyên liệu chạm mức 0, tự hoàn trả tồn kho khi đơn bị hủy và lưu nhật ký xuất nhập kho.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.46\textwidth}
+    \subhead{Câu lệnh trừ kho nguyên tử (1 bước)}
+\begin{lstlisting}[language=SQL,escapeinside={(*@}{@*)}]
+UPDATE IngredientsItem i
+SET i.inStock = CASE
+      WHEN (i.quantity - :qty) > 0.0
+      THEN true ELSE false END,
+    i.quantity = i.quantity - :qty
+(*@\textbf{WHERE i.id = :id AND i.quantity >= :qty}@*)
+\end{lstlisting}
+    \takeaway{\lead{Kiểm chứng MySQL InnoDB:} 100 luồng trừ kho đồng thời / 50 tồn kho $\rightarrow$ \textbf{50 thành công, 50 từ chối, tồn kho cuối = 0 (141,92 ms)}.}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% ==============================================================================
+% SLIDE 7: THÔNG BÁO ĐƠN HÀNG THỜI GIAN THỰC QUA WEBSOCKET
+% ==============================================================================
+\begin{frame}{Thông báo đơn hàng thời gian thực qua WebSocket}
+\begin{center}
+\begin{tikzpicture}[node distance=0.45cm]
+  \node[stage,text width=2.3cm] (n1) {\lead{Tạo đơn}\\{\scriptsize Khách đặt hàng}};
+  \node[stage,right=0.45cm of n1,text width=2.8cm] (n2) {\lead{Định tuyến quán}\\{\scriptsize Phiên đồng thời}};
+  \node[accent,right=0.45cm of n2,text width=2.8cm] (n3) {\lead{Kênh WebSocket}\\{\scriptsize Xác thực JWT}};
+  \node[stage,right=0.45cm of n3,text width=2.6cm] (n4) {\lead{Màn hình bếp}\\{\scriptsize Chuông báo 3 nốt}};
+  \draw[arr] (n1) -- (n2);
+  \draw[arr] (n2) -- (n3);
+  \draw[arr] (n3) -- (n4);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.08cm}
+{\footnotesize
+\begin{itemize}
+  \item \textbf{Kênh hai chiều thời gian thực:} Duy trì kết nối liên tục, loại bỏ độ trễ và gánh nặng băng thông của cơ chế thăm dò định kỳ (HTTP Polling).
+  \item \textbf{Xác thực ngay khi kết nối:} Kiểm tra JWT ở bước bắt tay (chặn 401) và xác minh đúng chủ sở hữu nhà hàng để tránh nhận nhầm đơn của quán khác.
+  \item \textbf{Phát sóng chọn lọc và cảnh báo tức thời:} Chỉ đẩy thông báo đến đúng nhà hàng mục tiêu và tự dọn phiên ngắt kết nối; trình duyệt tự tạo chuông 3 nốt qua Web Audio API và tự kết nối lại mỗi 3 giây.
+\end{itemize}
+}
+\takeaway{\scriptsize\lead{Hiệu năng đo thực tế:} Độ trễ đẩy tin trung bình \textbf{0,72 ms} \,|\, P50: \textbf{0,30 ms} \,|\, Bắt tay JWT: \textbf{78,69 ms}.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 8: AI CONCIERGE - ĐỘNG LỰC VÀ KIẾN TRÚC TRUY HỒI HYBRID RAG
+% ==============================================================================
+\section{AI tìm món (Hybrid RAG)}
+\begin{frame}{AI Concierge: Động lực và kiến trúc truy hồi Hybrid RAG}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Hạn chế của cách tìm đơn lẻ:} Tìm khớp chuỗi dễ trả rỗng với câu mô tả tự nhiên; tìm tách từ đánh đồng từ chung với từ khóa chính; LLM thuần dễ suy diễn món ăn không có thật.
+      \item \textbf{Giải pháp Hybrid RAG:} Tách 2 pha -- truy hồi món có thật từ CSDL bằng kết hợp từ khóa và ngữ nghĩa, rồi chỉ cho phép LLM tư vấn trên tập ứng viên này.
+      \item \textbf{Tối ưu triển khai và dự phòng:} Chuẩn hóa ngữ cảnh món ăn (tên, quán, nguyên liệu, mô tả), tự làm mới bộ nhớ đệm vector khi thực đơn đổi; gắn liên kết mở thẳng tới món và có lớp dự phòng chấm điểm đa tiêu chí khi ngoại tuyến.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.50\textwidth}
+    \subhead{Sơ đồ quy trình Hybrid RAG}
+    \begin{center}
+    \begin{tikzpicture}
+      \node[stage,text width=5.0cm] (q) {\textbf{Câu hỏi khách} (\textit{``món nhẹ bụng''})};
+      \node[stage,below=0.45cm of q,xshift=-1.35cm,text width=2.3cm] (bm) {\lead{BM25 (0,20)}\\{\tiny Khớp từ khóa}};
+      \node[stage,below=0.45cm of q,xshift=1.35cm,text width=2.3cm] (de) {\lead{Dense (0,80)}\\{\tiny Vector ngữ nghĩa}};
+      \node[accent,below=1.75cm of q,text width=5.0cm] (rrf) {\lead{Weighted RRF ($k=60$)} $\rightarrow$ Top 12 món thật};
+      \node[stage,below=0.45cm of rrf,text width=5.0cm] (llm) {\textbf{Gemini tư vấn} + liên kết mở thẳng tới món};
+      \draw[arr] (q.south) -- (bm.north);
+      \draw[arr] (q.south) -- (de.north);
+      \draw[arr] (bm.south) -- (rrf.north -| bm.south);
+      \draw[arr] (de.south) -- (rrf.north -| de.south);
+      \draw[arr] (rrf) -- (llm);
+    \end{tikzpicture}
+    \end{center}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 9: CƠ CHẾ XẾP HẠNG BM25, COSINE, WEIGHTED RRF VÀ CHỐNG BỊA MÓN
+% ==============================================================================
+\begin{frame}{Cơ chế xếp hạng BM25, Cosine, Weighted RRF và chống bịa món}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=1.65cm]{
+        \lead{Okapi BM25 ($k_1 = 1{,}5;\; b = 0{,}75$)}\\[3pt]
+        {\scriptsize Cân bằng tần suất từ và độ hiếm $\text{IDF}(t)$ -- giảm trọng số từ chung (``món'', ``ăn''), nâng từ khóa chính (``bò'', ``sườn'').}
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=1.65cm]{
+        \lead{Độ tương đồng Cosine}\\[3pt]
+        {\scriptsize $\cos(u, v) = \frac{u \cdot v}{\Vert u \Vert \Vert v \Vert}$ đo độ gần ngữ nghĩa giữa vector câu hỏi và vector mô tả món ăn.}
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+
+\vspace{0.12cm}
+\begin{center}
+  {\small \textbf{Hợp nhất Weighted RRF ($k = 60$):}} \quad
+  $\displaystyle \text{Score}_{\text{RRF}}(d) = \frac{0{,}20}{60 + \text{rank}_{\text{BM25}}(d)} + \frac{0{,}80}{60 + \text{rank}_{\text{Dense}}(d)}$
+\end{center}
+
+\takeaway{\lead{Chống bịa món thực tế:} Chỉ cho Gemini tư vấn trên Top 12 ứng viên, bắt buộc kiểm chứng mã món ở máy chủ để hiển thị ảnh và giá thật từ CSDL; câu hỏi ngoài thực đơn sẽ từ chối trung thực thay vì suy diễn.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 10: THỰC NGHIỆM HYBRID RAG TRÊN KHO 1.000 MÓN ĂN
+% ==============================================================================
+\begin{frame}{Thực nghiệm Hybrid RAG trên kho 1.000 món ăn}\relax
+{\scriptsize \textbf{Thiết lập:} 100 truy vấn (40 khớp tên + 60 mô tả tự nhiên) $\times$ 1.000 món; nhánh ngữ nghĩa đo ngoại tuyến bằng LSA 256d (TF-IDF + TruncatedSVD) thay cho embedding trực tuyến nhằm kiểm soát hạn mức API và bảo đảm tính lặp lại.}
+\begin{table}
+  \centering\footnotesize
+  \begin{tabular}{@{}lcccc>{\columncolor{rosewash}}c@{}}
+    \toprule
+    \textbf{Chỉ số} & \textbf{SQL Exact} & \textbf{SQL Token} & \textbf{Sparse BM25} & \textbf{Dense LSA} & \textbf{Weighted RRF} \\
+    \midrule
+    Tỷ lệ không tìm thấy (100 câu) & 90,0\% & 2,0\% & 2,0\% & \textbf{0,0\%} & \textbf{0,0\%} \\
+    \midrule
+    Hit@1 -- Mô tả tự nhiên (60 câu) & 0,0\% & 75,0\% & 81,7\% & \textbf{86,7\%} & \textbf{86,7\%} \\
+    Hit@3 -- Mô tả tự nhiên (60 câu) & 0,0\% & 90,0\% & 90,0\% & 90,0\% & \textbf{91,7\%} \\
+    MRR -- Mô tả tự nhiên (60 câu) & 0,000 & 0,831 & 0,874 & 0,896 & \textbf{0,899} \\
+    \midrule
+    Hit@1 -- Khớp tên món (40 câu) & 25,0\% & 80,0\% & \textbf{87,5\%} & 75,0\% & 75,0\% \\
+    Hit@3 -- Khớp tên món (40 câu) & 25,0\% & 82,5\% & \textbf{95,0\%} & 80,0\% & 80,0\% \\
+    MRR -- Khớp tên món (40 câu) & 0,250 & 0,830 & \textbf{0,908} & 0,779 & 0,785 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: ĐIỀU TUYẾN ĐA TẦNG VÀ TRỢ LÝ QUẢN TRỊ AI COPILOT
+% ==============================================================================
+\section{AI quản trị}
+\begin{frame}{Điều tuyến đa tầng và trợ lý quản trị AI Copilot}
+\begin{center}
+\begin{tikzpicture}[node distance=0.35cm]
+  \node[accent,text width=3.5cm] (l1) {\lead{Lớp 1 (chính):}\\{\scriptsize Gemini 2.5 Flash}};
+  \node[stage,right=0.4cm of l1,text width=3.9cm] (l2) {\lead{Lớp 2 (dự phòng đám mây):}\\{\scriptsize Gemini 3.5 Flash Lite (429/503)}};
+  \node[stage,right=0.4cm of l2,text width=4.0cm] (l3) {\lead{Lớp 3 (dự phòng cục bộ):}\\{\scriptsize Bộ quy tắc Java (MySQL thật)}};
+  \draw[arr] (l1) -- (l2);
+  \draw[arr] (l2) -- (l3);
+\end{tikzpicture}
+\end{center}
+\vspace{0.08cm}
+{\footnotesize
+\begin{itemize}
+  \item \textbf{Hỏi đáp và phân tích dữ liệu thật:} Tự do hỏi đáp về doanh thu, đơn hàng, món bán chạy, tồn kho và điểm đánh giá trực tiếp từ dữ liệu MySQL thực tế (không sinh số liệu mẫu với quán mới).
+  \item \textbf{Hỗ trợ chủ quán (dựng sẵn tác vụ):} Tự rà soát nguyên liệu sắp cạn để gom sẵn món cần tạm khóa; gợi ý tạo mã giảm giá riêng cho quán dựa trên giá trị đơn trung bình thực tế.
+  \item \textbf{Hỗ trợ quản trị sàn (dựng sẵn tác vụ):} Tự lọc sẵn hàng đợi đánh giá vi phạm để duyệt gỡ từng mục; gợi ý tạo mã giảm giá toàn sàn dựa trên giá trị đơn trung bình toàn hệ thống.
+  \item \textbf{Con người phê duyệt (Human-in-the-Loop):} AI không tự ý ghi sửa CSDL; chỉ tạo đề xuất hành động có cấu trúc để máy chủ kiểm tra lại và chờ người quản trị bấm xác nhận 1-Click.
+\end{itemize}
+}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 12: AI SENTINEL - KIỂM DUYỆT BÌNH LUẬN 2 TẦNG
+% ==============================================================================
+\begin{frame}{AI Sentinel: Kiểm duyệt bình luận 2 tầng}\relax
+{\footnotesize
+\begin{itemize}
+  \item \textbf{Tầng 1 (Sàng lọc tất cả bình luận):} Đánh giá nội dung qua câu mẫu và từ khóa (không xét số sao); cho qua bình luận bình thường, chỉ đẩy các ca nghi vấn và phản ánh vệ sinh thực phẩm lên Tầng 2.
+  \item \textbf{Tầng 2 (Kiểm tra lại bằng Gemini):} Xử lý theo lô các ca từ Tầng 1 để bỏ qua góp ý xây dựng hoặc khiếu nại vệ sinh hợp lệ, chỉ đưa các bình luận vi phạm vào hàng đợi chờ quản trị viên duyệt.
+\end{itemize}
+}
+\vspace{0.08cm}
+\begin{center}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Phương pháp (250 mẫu)} & \textbf{\% gửi AI} & \textbf{Vio. P} & \textbf{Vio. R} & \textbf{Vio. $F_1$} & \textbf{Macro-$F_1$} & \textbf{Xóa oan VS} \\
+    \midrule
+    Số sao $\le 2$ & 0\% & 24,3\% & 85,0\% & 37,8\% & 29,5\% & \cellcolor{dangerwash}\textbf{6/6} \\
+    Danh sách cấm Regex & 0\% & 53,3\% & 40,0\% & 45,7\% & 32,8\% & \cellcolor{dangerwash}\textbf{4/6} \\
+    TF-IDF + Logistic Reg. & 0\% & 39,1\% & 90,0\% & 54,5\% & 63,7\% & 0/6 \\
+    Chỉ Gemini (98,24 s) & 100\% & 100,0\% & 100,0\% & 100,0\% & 99,2\% & 0/6 \\
+    \rowcolor{rosewash} \textbf{Kiểm duyệt 2 tầng (14,66 s)} & \textbf{17,6\%} & \textbf{100,0\%} & \textbf{75,0\%} & \textbf{85,7\%} & \textbf{76,5\%} & \textbf{0/6} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 15: KIỂM THỬ TỰ ĐỘNG VÀ ĐỘ PHỦ MÃ NGUỒN (JACOCO)
+% ==============================================================================
+\section{Kiểm thử \& đo lường}
+\begin{frame}{Kiểm thử tự động và độ phủ mã nguồn (JaCoCo)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.37\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \lead{32/32} ca kiểm thử mặc định đạt PASS trên 7 bộ kiểm thử tự động (bảo mật, thanh toán, AI, WebSocket, tồn kho và khuyến mãi).
+      \item \lead{2/2} bộ chạy thực nghiệm đo hiệu năng và kiểm duyệt (chạy theo cờ) đạt PASS.
+      \item \textbf{JaCoCo 0.8.12:} Toàn dự án (66 lớp) đạt \textbf{34,4\%} dòng lệnh; 8 mô-đun cốt lõi đạt \textbf{56,6\% -- 100,0\%}.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.61\textwidth}
+    \begin{tikzpicture}
+      \begin{axis}[
+        lightaxis,
+        xbar,
+        width=0.92\linewidth,
+        height=4.8cm,
+        bar width=8pt,
+        xmin=0, xmax=118,
+        xlabel={Độ phủ dòng lệnh (\%)},
+        symbolic y coords={Truy hồi RAG, Phân quyền chủ quán, Trợ lý AI Copilot, Xử lý WebSocket, Xác thực WebSocket, Điều tuyến mô hình AI, Xác thực JWT, Cấu hình bảo mật},
+        ytick=data,
+        yticklabel style={font=\tiny},
+        nodes near coords,
+        every node near coord/.append style={font=\tiny\bfseries,text=ink}
+      ]
+        \addplot[fill=rose,draw=none] coordinates {
+          (56.6,Truy hồi RAG)
+          (59.3,Phân quyền chủ quán)
+          (60.9,Trợ lý AI Copilot)
+          (68.4,Xử lý WebSocket)
+          (86.7,Xác thực WebSocket)
+          (89.2,Điều tuyến mô hình AI)
+          (100.0,Xác thực JWT)
+          (100.0,Cấu hình bảo mật)
+        };
+      \end{axis}
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 16: ĐO ĐẠC ĐỘ TRỄ HỆ THỐNG VÀ TRANH CHẤP MYSQL INNODB
+% ==============================================================================
+\begin{frame}{Đo đạc độ trễ hệ thống và tranh chấp MySQL InnoDB}\relax
+{\scriptsize \textbf{Môi trường đo:} Máy chủ ứng dụng + MySQL 8.0 InnoDB thật trên máy đơn cục bộ (cỡ mẫu $n = 10$--$20$, chưa gồm độ trễ mạng Internet công cộng).}
+\begin{table}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{@{}lccc>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Tác vụ đo lường} & \textbf{Mẫu} & \textbf{Mean / P50} & \textbf{P95 / Max} & \textbf{Ghi nhận} \\
+    \midrule
+    Tải danh sách nhà hàng & 20 & 132,58 / 130,81 ms & 157,98 / 174,08 ms & 16 quán kèm địa chỉ \\
+    Tải thực đơn theo quán & 20 & 36,51 / 35,75 ms & 45,17 / 62,41 ms & Ổn định dưới 65 ms \\
+    Chỉ số nhanh AI Copilot & 10 & 15,92 / 16,42 ms & 18,98 / 18,98 ms & Lưu đệm cache 2 phút \\
+    Tư vấn thực đơn (Hybrid RAG) & 10 & 848,06 / 817,85 ms & 990,25 / 990,25 ms & Gồm gọi Gemini $< 1$ s \\
+    Đẩy thông báo WebSocket & 10 & 0,72 / 0,30 ms & 4,48 / 4,48 ms & Bắt tay JWT 78,69 ms \\
+    \rowcolor{rosewash} \textbf{Tranh chấp kho InnoDB (100/50)} & \textbf{100} & \textbf{Tổng: 141,92 ms} & \textbf{--} & \textbf{50 đạt, 50 từ chối, kho = 0} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\end{frame}
+
+% ==============================================================================
+
+% ==============================================================================
+% SLIDE 18: HẠN CHẾ HIỆN TẠI VÀ ĐỊNH HƯỚNG PHÁT TRIỂN
+% ==============================================================================
+\section{Hạn chế \& kết luận}
+\begin{frame}{Hạn chế và hướng phát triển}
+\begin{table}
+  \centering\footnotesize
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabular}{@{}P{6.8cm}P{7.2cm}@{}}
+    \toprule
+    \textbf{Hạn chế hiện tại} & \textbf{Hướng phát triển} \\
+    \midrule
+    \textbf{Nghiệp vụ kho:} định mức giản lược, trừ 1 đơn vị mỗi suất món. & Định lượng gram/ml theo công thức từng món, làm cơ sở dự báo nhập kho. \\[7pt]
+    \textbf{AI:} phụ thuộc Gemini API bên ngoài (đã có 3 lớp dự phòng cục bộ). & Embedding tiếng Việt chạy cục bộ (PhoBERT/ViSoBERT) để giảm phụ thuộc API ngoài. \\[7pt]
+    \textbf{Bảo mật phiên:} JWT lưu ở trình duyệt. & Cookie bảo mật kèm cơ chế thu hồi phiên. \\[7pt]
+    \textbf{Môi trường vận hành:} chạy và đo trên máy đơn cục bộ. & Docker hóa, triển khai máy chủ thật, kiểm thử tải phân tán. \\[7pt]
+    \textbf{Thanh toán, giao vận:} Stripe và COD, chưa có ví nội địa và ứng dụng tài xế. & VNPay, MoMo, ZaloPay; ứng dụng tài xế có GPS. \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 19: KẾT LUẬN
+% ==============================================================================
+\begin{frame}{Kết luận}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.4cm]{
+        \lead{1. Giao dịch \& Bảo mật}\\[4pt]
+        {\scriptsize\raggedright Thanh toán Stripe/COD an toàn, kiểm soát mã giảm giá; phân quyền RBAC, cách ly dữ liệu theo quán chặn truy cập chéo.}
+      };
+    \end{tikzpicture}
+    \par\vspace{0.18cm}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.4cm]{
+        \lead{3. AI tìm món (Hybrid RAG)}\\[4pt]
+        {\scriptsize\raggedright Kết hợp từ khóa + ngữ nghĩa, chỉ gợi ý món có thật trong CSDL; đạt \textbf{0,0\%} không tìm thấy và dẫn đầu nhóm mô tả tự nhiên (\textbf{Hit@3 = 91,7\%}).}
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.4cm]{
+        \lead{2. Kho nguyên tử \& Thời gian thực}\\[4pt]
+        {\scriptsize\raggedright Trừ kho nguyên tử chống Deadlock (\textbf{0 âm kho} khi tranh chấp 100 luồng); WebSocket đẩy đơn tức thời (\textbf{0,72 ms}) kèm chuông báo.}
+      };
+    \end{tikzpicture}
+    \par\vspace{0.18cm}
+    \begin{tikzpicture}
+      \node[accent,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=2.4cm]{
+        \lead{4. AI quản trị có kiểm soát}\\[4pt]
+        {\scriptsize\raggedright Hỏi đáp và phân tích dữ liệu thật kèm 3 lớp dự phòng, con người phê duyệt cuối cùng; kiểm duyệt 2 tầng giảm \textbf{82,4\%} lượt gọi AI và đạt \textbf{Precision 100,0\%}.}
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\takeaway{\lead{Kiểm chứng:} 32/32 ca kiểm thử tự động đạt PASS $\cdot$ độ phủ mô-đun cốt lõi 56,6\% đến 100\%.}
+\end{frame}
+
+% ==============================================================================
+% SLIDE 20: CẢM ƠN
+% ==============================================================================
+\begin{frame}[plain]
+\vfill
+\begin{center}
+  \includegraphics[height=1.5cm]{UET logo.pdf}\\[14pt]
+  {\fontsize{20}{26}\selectfont\bfseries\color{rose}TRÂN TRỌNG CẢM ƠN QUÝ THẦY/CÔ ĐÃ CHÚ Ý LẮNG NGHE}\\[18pt]
+  {\color{rulegray}\rule{8cm}{0.6pt}}\\[8pt]
+  {\footnotesize\color{muted}Lê Quốc Anh -- MSSV: 23020005 \quad|\quad GVHD: TS. Mẫn Đức Chức}
+\end{center}
+\vfill
+\end{frame}
+
+% ==============================================================================
+% DEMO HỆ THỐNG
+% ==============================================================================
+\section{Demo hệ thống}
+\begin{frame}[plain]{Demo hệ thống}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{center}
+      \includegraphics[width=\linewidth,height=2.45cm,keepaspectratio]{figures/fig_ui_chatbot_rag.jpg}\\
+      {\tiny Trang chủ và trợ lý AI Concierge (Menu RAG)}
+    \end{center}
+    \vspace{0.08cm}
+    \begin{center}
+      \includegraphics[width=\linewidth,height=2.45cm,keepaspectratio]{figures/fig_ui_owner_dashboard.jpg}\\
+      {\tiny Bảng điều khiển chủ nhà hàng (WebSocket thời gian thực)}
+    \end{center}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{center}
+      \includegraphics[width=\linewidth,height=2.45cm,keepaspectratio]{figures/fig_ui_cart.jpg}\\
+      {\tiny Giỏ hàng, mã ưu đãi 1-Click và thanh toán Stripe/COD}
+    \end{center}
+    \vspace{0.08cm}
+    \begin{center}
+      \includegraphics[width=\linewidth,height=2.45cm,keepaspectratio]{figures/fig_ui_superadmin.jpg}\\
+      {\tiny Quản lý và kiểm duyệt đánh giá toàn sàn (Super Admin)}
+    \end{center}
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ==============================================================================
+% CÁC SLIDE DỰ PHÒNG (B1 - B8): GIỮ NGUYÊN SỐ TRANG CHÍNH 1/18..18/18
+% ==============================================================================
+\inbackuptrue
+\section{Phụ lục}
+
+% ------------------------------------------------------------------------------
+% B1: CÁCH TẠO BỘ DỮ LIỆU TEST RAG
+% ------------------------------------------------------------------------------
+\begin{frame}{B1. Cách tạo bộ dữ liệu test RAG (1.000 món \& 100 truy vấn)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \subhead{1. Kho thực đơn tổng hợp (1.000 món)}
+    {\footnotesize
+    \begin{itemize}
+      \item Sinh phân cấp theo cây: \textbf{12} danh mục $\to$ \textbf{50} nhóm $\to$ \textbf{200} món gốc $\to$ \textbf{1.000} biến thể món ăn.
+      \item Văn bản chỉ mục mỗi món ghép chuẩn hóa: \textit{tên món, nhà hàng, danh mục, nguyên liệu và mô tả}.
+      \item Độc lập với 82 món vận hành thật trong MySQL để kiểm chứng khả năng mở rộng tìm kiếm.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \subhead{2. Bộ 100 truy vấn \& Đáp án chuẩn}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{40 câu khớp tên món:} Tên hoặc cụm từ đặc trưng của món.
+      \item \textbf{60 câu mô tả tự nhiên:} Khẩu vị, bữa ăn, nguyên liệu, ngân sách.
+      \item \textbf{Gán đáp án chuẩn:} Đối chiếu từ khóa trên tên và mô tả món kết hợp rà soát mẫu (trung bình \textbf{3,35} món đáp án/câu).
+    \end{itemize}
+    }
+  \end{column}
+\end{columns}
+\vspace{0.12cm}
+\takeaway{\lead{Chống rò rỉ tham số:} Trọng số Weighted RRF ($0{,}20/0{,}80$, $k=60$) được cố định trước khi xây dựng bộ 100 truy vấn này và không tinh chỉnh lại trên tập đo.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B2: CÔNG THỨC ĐẦY ĐỦ BƯỚC RETRIEVAL (HYBRID RAG)
+% ------------------------------------------------------------------------------
+\begin{frame}{B2. Công thức đầy đủ bước Retrieval (Hybrid RAG)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=3.1cm]{
+        \lead{1. Nhánh Okapi BM25 ($k_1 = 1{,}5;\; b = 0{,}75$)}\\[6pt]
+        {\scriptsize
+        $\displaystyle \text{IDF}(t) = \ln\left(1 + \frac{N - \text{df}(t) + 0{,}5}{\text{df}(t) + 0{,}5}\right)$\\[8pt]
+        $\displaystyle \text{BM25}(q, d) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{\text{tf}(t, d)(k_1 + 1)}{\text{tf}(t, d) + k_1\left(1 - b + b\frac{|d|}{\text{avgdl}}\right)}$
+        }
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.44\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=3.1cm]{
+        \lead{2. Nhánh Dense Cosine \& Dự phòng}\\[6pt]
+        {\scriptsize
+        $\displaystyle \cos(v_q, v_d) = \frac{v_q \cdot v_d}{\Vert v_q \Vert \Vert v_d \Vert}$\\[8pt]
+        -- Online: \texttt{gemini-embedding-001}.\\
+        -- Offline benchmark: LSA 256d.\\
+        -- Lỗi API nhúng: tự động fallback sang BM25 thuần ($w_{\text{BM25}} = 1{,}00$).
+        }
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+
+\vspace{0.10cm}
+\begin{center}
+  {\footnotesize \textbf{3. Hợp nhất Weighted RRF ($k = 60$):}} \quad
+  $\displaystyle S_{\text{RRF}}(d) = \frac{0{,}20}{60 + r_{\text{BM25}}(d)} + \frac{0{,}80}{60 + r_{\text{Dense}}(d)}$
+\end{center}
+\takeaway{\lead{Tiền xử lý \& Top-K:} Tách từ tiếng Việt có dấu kết hợp bỏ dấu; tự làm mới cache theo dấu vân tay thực đơn và lấy Top-12 món có thật đưa vào Gemini.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B3: CÁCH TẠO BỘ DỮ LIỆU TEST AI KIỂM DUYỆT (759 MẪU)
+% ------------------------------------------------------------------------------
+\begin{frame}{B3. Cách tạo bộ dữ liệu test AI kiểm duyệt (759 mẫu)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.53\textwidth}
+    \begin{table}
+      \centering\scriptsize
+      \begin{tabular}{@{}lrrrrr@{}}
+        \toprule
+        \textbf{Tập} & \textbf{Tổng} & \textbf{CLEAN} & \textbf{CONST.} & \textbf{TOXIC} & \textbf{MALIC.} \\
+        \midrule
+        Train & 311 & 188 & 91 & 20 & 12 \\
+        Dev & 198 & 125 & 59 & 9 & 5 \\
+        Test & 250 & 159 & 71 & 12 & 8 \\
+        \midrule
+        \textbf{Tổng} & \textbf{759} & \textbf{472} & \textbf{221} & \textbf{41} & \textbf{25} \\
+        \bottomrule
+      \end{tabular}
+    \end{table}
+    \vspace{-0.08cm}
+    {\scriptsize\raggedright \textbf{Tỷ lệ vi phạm (\texttt{TOXIC+MALICIOUS}):} Train 10,3\% (32), Dev 7,1\% (14), Test 8,0\% (20).}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Nguồn dữ liệu:} Bộ dữ liệu tổng hợp do tác giả xây dựng, tách theo nhóm nguồn để giảm rò rỉ giữa Train/Dev/Test.
+      \item \textbf{Vai trò từng tập:} Train huấn luyện baseline TF-IDF + LR; Dev hiệu chỉnh ngưỡng $\tau = 0{,}05$; Test giữ riêng kèm \textbf{6 ca khiếu nại vệ sinh} viết tay.
+      \item \textbf{4 nhãn:} \texttt{CLEAN}, \texttt{CONSTRUCTIVE} (góp ý/vệ sinh), \texttt{TOXIC}, \texttt{MALICIOUS}.
+    \end{itemize}
+    }
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B4: CÔNG THỨC ĐẦY ĐỦ TẦNG 1 KIỂM DUYỆT (AI SENTINEL)
+% ------------------------------------------------------------------------------
+\begin{frame}{B4. Công thức đầy đủ Tầng 1 kiểm duyệt (AI Sentinel)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.49\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=3.6cm]{
+        \lead{1. Nhánh Cosine (3-gram + từ đơn)}\\[5pt]
+        {\scriptsize
+        -- Tách 3-gram ký tự (trọng số $1$) và từ đơn $\ge 2$ ký tự (trọng số $2$) so với 4 mẫu độc hại, 5 mẫu bình thường.\\[4pt]
+        -- Đặt $\Delta = \text{maxToxic} - 0{,}80 \cdot \text{maxBenign}$:\\[4pt]
+        $\bullet$ Nếu $\Delta > 0$: cộng $\min(0{,}40;\; 2{,}0 \cdot \Delta) + \Delta_{\text{emb}}$.\\[3pt]
+        $\bullet$ Nếu $\Delta \le 0$, $\text{maxToxic} > 0{,}14$ và $\ge \text{maxBenign}$: cộng $\min(0{,}25;\; 1{,}4 \cdot (\text{maxToxic} - 0{,}10))$.
+        }
+      };
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{tikzpicture}
+      \node[stage,text width=\dimexpr\linewidth-14pt\relax,align=left,minimum height=3.6cm]{
+        \lead{2. Tập luật ưu tiên \& Chuẩn hóa $[0, 1]$}\\[5pt]
+        {\scriptsize
+        -- \textbf{Thô tục} (không có từ lóng khen): \textbf{$+0{,}55$}.\\[3pt]
+        -- \textbf{Phá hoại / tẩy chay / vu khống}: \textbf{$+0{,}50$}.\\[3pt]
+        -- \textbf{Vệ sinh} (không thô tục/phá hoại): kẹp tối thiểu \textbf{$\ge 0{,}45$}.\\[3pt]
+        -- \textbf{Từ lóng khen}: \textbf{$-0{,}45$} (sàn $0$).\\[3pt]
+        -- \textbf{Góp ý nhẹ} ($\Delta < 0{,}08$, không luật trên): \textbf{$-0{,}35$} (sàn $0{,}05$).\\[3pt]
+        -- Kẹp đoạn $[0, 1]$ và làm tròn 2 chữ số thập phân.
+        }
+      };
+    \end{tikzpicture}
+  \end{column}
+\end{columns}
+\vspace{0.08cm}
+\takeaway{\lead{Leo Tầng 2:} Đẩy lên Gemini Batch Judge khi điểm $\ge \tau = 0{,}05$ (mặc định mã nguồn $0{,}25$). Trên tập Dev, thêm nhánh Cosine + hạ $\tau = 0{,}05$ nâng Recall từ \textbf{78,6\%} lên \textbf{100,0\%}.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B5: CÁCH GỢI Ý MÃ GIẢM GIÁ TOÀN SÀN VÀ TỪNG QUÁN (AOV)
+% ------------------------------------------------------------------------------
+\begin{frame}{B5. Cách gợi ý mã giảm giá toàn sàn và từng quán (Quy tắc AOV)}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \subhead{1. Mã riêng cho từng nhà hàng}
+    {\scriptsize
+    \begin{itemize}
+      \item Tính $\text{AOV} = \frac{\text{Doanh thu}}{\text{Số đơn hoàn thành}}$ (quán mới lấy giá TB thực đơn; tối thiểu $40.000$đ).
+      \item \textbf{Đơn tối thiểu:} $\max\big(50\text{k},\ \text{round}_{10\text{k}}(\text{AOV} \times 1{,}25)\big)$.
+      \item \textbf{Mức giảm:} $\max\big(10\text{k},\ \text{round}_{5\text{k}}(\text{AOV} \times 0{,}15)\big)$ (hoặc \textbf{15\%} nếu chọn giảm theo \%).
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \subhead{2. Mã toàn sàn (Super Admin)}
+    {\scriptsize
+    \begin{itemize}
+      \item Tính $\text{AOV}$ thực tế trên toàn bộ đơn hoàn thành toàn hệ thống (tối thiểu $80.000$đ).
+      \item \textbf{Đơn tối thiểu:} $\max\big(100\text{k},\ \text{round}_{20\text{k}}(\text{AOV} \times 1{,}30)\big)$.
+      \item \textbf{Mức giảm:} $\max\big(15\text{k},\ \text{round}_{5\text{k}}(\text{AOV} \times 0{,}18)\big)$ (hoặc \textbf{18\%} nếu chọn giảm theo \%).
+    \end{itemize}
+    }
+  \end{column}
+\end{columns}
+\vspace{0.12cm}
+\takeaway{\lead{Kiểm soát an toàn:} Giảm tiền mặt bị chặn trần $\le 50\%$ đơn tối thiểu ($\le 500\text{k}$ quán / $\le 1\text{M}$ sàn); giảm \% giới hạn $[5\%, 50\%]$; chỉ lưu khi quản trị viên bấm 1-Click.}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B6: CHI TIẾT 7 BỘ KIỂM THỬ TỰ ĐỘNG & 2 RUNNER THỰC NGHIỆM
+% ------------------------------------------------------------------------------
+\begin{frame}{B6. Chi tiết 7 bộ kiểm thử tự động \& 2 runner thực nghiệm}
+\begin{table}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}P{4.7cm}cP{8.3cm}@{}}
+    \toprule
+    \textbf{Bộ kiểm thử / Runner Maven} & \textbf{Số ca} & \textbf{Nội dung xác minh chính} \\
+    \midrule
+    \texttt{AdminRbacIdorAndAi\allowbreak{}RobustnessTests} & 9/9 & Chặn truy cập chéo quán (403), giỏ hàng chéo user, hủy đơn quá hạn, bất biến số sao, chống bịa \texttt{dishId}, đồng bộ cache RAG \\
+    \texttt{CoreSecurityAnd\allowbreak{}PaymentTests} & 8/8 & Xác thực \texttt{complete-payment} (JWT + chủ đơn + Stripe + lũy đẳng), chặn stack trace (500), Webhook 400, chặn đăng ký Admin \\
+    \texttt{AiCopilot\allowbreak{}RegressionTests} & 5/5 & Định tuyến 30 câu hỏi, fallback số liệu DB thật, ẩn SĐT/Email, lọc thẻ giả, cache insights, trần Coupon $\le 50\%$ \\
+    \texttt{GeminiModelRouterTests} & 4/4 & Tạm nghỉ khi 429/503, chuyển model dự phòng \texttt{gemini-3.5-flash-lite}, tự bỏ cấu hình suy luận khi HTTP 400 \\
+    \texttt{WebSocketAndRagTests} & 3/3 & Chặn WebSocket thiếu/sai JWT (401), chặn subscribe chéo quán, thu hồi phiên và RAG fallback \\
+    \texttt{ConcurrencyStockAnd\allowbreak{}CouponTests} & 2/2 & Tranh chấp 100 luồng / 50 tồn kho (50 thành công, 0 âm kho) và kiểm tra ràng buộc/biên Coupon \\
+    \texttt{OnlineFoodOrdering\allowbreak{}ApplicationTests} & 1/1 & Nạp toàn bộ ngữ cảnh Spring Boot + MySQL 8.0 và khởi tạo phiên Stripe \\
+    \midrule
+    \texttt{SystemLatencyAndConcurrency\allowbreak{}BenchmarkTests} & 1/1* & Đo độ trễ HTTP/WebSocket ($p_{50}/p_{95}$) và tranh chấp 100 luồng MySQL InnoDB (*cờ \texttt{-DrunPerfBenchmark=true}) \\
+    \texttt{ModerationBenchmarkRunner} & 1/1* & Chạy đánh giá kiểm duyệt 2 tầng \& đối chứng Gemini Only (*cờ \texttt{-DrunModerationBenchmark=true}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B7: CÁC CƠ CHẾ BẢO VỆ VÀ DỰ PHÒNG NGẦM
+% ------------------------------------------------------------------------------
+\begin{frame}{B7. Các cơ chế bảo vệ và dự phòng ngầm khó nhớ}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \subhead{1. Bảo vệ AI \& Dữ liệu người dùng}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Ẩn thông tin cá nhân (PII):} Thay SĐT và Email trong bình luận thành \texttt{[SĐT]} / \texttt{[EMAIL]} trước khi gửi Gemini.
+      \item \textbf{Chống chèn lệnh (Prompt Injection):} Hàm \texttt{sanitizeReviewSnippet()} loại bỏ thẻ giả \texttt{<<<AGENT\_ACTION>>>} khỏi đánh giá.
+      \item \textbf{Dự phòng 2 mức khi mất Gemini:} Chuyển \texttt{PENDING\_REVIEW} với ca vệ sinh hoặc lỗi từng phần; dùng luật từ khóa khi mất kết nối toàn bộ.
+    \end{itemize}
+    }
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \subhead{2. Bảo vệ Giao dịch \& Kho hàng}
+    {\footnotesize
+    \begin{itemize}
+      \item \textbf{Tự hủy đơn Stripe quá hạn:} \texttt{OrderExpirationJob} tự động hủy đơn bỏ dở quá hạn \textbf{15 phút} và hoàn lại tồn kho nguyên liệu.
+      \item \textbf{Chặn hết hàng đồng thời:} Nếu thiếu nguyên liệu khi trừ kho nguyên tử, giao dịch rollback hoàn toàn và trả HTTP \texttt{409 Conflict}.
+      \item \textbf{An toàn Coupon \& Thanh toán:} Chặn mức giảm $\le 50\%$ đơn tối thiểu; \texttt{complete-payment} chỉ chuyển \texttt{PAID} một lần.
+    \end{itemize}
+    }
+  \end{column}
+\end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------
+% B8: SƠ ĐỒ CƠ SỞ DỮ LIỆU (ERD 22 BẢNG)
+% ------------------------------------------------------------------------------
+\begin{frame}{B8. Sơ đồ Cơ sở dữ liệu (ERD 22 bảng)}
+\vspace{-0.10cm}
+\begin{center}
+  \includegraphics[width=0.96\textwidth,height=0.68\textheight,keepaspectratio]{figures/fig_erd_full.png}
+\end{center}
+\vspace{-0.12cm}
+\takeaway{\textbf{22 bảng} thiết kế theo hướng chuẩn hóa 3NF (15 thực thể chính, 5 \texttt{@ElementCollection}, 1 \texttt{@ManyToMany} \texttt{food\_ingredients}, 1 bảng nối \texttt{user\_addresses}) kèm trường tính sẵn và \texttt{InventoryLog}.}
+\end{frame}
+
+\end{document}

@@ -252,8 +252,16 @@ public class GeminiModelRouter {
                 JsonNode root = objectMapper.readTree(body);
                 JsonNode candidates = root.path("candidates");
                 if (candidates.isArray() && candidates.size() > 0) {
-                    String text = candidates.get(0).path("content").path("parts").get(0).path("text").asText("");
-                    return new GeminiCallResult(200, text, model, null, false, false);
+                    JsonNode parts = candidates.get(0).path("content").path("parts");
+                    StringBuilder sb = new StringBuilder();
+                    if (parts.isArray()) {
+                        for (JsonNode part : parts) {
+                            if (!part.path("thought").asBoolean(false)) {
+                                sb.append(part.path("text").asText(""));
+                            }
+                        }
+                    }
+                    return new GeminiCallResult(200, sb.toString(), model, null, false, false);
                 }
                 return new GeminiCallResult(200, "", model, null, false, false);
             }

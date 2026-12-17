@@ -1,0 +1,90 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam DefaultFontSize 12
+
+actor "Khách vãng lai\n(Guest)" as guest
+actor "Khách hàng\n(Customer)" as customer
+actor "Chủ nhà hàng\n(Restaurant Owner)" as owner
+actor "Quản trị viên\n(Super Admin)" as admin
+
+customer --|> guest
+
+rectangle "Nền Tảng Thương Mại Điện Tử F&B Tích Hợp Quản Trị Thông Minh" {
+    ' Nhóm xác thực & Tài khoản
+    usecase "Đăng ký tài khoản" as UC_Register
+    usecase "Đăng nhập & Xác thực JWT" as UC_Login
+    usecase "Quản lý thông tin cá nhân & Địa chỉ" as UC_Profile
+
+    ' Phân hệ Công khai & Khách hàng
+    package "Phân hệ Khách hàng & Khám phá" {
+        usecase "Khám phá & Tìm kiếm nhà hàng/món ăn" as UC_Search
+        usecase "Tư vấn ẩm thực AI Concierge\n(Menu Catalog Hybrid RAG)" as UC_ChatbotRAG
+        usecase "Tùy biến món ăn & Thêm vào giỏ hàng" as UC_Cart
+        usecase "Áp dụng mã giảm giá (Coupon Engine)" as UC_ApplyCoupon
+        usecase "Thanh toán Stripe / COD & Xem Hóa đơn" as UC_Payment
+        usecase "Xem lịch sử & Theo dõi đơn hàng" as UC_TrackOrder
+        usecase "Gửi đánh giá Nhà hàng & Từng món ăn" as UC_Review
+    }
+
+    ' Phân hệ Chủ nhà hàng
+    package "Phân hệ Chủ nhà hàng" {
+        usecase "Quản lý thông tin & Giờ mở cửa nhà hàng" as UC_ManageRest
+        usecase "Quản lý danh mục món ăn (Category)" as UC_ManageCategory
+        usecase "Quản lý thực đơn & Món ăn (Food Menu)" as UC_ManageFood
+        usecase "Quản lý kho nguyên liệu & Tự động trừ kho" as UC_ManageIngredients
+        usecase "Tiếp nhận đơn Real-time (WebSocket)\n& Kiểm soát trạng thái đơn" as UC_ManageOrder
+        usecase "Tạo sự kiện & Đồng bộ mã ưu đãi" as UC_ManageEvents
+        usecase "Tham vấn & Tác tử AI Copilot\n(Khóa món cạn kho / Tạo mã tri ân 1-Click)" as UC_OwnerCopilot
+    }
+
+    ' Phân hệ Super Admin
+    package "Phân hệ Super Admin" {
+        usecase "Quản lý & Khóa tài khoản người dùng" as UC_AdminUsers
+        usecase "Kiểm duyệt & Xóa nhà hàng vi phạm" as UC_AdminRest
+        usecase "Kiểm duyệt đánh giá theo nhà hàng" as UC_AdminReview
+        usecase "Quản trị mã giảm giá toàn sàn" as UC_AdminCoupon
+        usecase "Thống kê doanh thu & GMV toàn sàn" as UC_AdminStats
+        usecase "AI Executive Copilot & AI Sentinel\n(Kiểm duyệt 2 tầng / Tạo Mega Sale 1-Click)" as UC_AdminCopilot
+    }
+}
+
+' Quan hệ Khách vãng lai (Guest - permitAll)
+guest --> UC_Register
+guest --> UC_Login
+guest --> UC_Search
+guest --> UC_ChatbotRAG
+
+' Quan hệ Khách hàng (Customer - Authenticated, kế thừa Guest)
+customer --> UC_Profile
+customer --> UC_Cart
+customer --> UC_Payment
+customer --> UC_TrackOrder
+customer --> UC_Review
+
+' Quan hệ Chủ nhà hàng
+owner --> UC_Register
+owner --> UC_Login
+owner --> UC_Profile
+owner --> UC_ManageRest
+owner --> UC_ManageCategory
+owner --> UC_ManageFood
+owner --> UC_ManageIngredients
+owner --> UC_ManageOrder
+owner --> UC_ManageEvents
+owner --> UC_OwnerCopilot
+
+' Quan hệ Super Admin
+admin --> UC_Login
+admin --> UC_AdminUsers
+admin --> UC_AdminRest
+admin --> UC_AdminReview
+admin --> UC_AdminCoupon
+admin --> UC_AdminStats
+admin --> UC_AdminCopilot
+
+' Quan hệ Mở rộng (tùy chọn) chuẩn UML
+UC_ApplyCoupon ..> UC_Cart : <<extend>>
+@enduml

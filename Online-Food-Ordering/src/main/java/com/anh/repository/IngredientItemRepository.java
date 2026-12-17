@@ -12,8 +12,9 @@ public interface IngredientItemRepository extends JpaRepository<IngredientsItem,
     List<IngredientsItem> findByRestaurantId(Long id);
 
     @Modifying(clearAutomatically = true, flushAutomatically = true)
-    @Query("UPDATE IngredientsItem i SET i.quantity = i.quantity - :qty, " +
-           "i.inStock = CASE WHEN (i.quantity - :qty) > 0.0 THEN true ELSE false END " +
+    @Query("UPDATE IngredientsItem i SET " +
+           "i.inStock = CASE WHEN (i.quantity - :qty) > 0.0 THEN true ELSE false END, " +
+           "i.quantity = i.quantity - :qty " +
            "WHERE i.id = :id AND i.quantity >= :qty")
     int atomicDepleteStock(@Param("id") Long id, @Param("qty") double qty);
 

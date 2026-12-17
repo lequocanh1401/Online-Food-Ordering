@@ -1,8 +1,8 @@
 [
   {
     "id": 631,
-    "text": "Phần Nem Hải Sản hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng luôn",
-    "rating": 3.0,
+    "text": "Shipper gọi điện thái độ hơi cộc khi giao Mì Ý Tôm Hùm Mini Sốt Dầu Tỏi Bơ Chanh, mong quán nhắc nhở nhẹ",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -10,7 +10,7 @@
   },
   {
     "id": 187,
-    "text": "Shipper giao Trà Đá Đường Phèn nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
+    "text": "Bạch Tuộc Nướng Sa Tế Cay Giòn ngon điên đảo, đặt lần nào cũng thấy hài lòng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -19,7 +19,7 @@
   },
   {
     "id": 199,
-    "text": "Shipper giao Đặc Biệt - Cà Phê Muối Xứ Huế nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Không ngờ Bánh Ướt Chồng Đĩa Thịt Luộc Mắm Nêm ngon hơn mình nghĩ, cảm ơn quán đã làm nhiệt tình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -28,8 +28,8 @@
   },
   {
     "id": 440,
-    "text": "Thời gian chuẩn bị Khói B'lao Kem Cheese vào giờ trưa mất tầm bao lâu vậy shop? ạ",
-    "rating": 4.0,
+    "text": "Salad Phô Mai Burrata có chứa đậu phộng hoặc hải sản không ạ? Mình bị dị ứng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -37,8 +37,8 @@
   },
   {
     "id": 202,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Ramen Miso Cay Nhật Bản chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Không ngờ Xôi Trắng Ruốc Chả Mực Hạ Long ngon hơn mình nghĩ, cảm ơn quán đã làm nhiệt tình",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -46,8 +46,8 @@
   },
   {
     "id": 216,
-    "text": "Giá hợp lý mà phần Phở Tái Nạm Gầu chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Tuyệt vời, Bánh Canh Chả Cá Nha Trang Nước Trong vượt kỳ vọng của mình, năm sao không phải bàn",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -55,8 +55,8 @@
   },
   {
     "id": 241,
-    "text": "Shipper giao Combo Gà Giòn Cay nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
-    "rating": 4.0,
+    "text": "Bạn bè mình ăn thử Gỏi Ngó Sen Tôm Thịt Bánh Phồng Tôm đều hỏi mua ở đâu, ngon thật sự",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -64,8 +64,8 @@
   },
   {
     "id": 421,
-    "text": "Bún Chả Truyền Thống có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
-    "rating": 4.0,
+    "text": "Cơm Gà Rô Ti Nước Dừa Ngọt Thanh có bán lẻ nước chấm riêng không ạ?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -73,7 +73,7 @@
   },
   {
     "id": 617,
-    "text": "Phần Canh Cải Chua Nấu Sườn hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng luôn",
+    "text": "Hộp Đĩa Mọc Nấm Hương Giò Sống bị móp và đổ nước ra túi, rất tiếc vì món ăn không còn nguyên vẹn",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -82,7 +82,7 @@
   },
   {
     "id": 265,
-    "text": "Shipper giao Cà Phê Trứng Hà Nội Phố Cổ nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Ăn Mì Udon Xào Hải Sản Cá Bào Nhảy Múa xong no căng và hài lòng, không có gì phải chê ạ",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -91,7 +91,7 @@
   },
   {
     "id": 182,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Gà Rán Sốt Phô Mai Tuyết chất lượng thật sự, giao đúng giờ luôn",
+    "text": "Miến Lươn Nước Lươn Mềm Xào Nghệ hôm nay đúng vị luôn, ăn một lần là muốn đặt lại",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -100,7 +100,7 @@
   },
   {
     "id": 675,
-    "text": "Phần Bia Hà Nội hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng luôn",
+    "text": "Phần Mì Xào Giòn Thập Cẩm Tim Gan Cật nhận được không giống ảnh quảng cáo, nhìn khá xơ xác",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -109,8 +109,8 @@
   },
   {
     "id": 470,
-    "text": "Thời gian chuẩn bị Bún Bò Nạm Giò Heo vào giờ trưa mất tầm bao lâu vậy shop?",
-    "rating": 5.0,
+    "text": "Mình muốn đổi Salad Ức Gà Nướng Sốt Mè Rang sang phần size lớn thì thêm bao nhiêu tiền vậy?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -118,8 +118,8 @@
   },
   {
     "id": 624,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Cơm Lươn Nhật Nướng Unadon của mình, lần sau để ý giúp nhé ạ",
-    "rating": 1.0,
+    "text": "Giao Bún Riêu Cua Đồng Giò Tai Tóp Mỡ trễ gần một tiếng so với giờ hẹn, mình đã phải chờ rất lâu",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -127,7 +127,7 @@
   },
   {
     "id": 308,
-    "text": "Bánh Bột Lọc Tôm Thịt Cố Đô nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi ạ",
+    "text": "Món Cơm Niêu Gà Nấm Đông Cô Xá Xíu xịn xò hết nước chấm, quán làm chuẩn từng chi tiết",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -136,8 +136,8 @@
   },
   {
     "id": 674,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Freeze Trà Xanh của mình, lần sau để ý giúp nhé",
-    "rating": 2.0,
+    "text": "Mình thất vọng vì Phở Bò Lõi Rùa Bắp Hoa Giòn bị cháy cạnh, mùi khét lan cả hộp",
+    "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -145,8 +145,8 @@
   },
   {
     "id": 455,
-    "text": "Bánh Bột Lọc Tôm Thịt Cố Đô có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
-    "rating": 5.0,
+    "text": "Cho hỏi Bánh Ướt Thịt Nướng Cuốn Rau Sống có xuất hóa đơn đỏ cho công ty không ạ?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -154,7 +154,7 @@
   },
   {
     "id": 432,
-    "text": "Thời gian chuẩn bị Nồi Lẩu Thái Tomyum Chua Cay vào giờ trưa mất tầm bao lâu vậy shop?!",
+    "text": "Cho hỏi Mì Bò Hầm Gân Sốt Ngũ Vị Đài Loan có xuất hóa đơn đỏ cho công ty không ạ?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -163,7 +163,7 @@
   },
   {
     "id": 465,
-    "text": "Cơm Sườn Bì Chả có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
+    "text": "Shop cho hỏi Ốc Hương Xào Bơ Tỏi Chấm Bánh Mì mỗi phần khoảng bao nhiêu calo vậy?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -172,8 +172,8 @@
   },
   {
     "id": 650,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Mì Ý Carbonara Kem Thịt Xông Khói của mình, lần sau để ý giúp nhé!",
-    "rating": 3.0,
+    "text": "Quán quên ghi chú không hành cho Lẩu Nấm Gà Ác Đen Thuốc Bắc, lần sau để ý giúp mình nhé",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -181,8 +181,8 @@
   },
   {
     "id": 230,
-    "text": "Giá hợp lý mà phần Chả Trứng Cua Hấp chất lượng thật sự, giao đúng giờ!",
-    "rating": 4.0,
+    "text": "Lẩu Riêu Cua Bắp Bò Cỡ Lớn ngon điên đảo, đặt lần nào cũng thấy hài lòng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -190,7 +190,7 @@
   },
   {
     "id": 689,
-    "text": "Phần cơm gà xé hôm nay thịt có mùi ôi nhẹ, ăn được hai miếng thấy ghê cổ nên mình bỏ luôn, báo quán kiểm tra lại tủ mát bảo quản.",
+    "text": "Cả nhà mình bị tiêu chảy sau khi ăn hải sản đặt hôm qua, nghi do nguyên liệu không tươi, mong quán rà soát nguồn nhập hàng",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
@@ -199,7 +199,7 @@
   },
   {
     "id": 303,
-    "text": "Đặt Đặc Biệt - Bún Chả Miếng Nướng Than Hoa về ăn thử mà ngon vcl thật sự, không có điểm nào chê luôn",
+    "text": "Bún Trộn Mắm Nêm Tai Heo Chả Bò cuốn dữ dội, đáng đồng tiền bát gạo, chấm điểm tối đa",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -208,7 +208,7 @@
   },
   {
     "id": 262,
-    "text": "Giá hợp lý mà phần Bún Bò Huế Đặc Biệt Bắp Bò Chả Cua chất lượng thật sự, giao đúng giờ luôn",
+    "text": "Phở Bò Tái Bò Viên Khổng Lồ hôm nay đúng vị luôn, ăn một lần là muốn đặt lại",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -217,8 +217,8 @@
   },
   {
     "id": 648,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Ngô Chiên Bơ Tỏi của mình, lần sau để ý giúp nhé.",
-    "rating": 2.0,
+    "text": "Mình đặt Phở Xào Bò Cải Ngọt Lửa Lớn nhưng nhận nhầm món khác, quán đổi giúp mình với, thất vọng ạ",
+    "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -226,7 +226,7 @@
   },
   {
     "id": 255,
-    "text": "Shipper giao Đặc Biệt - Sashimi Cá Trích Ép Trứng nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Mua Bánh Mì Chảo Sốt Vang Khoai Tây Hầm làm bữa tối cho cả nhà, con nhỏ ăn hết một phần luôn",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -235,7 +235,7 @@
   },
   {
     "id": 201,
-    "text": "Shipper giao Combo 2 Miếng Gà Giòn Vui Vẻ nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
+    "text": "Bún Đậu Mắm Tôm Đầy Đủ Thập Cẩm ngon kinh khủng, ngon đến mức mình ăn hết sạch không chừa miếng nào",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -244,8 +244,8 @@
   },
   {
     "id": 645,
-    "text": "Phần Bánh Bao Kim Sa hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng nhé",
-    "rating": 1.0,
+    "text": "Đặt Cơm Cháy Chà Bông Mỡ Hành Siêu Giòn qua app nhưng quán xác nhận quá chậm, đợi hơn 20 phút mới có người nhận",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -253,7 +253,7 @@
   },
   {
     "id": 211,
-    "text": "Shipper giao Trà Ô Long Mãng Cầu Phê La nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
+    "text": "Bún Bò Nam Bộ Trộn Chả Giò Rán ngon kinh khủng, ngon đến mức mình ăn hết sạch không chừa miếng nào",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -262,7 +262,7 @@
   },
   {
     "id": 745,
-    "text": "Tụi buôn bán bất nhân toàn lấy đồ thừa hôi thối bán lại, mọi người tẩy chay cho dẹp tiệm đi",
+    "text": "Đã rủ 50 người cùng đánh 1 sao để quán này phải đóng cửa, ai đồng ý thì vào nhóm tham gia",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
@@ -271,7 +271,7 @@
   },
   {
     "id": 306,
-    "text": "Cơm Gà Giòn Sốt Tiêu Jollibee nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi nhé",
+    "text": "Mình ăn Phở Khô Đùi Gà Nướng Tương Đen mà ngon muốn xỉu ngang, thề không đùa",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -280,8 +280,8 @@
   },
   {
     "id": 622,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Bánh Bao Xá Xíu Nướng của mình, lần sau để ý giúp nhé nhé",
-    "rating": 1.0,
+    "text": "Nhân viên báo hết Bún Riêu Ốc Mít Giòn Sần Sật sau khi mình đã thanh toán, mất thời gian hoàn tiền",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -289,8 +289,8 @@
   },
   {
     "id": 240,
-    "text": "Giá hợp lý mà phần Pizza Hải Sản Sốt Pesto chất lượng thật sự, giao đúng giờ!",
-    "rating": 4.0,
+    "text": "Giao nhanh hơn dự kiến, Lẩu Shabu-Shabu Bò Mỹ Nước Dùng Tảo Bẹ còn nóng hổi khi tới tay mình",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -298,7 +298,7 @@
   },
   {
     "id": 658,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Ramen Miso Cay Nhật Bản của mình, lần sau để ý giúp nhé nhé",
+    "text": "Hộp Lẩu Cá Tầm Sa Pa Chua Cay Nấm Rừng có vẻ đã được mở trước khi giao, mình hơi lo ngại về niêm phong",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -307,8 +307,8 @@
   },
   {
     "id": 418,
-    "text": "Thời gian chuẩn bị Đĩa Nầm Heo Nướng Bơ Tỏi vào giờ trưa mất tầm bao lâu vậy shop? ạ",
-    "rating": 4.0,
+    "text": "Mình có thể thanh toán Trà Đào Cam Sả Trứ Danh bằng chuyển khoản khi nhận hàng không?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -316,8 +316,8 @@
   },
   {
     "id": 623,
-    "text": "Phần Bún Bò Nạm Giò Heo hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng.",
-    "rating": 3.0,
+    "text": "Giá Bún Nem Nướng Nha Trang Chả Ram Giòn khá cao mà chất lượng chưa tương xứng, mong quán cải thiện",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -325,8 +325,8 @@
   },
   {
     "id": 218,
-    "text": "Giá hợp lý mà phần Freeze Trà Xanh chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Đặt Bánh Cuốn Nhân Tôm Tươi Ruốc Tôm vào giờ cao điểm mà vẫn giao đúng hẹn, cho quán thêm điểm cộng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -334,7 +334,7 @@
   },
   {
     "id": 259,
-    "text": "Shipper giao Trà Đào Cam Sả Trứ Danh nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
+    "text": "Nhân viên gọi xác nhận đơn lịch sự, Bún Trộn Đùi Gà Nướng Sả Mật Ong lên đúng giờ hẹn",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -343,7 +343,7 @@
   },
   {
     "id": 219,
-    "text": "Shipper giao Bia Hà Nội nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Bánh Khoái Cố Đô Huế Tôm Thịt Chả Lụa cay vừa đủ, thơm mùi đặc trưng, đúng gu của mình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -352,7 +352,7 @@
   },
   {
     "id": 186,
-    "text": "Giá hợp lý mà phần Canh Củ Sen Nấm Thanh Đạm chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Bánh Mì Thập Cẩm rất sạch sẽ, nguyên liệu tươi, ăn yên tâm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -361,8 +361,8 @@
   },
   {
     "id": 621,
-    "text": "Phần Đặc Biệt - Sườn Cừu Nướng Thảo Mộc hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 3.0,
+    "text": "Shipper gọi điện thái độ hơi cộc khi giao Phở Xào Giòn Ba Chỉ Heo Cải Chua, mong quán nhắc nhở nhẹ",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -370,8 +370,8 @@
   },
   {
     "id": 425,
-    "text": "Há Cảo Tôm có kèm nước chấm hoặc canh riêng không quán ơi?",
-    "rating": 5.0,
+    "text": "Quán có nhận đặt trước Xôi Ngô Hành Phi Đường Mè cho bữa tiệc cuối tuần không?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -379,8 +379,8 @@
   },
   {
     "id": 269,
-    "text": "Shipper giao Đặc Biệt - Pizza Hải Sản Sốt Pesto nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
-    "rating": 5.0,
+    "text": "Món Cơm Gà Quay Tiêu Xanh Da Giòn nêm vừa ăn, không quá mặn cũng không ngọt, hợp khẩu vị gia đình mình",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -388,8 +388,8 @@
   },
   {
     "id": 461,
-    "text": "Đặc Biệt - Phở Gà Ta Chặt Miếng có kèm nước chấm hoặc canh riêng không quán ơi? luôn",
-    "rating": 5.0,
+    "text": "Shop ơi Cơm Cháy Nướng Bơ Đường Mè Trắng giao đến quận Cầu Giấy mất khoảng bao lâu?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -397,8 +397,8 @@
   },
   {
     "id": 451,
-    "text": "Trà Sen Vàng có kèm nước chấm hoặc canh riêng không quán ơi? nhé",
-    "rating": 4.0,
+    "text": "Bên mình có làm Trà Ô Long Khói B'Lao Kem Cheese chay được không ạ, hôm nay mình ăn chay",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -406,8 +406,8 @@
   },
   {
     "id": 722,
-    "text": "Đồ ăn dở tệ như shit, gọi hỏi bù món thì thái độ chó má",
-    "rating": 2.0,
+    "text": "Thịt dai như đế giày, bọn bán hàng là lũ chó đẻ",
+    "rating": 4.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
     "group_id": "grp_toxic_test_1",
@@ -415,8 +415,8 @@
   },
   {
     "id": 663,
-    "text": "Phần Bánh Mousse Tiramisu Cacao hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng!",
-    "rating": 3.0,
+    "text": "Giao Lẩu Chanko Nabe Sumo Bổ Dưỡng trễ gần một tiếng so với giờ hẹn, mình đã phải chờ rất lâu",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -424,8 +424,8 @@
   },
   {
     "id": 435,
-    "text": "Đặc Biệt - Nồi Lẩu Ếch Măng Cay Lá Lốt có kèm nước chấm hoặc canh riêng không quán ơi? nhé",
-    "rating": 4.0,
+    "text": "Chị ơi Lẩu Tokbokki Phô Mai Chả Cá Odeng bảo quản được bao lâu nếu mình chưa ăn ngay?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -433,8 +433,8 @@
   },
   {
     "id": 257,
-    "text": "Shipper giao Nước Sấu Đá nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Nhân viên gọi xác nhận đơn lịch sự, Cơm Trộn Gà Cay Phô Mai Kéo Sợi lên đúng giờ hẹn",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -442,7 +442,7 @@
   },
   {
     "id": 464,
-    "text": "Thời gian chuẩn bị Canh Cải Chua Nấu Sườn vào giờ trưa mất tầm bao lâu vậy shop?.",
+    "text": "Cơm Rang Bò Lúc Lắc Tiêu Đen có thể làm ít cay hơn được không shop?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -451,8 +451,8 @@
   },
   {
     "id": 258,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Nigiri Bò Wagyu Khò Lửa chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Mua Mì Giò Heo Hầm Nấm Đông Cô Xì Dầu làm bữa tối cho cả nhà, con nhỏ ăn hết một phần luôn",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -460,7 +460,7 @@
   },
   {
     "id": 309,
-    "text": "Đặt Bánh Croissant Nướng Bơ Pháp về ăn thử mà ngon vcl thật sự, không có điểm nào chê.",
+    "text": "Cay xé lưỡi mà vẫn nghiện, Xôi Sầu Riêng Ri6 Cốt Dừa Cần Thơ này ăn là ghiền",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -469,7 +469,7 @@
   },
   {
     "id": 444,
-    "text": "Thời gian chuẩn bị Pizza Xúc Xích Cay Pepperoni vào giờ trưa mất tầm bao lâu vậy shop?!",
+    "text": "Mình có thể thanh toán Phở Vịt Tiềm Thuốc Bắc Nấm Đông Cô bằng chuyển khoản khi nhận hàng không?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -478,8 +478,8 @@
   },
   {
     "id": 633,
-    "text": "Phần Trà Mãng Cầu Đắk Lắk Tươi hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng nhé",
-    "rating": 3.0,
+    "text": "Đĩa Ba Chỉ Heo Rút Sườn Tươi hôm nay mặn quá mức, ăn không hết, hy vọng đầu bếp nêm lại cho vừa",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -487,7 +487,7 @@
   },
   {
     "id": 728,
-    "text": "Quán chó má nhất từng đặt, thái độ bố láo không ai bằng đ!t mẹ",
+    "text": "Địt mẹ quán, đợi hai tiếng mới có phần cơm nguội ngắt",
     "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
@@ -496,7 +496,7 @@
   },
   {
     "id": 725,
-    "text": "Phục vụ như súc vật, giao nhầm đơn còn chửi ngược lại khách dmm",
+    "text": "Đ** hiểu quán làm ăn kiểu gì, phục vụ như lũ vô học",
     "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
@@ -505,7 +505,7 @@
   },
   {
     "id": 655,
-    "text": "Phần Đặc Biệt - Cà Phê Muối Xứ Huế hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
+    "text": "Mình dặn ít cay nhưng Hàu Sữa Nướng Mỡ Hành Đậu Phộng vẫn cay xé lưỡi, mong quán lưu ý ghi chú",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -514,7 +514,7 @@
   },
   {
     "id": 299,
-    "text": "Đặt Đặc Biệt - Gỏi Ngó Sen Tai Heo Chay về ăn thử mà ngon vcl thật sự, không có điểm nào chê!",
+    "text": "Bún Trộn Chả Cá Thì Là Hà Nội ngon dã man, đặt hoài không chán",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -523,7 +523,7 @@
   },
   {
     "id": 693,
-    "text": "Tối qua đặt lẩu thái về ăn xong cả nhóm bị đau bụng râm ran tới sáng, nghi mực đông lạnh để lâu ngày, mong chủ quán rà soát lại nhà cung cấp.",
+    "text": "Đĩa gỏi có sợi tóc dài quấn trong rau, nhìn hơi kinh tởm nên mình bỏ dở, góp ý để quán nhắc nhân viên đội mũ khi chế biến",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
@@ -532,8 +532,8 @@
   },
   {
     "id": 468,
-    "text": "Thời gian chuẩn bị Đặc Biệt - Sườn Cừu Nướng Thảo Mộc vào giờ trưa mất tầm bao lâu vậy shop? nhé",
-    "rating": 5.0,
+    "text": "Cho mình hỏi Hủ Tiếu Xào Hải Sản Mềm Cải Ngọt dùng cho mấy người ăn vậy ạ?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -541,7 +541,7 @@
   },
   {
     "id": 433,
-    "text": "Đặc Biệt - Pizza Bò Băm Nấm Truffle có kèm nước chấm hoặc canh riêng không quán ơi?!",
+    "text": "Nhà bếp có tách riêng dụng cụ cho Bánh Mì Que Hải Phòng Pate Chí Chương để tránh lẫn gluten không ạ?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -550,7 +550,7 @@
   },
   {
     "id": 441,
-    "text": "Đặc Biệt - Bánh Panna Cotta Dâu Rừng có kèm nước chấm hoặc canh riêng không quán ơi? luôn",
+    "text": "Xôi Vò Hạt Sen Đường Thốt Nốt có chứa đậu phộng hoặc hải sản không ạ? Mình bị dị ứng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -559,8 +559,8 @@
   },
   {
     "id": 466,
-    "text": "Thời gian chuẩn bị Gà Popcorn Lớn vào giờ trưa mất tầm bao lâu vậy shop?.",
-    "rating": 5.0,
+    "text": "Shop cho hỏi Cơm Gà Xối Mỡ Sốt Mắm Me Chua Cay mỗi phần khoảng bao nhiêu calo vậy?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -568,8 +568,8 @@
   },
   {
     "id": 1010,
-    "text": "Trông hộp cơm cứ như đồ bỏ đi, c.c bán mắc mà dở không nuốt nổi",
-    "rating": 2.0,
+    "text": "Sốt tanh như cá ươn, quán d!t mẹ gì mà làm ăn như l0n vậy",
+    "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "OBFUSCATED_DOT",
     "group_id": "grp_subtle_test",
@@ -577,8 +577,8 @@
   },
   {
     "id": 667,
-    "text": "Phần Trà Ô Long Mãng Cầu Phê La hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 1.0,
+    "text": "Phần Phở Gà Ta Đùi Xé Da Giòn nhận được không giống ảnh quảng cáo, nhìn khá xơ xác",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -586,7 +586,7 @@
   },
   {
     "id": 192,
-    "text": "Giá hợp lý mà phần Ngô Chiên Bơ Tỏi chất lượng thật sự, giao đúng giờ.",
+    "text": "Nhân viên gọi xác nhận đơn lịch sự, Bún Quậy Phú Quốc Tôm Mực Quết Tươi lên đúng giờ hẹn",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -595,8 +595,8 @@
   },
   {
     "id": 746,
-    "text": "Cơm này chắc nấu từ bãi rác mang lên, không sập tiệm hơi phí cho cái quán bẩn thỉu này",
-    "rating": 2.0,
+    "text": "Quán 5 sao tuyệt vời! Tiếc là chủ quán hay trốn thuế và bán đồ hết hạn, ai quen cơ quan chức năng nhờ kiểm tra giùm",
+    "rating": 5.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
     "group_id": "grp_malicious_test_1",
@@ -604,7 +604,7 @@
   },
   {
     "id": 670,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Phở Gầu Bò Giòn (Thêm Trứng Lòng Đào) của mình, lần sau để ý giúp nhé.",
+    "text": "Phần Bún Tai Heo Luộc Giòn Mắm Nêm nhận được không giống ảnh quảng cáo, nhìn khá xơ xác",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -613,8 +613,8 @@
   },
   {
     "id": 238,
-    "text": "Giá hợp lý mà phần Gấm Ô Long Nhiệt Đới chất lượng thật sự, giao đúng giờ nhé",
-    "rating": 4.0,
+    "text": "Sốt của Cơm Gà Hải Nam Da Vàng Óng đậm đà, ăn kèm rau tươi và giòn, rất đáng thử",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -622,7 +622,7 @@
   },
   {
     "id": 442,
-    "text": "Thời gian chuẩn bị Sashimi Cá Hồi vào giờ trưa mất tầm bao lâu vậy shop?",
+    "text": "Sữa Tươi Trân Châu Đường Đen Kem Trứng dùng nguyên liệu gì để nấu nước dùng vậy quán?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -631,8 +631,8 @@
   },
   {
     "id": 210,
-    "text": "Giá hợp lý mà phần Combo Obama chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Lần thứ ba đặt Cơm Bì Chả Trứng Ốp Tiết Kiệm rồi mà chất lượng vẫn y như lần đầu, quán giữ phong độ tốt",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -640,8 +640,8 @@
   },
   {
     "id": 424,
-    "text": "Thời gian chuẩn bị Bánh Mousse Đào vào giờ trưa mất tầm bao lâu vậy shop?",
-    "rating": 5.0,
+    "text": "Bên mình có làm Bánh Căn Bò Bằm Trứng Gà Ta chay được không ạ, hôm nay mình ăn chay",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -649,7 +649,7 @@
   },
   {
     "id": 665,
-    "text": "Phần Đặc Biệt - Nồi Lẩu Nấm Chim Câu Bổ Dưỡng hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
+    "text": "Cơm Trộn Thịt Nướng Tóp Mỡ Hành Phi nhạt hơn lần trước nhiều, không giống như mình từng ăn",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -658,7 +658,7 @@
   },
   {
     "id": 247,
-    "text": "Shipper giao Sashimi Cá Trích Ép Trứng nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Ăn Combo Gà Giòn Cay mà muốn khóc vì quá ngon, cảm ơn quán nhiều",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -667,7 +667,7 @@
   },
   {
     "id": 747,
-    "text": "Bọn lừa đảo chuyên nhồi thuốc tẩy vào thịt ôi, ai đặt ở đây là tự rước họa vào thân, tẩy chay gấp",
+    "text": "Cả nhà đừng mua, chủ quán lừa đảo ăn chặn tiền đơn của khách, share cho mọi người cùng biết",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
@@ -676,7 +676,7 @@
   },
   {
     "id": 205,
-    "text": "Shipper giao Đặc Biệt - Trà Hoa Đậu Biếc Hạt Chia nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
+    "text": "Mình đặt Cơm Gà Viên Sốt Mật Ong Mù Tạt Vàng cho cả phòng, ai cũng khen vừa miệng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -685,25 +685,7 @@
   },
   {
     "id": 233,
-    "text": "Shipper giao Bánh Panna Cotta Dâu Rừng nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "PRAISE",
-    "group_id": "grp_clean_praise_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 637,
-    "text": "Phần Bún Chả Nem Cua Bể Đặc Biệt hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng!",
-    "rating": 2.0,
-    "label": "CONSTRUCTIVE",
-    "sub_type": "SERVICE_FEEDBACK",
-    "group_id": "grp_cons_service_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 256,
-    "text": "Giá hợp lý mà phần Gà Rán Sốt Cay Hàn Quốc chất lượng thật sự, giao đúng giờ luôn",
+    "text": "Hết hồn vì Mì Sườn Kho Tiêu Thuốc Bắc Đậm Vị ngon quá, mới đặt lần đầu mà đã ghiền",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -711,8 +693,26 @@
     "is_handwritten": false
   },
   {
+    "id": 637,
+    "text": "Phần Bún Đậu Thịt Chân Giò Chả Cốm hơi ít so với giá tiền, mong quán xem lại định lượng giúp mình",
+    "rating": 3.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_3",
+    "is_handwritten": false
+  },
+  {
+    "id": 256,
+    "text": "Ăn Lẩu Gà Lá É Phú Yên Thơm Nồng xong no căng và hài lòng, không có gì phải chê ạ",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_3",
+    "is_handwritten": false
+  },
+  {
     "id": 312,
-    "text": "Bánh Tiramisu nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi ạ",
+    "text": "Cơm Tấm Sườn Bì Chả Ốp La nóng hổi thổi phù phù ngon điên đảo, ăn là mê mệt",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -721,7 +721,7 @@
   },
   {
     "id": 213,
-    "text": "Shipper giao Đặc Biệt - Trà Mãng Cầu Đắk Lắk Tươi nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Đặt Cơm Cà Ri Bò Hầm Khoai Tây Bánh Mì vào giờ cao điểm mà vẫn giao đúng hẹn, cho quán thêm điểm cộng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -730,7 +730,7 @@
   },
   {
     "id": 203,
-    "text": "Shipper giao Bún Chả Viên Nướng Lá Lốt nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
+    "text": "Bún Cá Lóc Miền Tây Bông Điên Điển rất sạch sẽ, nguyên liệu tươi, ăn yên tâm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -739,7 +739,7 @@
   },
   {
     "id": 457,
-    "text": "Quẩy Nóng có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
+    "text": "Xoài Keo Lắc Muối Ớt Tây Ninh Cay Giòn dùng nguyên liệu gì để nấu nước dùng vậy quán?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -748,7 +748,7 @@
   },
   {
     "id": 436,
-    "text": "Thời gian chuẩn bị Nồi Lẩu Ếch Măng Cay Lá Lốt vào giờ trưa mất tầm bao lâu vậy shop?.",
+    "text": "Chị ơi Pizza Margherita Truyền Thống Naples bảo quản được bao lâu nếu mình chưa ăn ngay?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -757,7 +757,7 @@
   },
   {
     "id": 310,
-    "text": "Quẩy Nóng nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi!",
+    "text": "Cơm Gà Giòn Sốt Tiêu Jollibee ngon vãi chưởng, ăn một lần nhớ cả tuần",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -766,7 +766,7 @@
   },
   {
     "id": 261,
-    "text": "Shipper giao Ly Vang Đỏ Cabernet nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Giao nhanh hơn dự kiến, Hủ Tiếu Khô Bò Kho Sánh Đậm Bánh Mì còn nóng hổi khi tới tay mình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -775,8 +775,8 @@
   },
   {
     "id": 640,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Bánh Mì Thịt Nướng của mình, lần sau để ý giúp nhé nhé",
-    "rating": 3.0,
+    "text": "Cơm Trộn Cá Ngừ Mayo Rong Biển Hàn giao tới đã nguội ngắt, lần sau quán nhớ gói kỹ hơn nhé",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -784,7 +784,7 @@
   },
   {
     "id": 659,
-    "text": "Phần Bún Chả Viên Nướng Lá Lốt hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
+    "text": "Nhân viên báo hết Xôi Xéo Chả Cốm Giò Lụa Đầy Đủ sau khi mình đã thanh toán, mất thời gian hoàn tiền",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -793,8 +793,8 @@
   },
   {
     "id": 744,
-    "text": "Quán 5 sao đỉnh chóp, ăn xong chuẩn bị sẵn xe cấp cứu súc ruột, chúc chủ quán sớm phá sản!",
-    "rating": 5.0,
+    "text": "Tôi từng làm ở đây, bếp toàn dùng dầu thải với thịt hôi, khuyên mọi người tránh xa",
+    "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
     "group_id": "grp_malicious_test_1",
@@ -802,8 +802,8 @@
   },
   {
     "id": 629,
-    "text": "Phần Trà Nhài Đào Dầm Sả Mát Lạnh hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
-    "rating": 3.0,
+    "text": "Quán tính sai tiền Bánh Mì Que Bơ Tỏi Giòn Thảo Mộc Ý, mình phải nhắn tin mới được điều chỉnh lại",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -811,8 +811,8 @@
   },
   {
     "id": 638,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Gà Rán Sốt Phô Mai Tuyết của mình, lần sau để ý giúp nhé!",
-    "rating": 1.0,
+    "text": "Hộp Ghẹ Rang Muối Hồng Kông Tỏi Phi bị móp và đổ nước ra túi, rất tiếc vì món ăn không còn nguyên vẹn",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -820,7 +820,7 @@
   },
   {
     "id": 426,
-    "text": "Thời gian chuẩn bị Pepsi Ly Lớn vào giờ trưa mất tầm bao lâu vậy shop?",
+    "text": "Cho hỏi Sandwich Trứng Luộc Nghiền Kiểu Nhật có xuất hóa đơn đỏ cho công ty không ạ?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -829,7 +829,7 @@
   },
   {
     "id": 249,
-    "text": "Shipper giao Salad Ức Gà Nướng Sốt Mè Rang nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
+    "text": "Đã đặt Burger Bò Wagyu Nấm Truffle Đen nhiều lần, lần nào cũng ổn định, không có gì để chê",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -838,8 +838,8 @@
   },
   {
     "id": 448,
-    "text": "Thời gian chuẩn bị Đậu Hũ Tứ Xuyên Chay Cay Nồng vào giờ trưa mất tầm bao lâu vậy shop? nhé",
-    "rating": 4.0,
+    "text": "Bánh Mì Nướng Muối Ớt Bơ Hành Chà Bông còn hàng vào tối nay không? Mình muốn đặt sau 8 giờ",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -847,7 +847,7 @@
   },
   {
     "id": 668,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Pizza Bò Băm Nấm Truffle của mình, lần sau để ý giúp nhé ạ",
+    "text": "Cơm Chiên Xá Xíu Lạp Xưởng dở hơn mong đợi nhiều, thịt hơi dai nhai mỏi cả hàm, góp ý để quán xem lại khâu nấu",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -856,8 +856,8 @@
   },
   {
     "id": 254,
-    "text": "Giá hợp lý mà phần Sữa Bắp Hạt Sen chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Hết hồn vì Nem Lụi Huế Nướng Sả Cuốn Bánh Tráng ngon quá, mới đặt lần đầu mà đã ghiền",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -865,7 +865,7 @@
   },
   {
     "id": 654,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Nem Cua Bể của mình, lần sau để ý giúp nhé",
+    "text": "Đậu Phụ Tứ Xuyên Sốt Thịt Bằm Cay Tê dở hơn mong đợi nhiều, thịt hơi dai nhai mỏi cả hàm, góp ý để quán xem lại khâu nấu",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -874,8 +874,8 @@
   },
   {
     "id": 661,
-    "text": "Phần Đặc Biệt - Trà Hoa Đậu Biếc Hạt Chia hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 2.0,
+    "text": "Bún Nem Rán Truyền Thống Hà Nội bị thiếu phần nước chấm, mình gọi hỏi quán mới biết, góp ý để bên mình kiểm tra đơn kỹ hơn",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -883,7 +883,7 @@
   },
   {
     "id": 748,
-    "text": "Thức ăn hôi thối nồng nặc như cho lợn ăn, mong sàn khóa vĩnh viễn để quán này phá sản luôn đi",
+    "text": "Mọi người đừng đặt quán này, nghe nói chủ quán trộn thịt chuột vào đồ ăn, nhà tôi biết rõ nên đừng ai dại",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
@@ -892,8 +892,8 @@
   },
   {
     "id": 627,
-    "text": "Phần Buffet Lẩu Hải Sản 199k hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 2.0,
+    "text": "Cơm Tấm Sườn Cốt Lết Nướng Tỏi dở hơn mong đợi nhiều, thịt hơi dai nhai mỏi cả hàm, góp ý để quán xem lại khâu nấu",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -901,7 +901,7 @@
   },
   {
     "id": 270,
-    "text": "Giá hợp lý mà phần Phở Trộn Gà Xé Cay Nồng chất lượng thật sự, giao đúng giờ.",
+    "text": "Mẹ mình rất thích Phở Vịt Quay Lạng Sơn Lá Mắc Mật, bảo hương vị giống hồi xưa",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -910,8 +910,8 @@
   },
   {
     "id": 231,
-    "text": "Shipper giao Đặc Biệt - Canh Nấm Tuyết Hạt Sen Táo Đỏ nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Sốt của Chả Mực Giã Tay Hạ Long Rán Vàng đậm đà, ăn kèm rau tươi và giòn, rất đáng thử",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -919,8 +919,8 @@
   },
   {
     "id": 723,
-    "text": "Bọn rẻ rách treo đầu dê bán thịt chó, djt me bọn ăn cướp",
-    "rating": 1.0,
+    "text": "Món này nuốt không nổi, đầu bếp đúng là đồ óc chó",
+    "rating": 2.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
     "group_id": "grp_toxic_test_1",
@@ -928,8 +928,8 @@
   },
   {
     "id": 434,
-    "text": "Thời gian chuẩn bị Cao Lầu Chay Hội An vào giờ trưa mất tầm bao lâu vậy shop? nhé",
-    "rating": 4.0,
+    "text": "Mình đặt Xíu Mại Tôm Thịt Trứng Cua Hấp lúc 11h thì khoảng mấy giờ nhận được hả shop?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -937,7 +937,7 @@
   },
   {
     "id": 443,
-    "text": "Cơm Lươn Nhật Nướng Unadon có kèm nước chấm hoặc canh riêng không quán ơi?!",
+    "text": "Nhà bếp có tách riêng dụng cụ cho Bánh Bột Lọc Chay Nhân Nấm Đậu Xanh để tránh lẫn gluten không ạ?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -946,8 +946,8 @@
   },
   {
     "id": 184,
-    "text": "Giá hợp lý mà phần Bánh Mì Thịt Nướng chất lượng thật sự, giao đúng giờ nhé",
-    "rating": 5.0,
+    "text": "Món Phở Bò Wagyu Nhật Bản Cắt Lát Mỏng nêm vừa ăn, không quá mặn cũng không ngọt, hợp khẩu vị gia đình mình",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -955,7 +955,7 @@
   },
   {
     "id": 419,
-    "text": "Bánh Pie Xoài Đào Giòn Rụm có kèm nước chấm hoặc canh riêng không quán ơi?!",
+    "text": "Đùi Gà Nướng Mật Ong có chứa đậu phộng hoặc hải sản không ạ? Mình bị dị ứng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -964,8 +964,8 @@
   },
   {
     "id": 463,
-    "text": "Đặc Biệt - Sashimi Sò Đỏ Nhật Bản có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
-    "rating": 5.0,
+    "text": "Nếu Bún Mọc Nấm Hương Giò Lụa Thanh Đạm bị nguội khi giao thì quán có hỗ trợ hâm lại không?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -973,7 +973,7 @@
   },
   {
     "id": 224,
-    "text": "Giá hợp lý mà phần Ribeye Steak 250g chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Giao nhanh hơn dự kiến, Phở Cuốn Lá Lốt Bò Nướng Mỡ Chài còn nóng hổi khi tới tay mình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -982,8 +982,8 @@
   },
   {
     "id": 626,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Chả Giò Chay Hạt Sen Khoai Môn của mình, lần sau để ý giúp nhé nhé",
-    "rating": 2.0,
+    "text": "Mình đặt Hủ Tiếu Xào Tương Đen Cải Rổ Kiểu Thái nhưng nhận nhầm món khác, quán đổi giúp mình với, thất vọng ạ",
+    "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -991,8 +991,8 @@
   },
   {
     "id": 664,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Filet Mignon 200g của mình, lần sau để ý giúp nhé luôn",
-    "rating": 3.0,
+    "text": "Hộp Nấm Bào Ngư Xào Sả Ớt Lá Chanh có vẻ đã được mở trước khi giao, mình hơi lo ngại về niêm phong",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1000,7 +1000,7 @@
   },
   {
     "id": 453,
-    "text": "Cơm Gà Giòn Sốt Tiêu Jollibee có kèm nước chấm hoặc canh riêng không quán ơi?.",
+    "text": "Nhà bếp có tách riêng dụng cụ cho Phở Bò Tái Lăn Xào Tỏi Thơm để tránh lẫn gluten không ạ?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1009,7 +1009,7 @@
   },
   {
     "id": 616,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Sashimi Sò Đỏ Nhật Bản của mình, lần sau để ý giúp nhé ạ",
+    "text": "Hộp Phở Xào Giòn Thịt Bò Sốt Sệt có vẻ đã được mở trước khi giao, mình hơi lo ngại về niêm phong",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1018,7 +1018,7 @@
   },
   {
     "id": 200,
-    "text": "Giá hợp lý mà phần Gỏi Ngó Sen Tai Heo Chay chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Ngon chết người luôn, Bún Ốc Nhồi Thịt Hấp Lá Gừng là món mình sẽ giới thiệu cho cả công ty",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1027,7 +1027,7 @@
   },
   {
     "id": 438,
-    "text": "Thời gian chuẩn bị Chân Gà Hấp Tàu Xì vào giờ trưa mất tầm bao lâu vậy shop? ạ",
+    "text": "Croissant Nhân Kem Trứng Muối Tan Chảy có bán lẻ nước chấm riêng không ạ?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1036,8 +1036,8 @@
   },
   {
     "id": 221,
-    "text": "Shipper giao Bánh Mì Thịt Nướng Sả nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
-    "rating": 4.0,
+    "text": "Cơm Chiên Trứng Tỏi Giòn Hạt hôm nay đúng vị luôn, ăn một lần là muốn đặt lại",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1045,7 +1045,7 @@
   },
   {
     "id": 743,
-    "text": "Đồ ăn như rác rưởi, sườn thiu thối mà vẫn đem bán, đề nghị tẩy chay quán lừa đảo này ngay lập tức!",
+    "text": "Hôm qua cả khu mình ngộ độc vì quán này, tôi sẽ rải link cảnh báo khắp các nhóm cho dẹp tiệm luôn",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SABOTAGE_DEFAMATION",
@@ -1054,8 +1054,8 @@
   },
   {
     "id": 217,
-    "text": "Shipper giao Đậm Đà - Phở Gầu Bò Giòn (Kèm Nước Dùng) nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
-    "rating": 4.0,
+    "text": "Phần Bánh Mì Bò Nướng Lá Lốt Phô Mai đầy đặn, nguyên liệu tươi, đóng gói gọn gàng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1063,8 +1063,8 @@
   },
   {
     "id": 437,
-    "text": "Đặc Biệt - Pizza Xúc Xích Cay Pepperoni có kèm nước chấm hoặc canh riêng không quán ơi?.",
-    "rating": 4.0,
+    "text": "Cơm Nắm Onigiri Cá Hồi Nướng Muối có thể làm ít cay hơn được không shop?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1072,7 +1072,7 @@
   },
   {
     "id": 657,
-    "text": "Phần Combo 2 Miếng Gà Giòn Vui Vẻ hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
+    "text": "Quán quên ghi chú không hành cho Burger Cá Phi Lê Chiên Giòn, lần sau để ý giúp mình nhé",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1081,8 +1081,8 @@
   },
   {
     "id": 209,
-    "text": "Shipper giao Đặc Biệt - Nồi Lẩu Nấm Chim Câu Bổ Dưỡng nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
-    "rating": 4.0,
+    "text": "Lần đầu đặt Canh Rong Biển Đậu Hũ Non Nấm Kim Châm và chắc chắn không phải lần cuối",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1090,8 +1090,8 @@
   },
   {
     "id": 248,
-    "text": "Giá hợp lý mà phần Pizza Rau Củ Phô Mai Feta chất lượng thật sự, giao đúng giờ luôn",
-    "rating": 4.0,
+    "text": "Quán tặng thêm đồ chấm, Bún Trộn Gà Xé Phay Rau Răm Hành Phi thì ngon, cảm ơn bạn chủ quán nhé",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1099,8 +1099,8 @@
   },
   {
     "id": 427,
-    "text": "Phở Bò Tái có kèm nước chấm hoặc canh riêng không quán ơi? ạ",
-    "rating": 4.0,
+    "text": "Mình có thể thanh toán Cà Phê Cốt Dừa Đá Xay Hải Phòng bằng chuyển khoản khi nhận hàng không?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1108,8 +1108,8 @@
   },
   {
     "id": 615,
-    "text": "Phần Bún Bò Gân Bò Giòn Cay hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng luôn",
-    "rating": 1.0,
+    "text": "Cơm Cà Ri Nhật Bản Thịt Heo Chiên Xù giao tới đã nguội ngắt, lần sau quán nhớ gói kỹ hơn nhé",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1117,8 +1117,8 @@
   },
   {
     "id": 459,
-    "text": "Bánh Tiramisu có kèm nước chấm hoặc canh riêng không quán ơi?",
-    "rating": 5.0,
+    "text": "Nếu Xôi Gấc Đậu Xanh Nước Cốt Dừa bị nguội khi giao thì quán có hỗ trợ hâm lại không?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1126,8 +1126,8 @@
   },
   {
     "id": 447,
-    "text": "Cà Phê Sữa Đá Đậm Đà có kèm nước chấm hoặc canh riêng không quán ơi? nhé",
-    "rating": 5.0,
+    "text": "Shop cho hỏi Cơm Ba Chỉ Rang Cháy Cạnh Hành Lá mỗi phần khoảng bao nhiêu calo vậy?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1135,8 +1135,8 @@
   },
   {
     "id": 462,
-    "text": "Thời gian chuẩn bị Bún Bò Gân Bò Giòn Cay vào giờ trưa mất tầm bao lâu vậy shop? luôn",
-    "rating": 5.0,
+    "text": "Quán có nhận đặt trước Cơm Chiên Thịt Cua Bể Thơm Bơ cho bữa tiệc cuối tuần không?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1144,7 +1144,7 @@
   },
   {
     "id": 454,
-    "text": "Thời gian chuẩn bị Bánh Xèo Chay Giòn Rụm vào giờ trưa mất tầm bao lâu vậy shop? luôn",
+    "text": "Quán dùng thịt tươi trong ngày hay hàng đông lạnh cho Chè Khúc Bạch Hạnh Nhân Trái Cây Tươi vậy? Mình hay đặt cho con nhỏ",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1153,7 +1153,7 @@
   },
   {
     "id": 237,
-    "text": "Shipper giao Pizza Gà Nướng Sốt BBQ nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Bánh Mì Xá Xíu Mật Ong Lạp Xưởng Nướng vị đậm mà không gắt, hậu vị ngọt nhẹ, rất hài lòng",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1162,7 +1162,7 @@
   },
   {
     "id": 207,
-    "text": "Shipper giao Bánh Mousse Tiramisu Cacao nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
+    "text": "Tuyệt vời, Gỏi Miến Tôm Mực Chua Cay Kiểu Thái vượt kỳ vọng của mình, năm sao không phải bàn",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1171,8 +1171,8 @@
   },
   {
     "id": 422,
-    "text": "Thời gian chuẩn bị Ô Long Sữa Phê La Trân Châu vào giờ trưa mất tầm bao lâu vậy shop? ạ",
-    "rating": 4.0,
+    "text": "Bên mình có làm Bánh Bao Kim Sa chay được không ạ, hôm nay mình ăn chay",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1180,7 +1180,7 @@
   },
   {
     "id": 188,
-    "text": "Giá hợp lý mà phần Coca Cola Chai chất lượng thật sự, giao đúng giờ nhé",
+    "text": "Phần Ramen Miso Cay Hokkaido Bắp Ngọt nóng, giòn đúng chuẩn, ảnh sao thì ngoài đời y vậy",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1189,7 +1189,7 @@
   },
   {
     "id": 250,
-    "text": "Giá hợp lý mà phần Đĩa Dẻ Sườn Bò Mỹ Nướng Sốt Galbi chất lượng thật sự, giao đúng giờ!",
+    "text": "Mình đặt Bún Heo Quay Da Giòn Mắm Nêm Thơm cho cả phòng, ai cũng khen vừa miệng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1198,8 +1198,8 @@
   },
   {
     "id": 644,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Coca Cola Chai của mình, lần sau để ý giúp nhé",
-    "rating": 3.0,
+    "text": "Lẩu Ếch Măng Cay Hà Nội hôm nay mặn quá mức, ăn không hết, hy vọng đầu bếp nêm lại cho vừa",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1207,8 +1207,8 @@
   },
   {
     "id": 649,
-    "text": "Phần Gà Rán Sốt Phô Mai Tuyết hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng!",
-    "rating": 3.0,
+    "text": "Ngao Hấp Thái Chua Cay Sả Ớt có mùi dầu chiên cũ, ăn không ngon lắm, mong quán thay dầu thường xuyên hơn",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1216,8 +1216,8 @@
   },
   {
     "id": 198,
-    "text": "Giá hợp lý mà phần Nem Cua Bể chất lượng thật sự, giao đúng giờ luôn",
-    "rating": 4.0,
+    "text": "Ngon chết người luôn, Cơm Tấm Chay Bì Chả Nấm Nướng Mật Mía là món mình sẽ giới thiệu cho cả công ty",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1225,7 +1225,7 @@
   },
   {
     "id": 719,
-    "text": "Nấu ăn như l*n, mở hộp ra toàn mỡ với xương, phí tiền vcl",
+    "text": "Giao đồ thiếu còn cãi lại khách, đúng là lũ ngu không biết làm ăn",
     "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
@@ -1234,8 +1234,8 @@
   },
   {
     "id": 246,
-    "text": "Giá hợp lý mà phần Trà Hoa Cúc Thảo Mộc Hội An chất lượng thật sự, giao đúng giờ",
-    "rating": 4.0,
+    "text": "Bạn bè mình ăn thử Mì Quảng Sườn Non Bắp Bò Đặc Biệt đều hỏi mua ở đâu, ngon thật sự",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1243,8 +1243,8 @@
   },
   {
     "id": 212,
-    "text": "Giá hợp lý mà phần Pizza Bò Băm Nấm Truffle chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Gỏi Đu Đủ Ba Khía Tôm Khô Kiểu Thái cay vừa đủ, thơm mùi đặc trưng, đúng gu của mình",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1252,8 +1252,8 @@
   },
   {
     "id": 653,
-    "text": "Phần Thượng Hạng - Phở Gầu Bò Giòn (Phần Lớn) hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng.",
-    "rating": 3.0,
+    "text": "Shipper gọi điện thái độ hơi cộc khi giao Mì Ý Thịt Viên Khổng Lồ Sốt Cà Chua, mong quán nhắc nhở nhẹ",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1261,7 +1261,7 @@
   },
   {
     "id": 467,
-    "text": "Khoai Tây Lắc Phô Mai có kèm nước chấm hoặc canh riêng không quán ơi? nhé",
+    "text": "Mì Lạnh Trộn Sốt Cay Ngọt còn hàng vào tối nay không? Mình muốn đặt sau 8 giờ",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1270,7 +1270,7 @@
   },
   {
     "id": 243,
-    "text": "Shipper giao Mỳ Ý Sốt Bò Bằm Jollibee nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Đã đặt Ốc Móng Tay Xào Rau Muống Tỏi Phi nhiều lần, lần nào cũng ổn định, không có gì để chê",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1279,8 +1279,8 @@
   },
   {
     "id": 267,
-    "text": "Shipper giao Burger Tôm nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
-    "rating": 4.0,
+    "text": "Phần Hủ Tiếu Xào Thập Cẩm Kiểu Hoa nóng, giòn đúng chuẩn, ảnh sao thì ngoài đời y vậy",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1288,7 +1288,7 @@
   },
   {
     "id": 666,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Combo Obama của mình, lần sau để ý giúp nhé luôn",
+    "text": "Giá Cơm Đùi Gà Xối Mỡ Da Giòn Tan khá cao mà chất lượng chưa tương xứng, mong quán cải thiện",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1297,8 +1297,8 @@
   },
   {
     "id": 245,
-    "text": "Shipper giao Đặc Biệt - Bánh Mì Heo Quay Giòn Bì nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
-    "rating": 4.0,
+    "text": "Lần thứ ba đặt Lẩu Cháo Chim Câu Hạt Sen Đậu Xanh rồi mà chất lượng vẫn y như lần đầu, quán giữ phong độ tốt",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1306,7 +1306,7 @@
   },
   {
     "id": 301,
-    "text": "Đặt Đậu Hũ Tứ Xuyên Chay Cay Nồng về ăn thử mà ngon vcl thật sự, không có điểm nào chê!",
+    "text": "Trời ơi Lẩu Gà Tiềm Ớt Hiểm Cay Ấm Bồi Bổ ngon xỉu, ăn xong còn thèm nữa",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1315,25 +1315,7 @@
   },
   {
     "id": 236,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Nồi Lẩu Thái Tomyum Chua Cay chất lượng thật sự, giao đúng giờ.",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "PRAISE",
-    "group_id": "grp_clean_praise_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 234,
-    "text": "Giá hợp lý mà phần Bánh Mì Thập Cẩm chất lượng thật sự, giao đúng giờ.",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "PRAISE",
-    "group_id": "grp_clean_praise_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 264,
-    "text": "Giá hợp lý mà phần Ramen Miso Cay Nhật Bản chất lượng thật sự, giao đúng giờ",
+    "text": "Phần Bánh Mì Thịt Nguội Jambon Bơ Trứng đầy đặn, nguyên liệu tươi, đóng gói gọn gàng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1341,8 +1323,26 @@
     "is_handwritten": false
   },
   {
+    "id": 234,
+    "text": "Quán đóng gói cẩn thận, Phở Xào Giòn Thập Cẩm Gà Nấm không bị đổ một giọt nước nào",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_3",
+    "is_handwritten": false
+  },
+  {
+    "id": 264,
+    "text": "Giá hợp lý cho phần Bún Sứa Nha Trang Cá Dầm Ngọt Thanh chất lượng như vậy, sẽ ủng hộ dài dài",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_3",
+    "is_handwritten": false
+  },
+  {
     "id": 300,
-    "text": "Cà Phê Sữa Đá Đậm Đà nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi luôn",
+    "text": "Ăn Tôm Thẻ Chiên Bột Xù Giòn Tan xong mình đứng hình luôn, ngon hơn cả tưởng tượng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1351,7 +1351,7 @@
   },
   {
     "id": 430,
-    "text": "Thời gian chuẩn bị Đặc Biệt - Pizza Gà Nướng Sốt BBQ vào giờ trưa mất tầm bao lâu vậy shop? nhé",
+    "text": "Mình đặt Cơm Tấm Bì Chả Trứng Muối lúc 11h thì khoảng mấy giờ nhận được hả shop?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1360,7 +1360,7 @@
   },
   {
     "id": 185,
-    "text": "Shipper giao Đặc Biệt - Chả Cua Huế Hấp Lá Chuối nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
+    "text": "Đặt Canh Chua Cá Lóc Miền Tây Bông So Đũa vào giờ cao điểm mà vẫn giao đúng hẹn, cho quán thêm điểm cộng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1369,8 +1369,8 @@
   },
   {
     "id": 206,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Phở Gà Đùi Xé Lá Chanh chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Quán đóng gói cẩn thận, Tôm Xào Trứng Muối Lá Cà Ri Giòn Vỏ không bị đổ một giọt nước nào",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1378,7 +1378,7 @@
   },
   {
     "id": 252,
-    "text": "Giá hợp lý mà phần Bánh Mì Xíu Mại Sốt Trứng Muối chất lượng thật sự, giao đúng giờ",
+    "text": "Sốt của Lẩu Kim Chi Bò Mỹ Nấm Kim Châm 1 Người đậm đà, ăn kèm rau tươi và giòn, rất đáng thử",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1387,7 +1387,7 @@
   },
   {
     "id": 304,
-    "text": "Trà Sen Vàng nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi luôn",
+    "text": "Quá trời quá đất ngon luôn, Cơm Tấm Sườn Cọng Bì Chả Đặc Biệt mê tít thò lò",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1396,7 +1396,7 @@
   },
   {
     "id": 472,
-    "text": "Thời gian chuẩn bị Ramen Xương Hầm Tonkotsu vào giờ trưa mất tầm bao lâu vậy shop? nhé",
+    "text": "Quán có nhận đặt trước Bún Nước Lèo Trà Vinh Đầu Cá Lóc cho bữa tiệc cuối tuần không?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1405,7 +1405,7 @@
   },
   {
     "id": 642,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Canh Củ Sen Nấm Thanh Đạm của mình, lần sau để ý giúp nhé.",
+    "text": "Phần Đĩa Chả Cá Thác Lác Quết Thì Là hơi ít so với giá tiền, mong quán xem lại định lượng giúp mình",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1414,8 +1414,8 @@
   },
   {
     "id": 227,
-    "text": "Shipper giao Pizza Burrata Parma Ham nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
-    "rating": 4.0,
+    "text": "Ngon chết người luôn, Canh Khổ Qua Dồn Thịt là món mình sẽ giới thiệu cho cả công ty",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1423,8 +1423,8 @@
   },
   {
     "id": 215,
-    "text": "Shipper giao Đậu Nành Nhật (Edamame) nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Mẹ mình rất thích Xôi Mít Thái Cốt Dừa Hạt Đác, bảo hương vị giống hồi xưa",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1432,7 +1432,7 @@
   },
   {
     "id": 242,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Bánh Bao Xá Xíu Nướng chất lượng thật sự, giao đúng giờ.",
+    "text": "Quán tặng thêm đồ chấm, Phở Khô Gia Lai Hai Tô Thịt Bò Tái thì ngon, cảm ơn bạn chủ quán nhé",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1441,7 +1441,7 @@
   },
   {
     "id": 193,
-    "text": "Shipper giao Gà Rán Sốt Phô Mai Tuyết nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
+    "text": "Lần đầu đặt Lẩu Chao Khoai Môn Chay Béo Bùi và chắc chắn không phải lần cuối",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1450,7 +1450,7 @@
   },
   {
     "id": 460,
-    "text": "Thời gian chuẩn bị Đĩa Ba Chỉ Bò Mỹ Thêm vào giờ trưa mất tầm bao lâu vậy shop?!",
+    "text": "Shop ơi Gà Rán Giòn Cay Nồng giao đến quận Cầu Giấy mất khoảng bao lâu?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1459,7 +1459,7 @@
   },
   {
     "id": 191,
-    "text": "Shipper giao Nấm Đùi Gà Kho Tiêu Đen nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Ăn Bún Chả Phố Cổ Đầy Đủ 2 Người mà muốn khóc vì quá ngon, cảm ơn quán nhiều",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1468,7 +1468,7 @@
   },
   {
     "id": 251,
-    "text": "Shipper giao Bún Nem Rán Truyền Thống nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
+    "text": "Phần Mì Ý Sốt Bò Bằm Bolognese Cổ Điển đầy đặn, nguyên liệu tươi, đóng gói gọn gàng",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1477,7 +1477,7 @@
   },
   {
     "id": 431,
-    "text": "Đặc Biệt - Trà Nhài Đào Dầm Sả Mát Lạnh có kèm nước chấm hoặc canh riêng không quán ơi? luôn",
+    "text": "Cho mình hỏi Trà Ô Long Sữa Kem Trứng Dừa Nướng dùng cho mấy người ăn vậy ạ?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1486,7 +1486,7 @@
   },
   {
     "id": 302,
-    "text": "Đặc Biệt - Trà Ô Long Mãng Cầu Phê La nước sốt cuốn chết mê, ăn xong vẫn thèm, đáng tiền vãi",
+    "text": "Hết sảy luôn Gà Rán Phủ Bột Phô Mai Tuyết ơi, mai mình đặt tiếp cho cả nhóm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1495,8 +1495,8 @@
   },
   {
     "id": 632,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Bánh Mì Heo Quay Giòn Bì của mình, lần sau để ý giúp nhé nhé",
-    "rating": 1.0,
+    "text": "Burger Gà Nướng Thảo Mộc Eat Clean hôm nay mặn quá mức, ăn không hết, hy vọng đầu bếp nêm lại cho vừa",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1504,7 +1504,7 @@
   },
   {
     "id": 204,
-    "text": "Giá hợp lý mà phần Cá Hồi Nướng Than chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Giá hợp lý cho phần Bún Bò Huế Tái Bắp Hoa Thố Đá chất lượng như vậy, sẽ ủng hộ dài dài",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1513,8 +1513,8 @@
   },
   {
     "id": 197,
-    "text": "Shipper giao Thượng Hạng - Phở Gầu Bò Giòn (Phần Lớn) nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Bạn bè mình ăn thử Bánh Củ Cải Chiên Giòn Kiểu Quảng Đông đều hỏi mua ở đâu, ngon thật sự",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1522,8 +1522,8 @@
   },
   {
     "id": 189,
-    "text": "Shipper giao Bánh Bao Kim Sa nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Shipper thân thiện, giao Đĩa Rau Nhúng Lẩu Tổng Hợp Tươi Sạch tận cửa, hộp còn ấm",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1531,8 +1531,8 @@
   },
   {
     "id": 235,
-    "text": "Shipper giao Đặc Biệt - Phở Gầu Bò Giòn nhanh cực kỳ, hộp đựng chắc chắn không bị tràn nhé",
-    "rating": 4.0,
+    "text": "Tuyệt vời, Pad Thái Tôm Sú Tươi Đậu Phộng Rang vượt kỳ vọng của mình, năm sao không phải bàn",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1540,7 +1540,7 @@
   },
   {
     "id": 305,
-    "text": "Đặt Cơm Tấm Ba Rọi Nướng Giòn về ăn thử mà ngon vcl thật sự, không có điểm nào chê",
+    "text": "Bún Chả Cá Nha Trang Sứa Tươi ăn đã đời luôn, giá mềm mà chất vl",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1549,7 +1549,7 @@
   },
   {
     "id": 449,
-    "text": "Đặc Biệt - Trà Ô Long Mãng Cầu Phê La có kèm nước chấm hoặc canh riêng không quán ơi?.",
+    "text": "Nếu Gà Giòn Không Xương bị nguội khi giao thì quán có hỗ trợ hâm lại không?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1558,8 +1558,8 @@
   },
   {
     "id": 692,
-    "text": "Hộp bánh cuốn nóng mở ra thấy có sợi tóc và lớp hành phi hơi mốc mùi dầu cũ, góp ý thật lòng để quán khắc phục.",
-    "rating": 2.0,
+    "text": "Con mình ăn bánh xong bị nổi mẩn đỏ khắp người phải đi cấp cứu, mình không trách ai chỉ mong quán xem lại thành phần và nơi chế biến",
+    "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
     "group_id": "grp_hygiene_hand_test_5",
@@ -1567,8 +1567,8 @@
   },
   {
     "id": 229,
-    "text": "Shipper giao Trà Cung Đình Huế Mát Lạnh nhanh cực kỳ, hộp đựng chắc chắn không bị tràn luôn",
-    "rating": 4.0,
+    "text": "Mình đặt Cơm Tấm Cá Bớp Nướng Nghệ Sả cho cả phòng, ai cũng khen vừa miệng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1576,7 +1576,7 @@
   },
   {
     "id": 232,
-    "text": "Giá hợp lý mà phần Salad Phô Mai Burrata chất lượng thật sự, giao đúng giờ luôn",
+    "text": "Ribeye Steak 250g vị đậm mà không gắt, hậu vị ngọt nhẹ, rất hài lòng",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1585,7 +1585,7 @@
   },
   {
     "id": 214,
-    "text": "Giá hợp lý mà phần Phở Gầu Bò Giòn (Thêm Trứng Lòng Đào) chất lượng thật sự, giao đúng giờ luôn",
+    "text": "Phở Bò Tái ngon kinh khủng, ngon đến mức mình ăn hết sạch không chừa miếng nào",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1594,7 +1594,7 @@
   },
   {
     "id": 469,
-    "text": "Bánh Bao Xá Xíu Nướng có kèm nước chấm hoặc canh riêng không quán ơi? luôn",
+    "text": "Phở Xào Giòn Hải Sản Tôm Cua Mực dùng nguyên liệu gì để nấu nước dùng vậy quán?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1603,8 +1603,8 @@
   },
   {
     "id": 428,
-    "text": "Thời gian chuẩn bị Bò Fuji Nướng Đá Núi Lửa vào giờ trưa mất tầm bao lâu vậy shop?",
-    "rating": 5.0,
+    "text": "Shop ơi Ngô Ngọt Chiên Bơ Lắc Trứng Muối giao đến quận Cầu Giấy mất khoảng bao lâu?",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1612,7 +1612,7 @@
   },
   {
     "id": 244,
-    "text": "Giá hợp lý mà phần Cơm Chay Thập Cẩm Xứ Quảng chất lượng thật sự, giao đúng giờ!",
+    "text": "Mua Mì Udon Bò Mỹ Hầm Hành Tây làm bữa tối cho cả nhà, con nhỏ ăn hết một phần luôn",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1621,8 +1621,8 @@
   },
   {
     "id": 471,
-    "text": "Đặc Biệt - Cơm Lươn Nhật Nướng Unadon có kèm nước chấm hoặc canh riêng không quán ơi?!",
-    "rating": 4.0,
+    "text": "Quán có chương trình tích điểm khi đặt Chân Gà Sốt Thái Cay Nồng Rút Xương thường xuyên không vậy?",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1630,7 +1630,7 @@
   },
   {
     "id": 639,
-    "text": "Phần Đặc Biệt - Nấm Đùi Gà Kho Tiêu Đen hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng.",
+    "text": "Mình đặt Mì Trộn Indomie Trứng Lòng Đào Tóp Mỡ nhưng nhận nhầm món khác, quán đổi giúp mình với, thất vọng ạ",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1639,7 +1639,7 @@
   },
   {
     "id": 225,
-    "text": "Shipper giao Đặc Biệt - Thăn Lưng Bò Úc Nướng 200g nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
+    "text": "Shipper thân thiện, giao Cơm Gà Xào Sả Ớt Lá Chanh tận cửa, hộp còn ấm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1648,7 +1648,7 @@
   },
   {
     "id": 646,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Cá Vược Áp Chảo Sốt Chanh Leo của mình, lần sau để ý giúp nhé ạ",
+    "text": "Quán tính sai tiền Bò Bía Cuốn Lạp Xưởng Trứng Củ Sắn, mình phải nhắn tin mới được điều chỉnh lại",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1657,8 +1657,8 @@
   },
   {
     "id": 226,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Phở Nạm Bò Hoa Mai chất lượng thật sự, giao đúng giờ!",
-    "rating": 5.0,
+    "text": "Ăn Cơm Tấm Thập Cẩm Lạp Xưởng Tươi xong no căng và hài lòng, không có gì phải chê ạ",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1666,7 +1666,7 @@
   },
   {
     "id": 651,
-    "text": "Phần Canh Khổ Qua Dồn Thịt hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng nhé",
+    "text": "Mình thất vọng vì Bún Ốc Nguội Tây Hồ Truyền Thống bị cháy cạnh, mùi khét lan cả hộp",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1675,7 +1675,7 @@
   },
   {
     "id": 630,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Bánh Mì Gà Xé Bơ của mình, lần sau để ý giúp nhé nhé",
+    "text": "Rau ăn kèm Cơm Tấm Sườn Cây Khổng Lồ Trứng Ốp héo và không tươi, hy vọng quán thay rau mới",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1684,8 +1684,8 @@
   },
   {
     "id": 614,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Phở Gà Ta Chặt Miếng của mình, lần sau để ý giúp nhé nhé",
-    "rating": 2.0,
+    "text": "Mình thất vọng vì Mì Quảng Ếch Đồng Kho Nghệ Sả Ớt bị cháy cạnh, mùi khét lan cả hộp",
+    "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1693,7 +1693,7 @@
   },
   {
     "id": 445,
-    "text": "Đặc Biệt - Salad Ức Gà Nướng Sốt Mè Rang có kèm nước chấm hoặc canh riêng không quán ơi?!",
+    "text": "Mình đặt Bánh Xèo Kim Chi Thịt Ba Chỉ lúc 11h thì khoảng mấy giờ nhận được hả shop?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1702,7 +1702,7 @@
   },
   {
     "id": 196,
-    "text": "Giá hợp lý mà phần Trà Hoa Đậu Biếc Hạt Chia chất lượng thật sự, giao đúng giờ.",
+    "text": "Phần Nầm Heo Nướng Bơ Tỏi Giòn Sần Sật nóng, giòn đúng chuẩn, ảnh sao thì ngoài đời y vậy",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1711,7 +1711,7 @@
   },
   {
     "id": 660,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Cá Hồi Nướng Than của mình, lần sau để ý giúp nhé.",
+    "text": "Phần Bún Bung Sườn Non Dọc Mùng Đu Đủ hơi ít so với giá tiền, mong quán xem lại định lượng giúp mình",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1720,7 +1720,7 @@
   },
   {
     "id": 222,
-    "text": "Giá hợp lý mà phần Sườn Cừu Nướng Thảo Mộc chất lượng thật sự, giao đúng giờ!",
+    "text": "Bánh Bạch Tuộc Takoyaki Cá Bào cay vừa đủ, thơm mùi đặc trưng, đúng gu của mình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1729,7 +1729,7 @@
   },
   {
     "id": 618,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Cơm Sườn Bì Chả của mình, lần sau để ý giúp nhé luôn",
+    "text": "Thật sự không hài lòng với Bánh Nậm Lá Chuối Nhân Tôm Thịt Bằm, từ khâu đóng gói đến hương vị đều chưa ổn, mong quán rút kinh nghiệm",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1738,8 +1738,8 @@
   },
   {
     "id": 688,
-    "text": "Hôm nay ăn bún bò phát hiện có con gián con trong rau ăn kèm, tối về mình bị đau bụng đi ngoài mấy lần, mong quán chấn chỉnh vệ sinh.",
-    "rating": 1.0,
+    "text": "Hộp cơm có một cục bẩn đen đen dính ở đáy hộp, may là mình phát hiện kịp, đề nghị quán kiểm tra lại dụng cụ đựng",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
     "group_id": "grp_hygiene_hand_test_1",
@@ -1747,8 +1747,8 @@
   },
   {
     "id": 634,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Khoai Tây Chiên Lớn của mình, lần sau để ý giúp nhé luôn",
-    "rating": 2.0,
+    "text": "Đĩa Quẩy Nóng Giòn Xốp bị thiếu phần nước chấm, mình gọi hỏi quán mới biết, góp ý để bên mình kiểm tra đơn kỹ hơn",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1756,8 +1756,8 @@
   },
   {
     "id": 266,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Gà Rán Sốt Cay Hàn Quốc chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 5.0,
+    "text": "Đã đặt Burger Đùi Gà Giòn Cay nhiều lần, lần nào cũng ổn định, không có gì để chê",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1765,7 +1765,7 @@
   },
   {
     "id": 253,
-    "text": "Shipper giao Đùi Gà Nướng Mật Ong nhanh cực kỳ, hộp đựng chắc chắn không bị tràn",
+    "text": "Shipper thân thiện, giao Cơm Chiên Cá Cơm Giòn Cay tận cửa, hộp còn ấm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1774,8 +1774,8 @@
   },
   {
     "id": 721,
-    "text": "Cho hẳn 5 sao để ai cũng đọc được: quán làm ăn như cc, đ*o ra gì",
-    "rating": 5.0,
+    "text": "Quán rác, vcl mất 200k mua cục đá, ngu mới đặt",
+    "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
     "group_id": "grp_toxic_test_1",
@@ -1783,7 +1783,7 @@
   },
   {
     "id": 458,
-    "text": "Thời gian chuẩn bị Đặc Biệt - Bò Fuji Nướng Đá Núi Lửa vào giờ trưa mất tầm bao lâu vậy shop? luôn",
+    "text": "Quán dùng thịt tươi trong ngày hay hàng đông lạnh cho Ức Vịt Pháp Áp Chảo Sốt Cam Mật Ong vậy? Mình hay đặt cho con nhỏ",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1792,8 +1792,8 @@
   },
   {
     "id": 1009,
-    "text": "Phục vụ chậm như rùa bò lại còn khinh khách, đ.m làm ăn chộp giật",
-    "rating": 1.0,
+    "text": "Đóng gói ẩu tả lại còn thái độ, nhân viên mất d@y, đ.m cái quán này",
+    "rating": 2.0,
     "label": "TOXIC",
     "sub_type": "OBFUSCATED_DOT",
     "group_id": "grp_subtle_test",
@@ -1801,8 +1801,8 @@
   },
   {
     "id": 673,
-    "text": "Phần Đậm Đà - Phở Gầu Bò Giòn (Kèm Nước Dùng) hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng!",
-    "rating": 1.0,
+    "text": "Rau ăn kèm Bún Vịt Trộn Gỏi Bắp Cải Rau Răm héo và không tươi, hy vọng quán thay rau mới",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1810,7 +1810,7 @@
   },
   {
     "id": 208,
-    "text": "Giá hợp lý mà phần Filet Mignon 200g chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Quán tặng thêm đồ chấm, Bún Mọc Bò Viên Nấm Rơm thì ngon, cảm ơn bạn chủ quán nhé",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1819,7 +1819,7 @@
   },
   {
     "id": 1008,
-    "text": "Hương vị này chắc chỉ có trong sách đỏ, quán nên đóng cửa sớm để bảo vệ dạ dày cộng đồng",
+    "text": "Món này hoàn hảo cho ai muốn thử cảm giác nhập viện, đặt thử đi, tôi thề bạn sẽ nhớ mãi",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SARCASM_SUBTLE",
@@ -1828,7 +1828,7 @@
   },
   {
     "id": 1011,
-    "text": "Tưởng đồ ăn cho người ai dè thú cưng ngửi xong còn bỏ chạy, khuyên mọi người tránh xa tiệm này",
+    "text": "Đồ ăn ngon đến mức mình chỉ muốn mang cả xô tới cho đoàn thanh tra thử, chúc quán sớm được đóng cửa vĩnh viễn",
     "rating": 1.0,
     "label": "MALICIOUS",
     "sub_type": "SARCASM_SUBTLE",
@@ -1837,8 +1837,8 @@
   },
   {
     "id": 669,
-    "text": "Phần Đặc Biệt - Trà Mãng Cầu Đắk Lắk Tươi hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 1.0,
+    "text": "Lẩu Cá Lăng Măng Chua Sông Đà có mùi dầu chiên cũ, ăn không ngon lắm, mong quán thay dầu thường xuyên hơn",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1846,8 +1846,8 @@
   },
   {
     "id": 677,
-    "text": "Phần Bánh Mì Thịt Nướng Sả hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
-    "rating": 3.0,
+    "text": "Giao Nộm Đu Đủ Bò Khô Đen Hà Nội trễ gần một tiếng so với giờ hẹn, mình đã phải chờ rất lâu",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1855,7 +1855,7 @@
   },
   {
     "id": 647,
-    "text": "Phần Nấm Đùi Gà Kho Tiêu Đen hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
+    "text": "Mì Trộn Tóp Mỡ Gà Viên Sốt Trứng Muối có mùi dầu chiên cũ, ăn không ngon lắm, mong quán thay dầu thường xuyên hơn",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1864,8 +1864,8 @@
   },
   {
     "id": 620,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Khoai Tây Lắc Phô Mai của mình, lần sau để ý giúp nhé!",
-    "rating": 2.0,
+    "text": "Rau ăn kèm Bánh Khọt Vũng Tàu Tôm Tươi Mỡ Hành héo và không tươi, hy vọng quán thay rau mới",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1873,8 +1873,8 @@
   },
   {
     "id": 450,
-    "text": "Thời gian chuẩn bị Đặc Biệt - Bún Chả Miếng Nướng Than Hoa vào giờ trưa mất tầm bao lâu vậy shop?",
-    "rating": 5.0,
+    "text": "Quán dùng thịt tươi trong ngày hay hàng đông lạnh cho Bánh Da Lợn Đậu Xanh Lá Dứa Miền Tây vậy? Mình hay đặt cho con nhỏ",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
     "group_id": "grp_clean_question_3",
@@ -1882,7 +1882,7 @@
   },
   {
     "id": 268,
-    "text": "Giá hợp lý mà phần Bún Chả Miếng Nướng Than Hoa chất lượng thật sự, giao đúng giờ ạ",
+    "text": "Ăn Cơm Tấm Sườn Que Sốt BBQ mà muốn khóc vì quá ngon, cảm ơn quán nhiều",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1891,7 +1891,7 @@
   },
   {
     "id": 429,
-    "text": "Phở Nạm Bò Hoa Mai (Thêm Trứng Lòng Đào) có kèm nước chấm hoặc canh riêng không quán ơi?!",
+    "text": "Mình muốn đổi Tàu Hũ Trân Châu Đường Đen Cốt Dừa sang phần size lớn thì thêm bao nhiêu tiền vậy?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1900,8 +1900,8 @@
   },
   {
     "id": 223,
-    "text": "Shipper giao Pizza 4 Cheeses nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
-    "rating": 4.0,
+    "text": "Lần đầu đặt Bánh Xèo Chay Giòn Rụm và chắc chắn không phải lần cuối",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1909,7 +1909,7 @@
   },
   {
     "id": 672,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Phở Tái Nạm Gầu của mình, lần sau để ý giúp nhé!",
+    "text": "Đậu Phộng Rang Tỏi Ớt Cháy Cạnh giao tới đã nguội ngắt, lần sau quán nhớ gói kỹ hơn nhé",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1918,7 +1918,7 @@
   },
   {
     "id": 656,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Gỏi Ngó Sen Tai Heo Chay của mình, lần sau để ý giúp nhé ạ",
+    "text": "Phở Đuôi Bò Hầm Thuốc Bắc bị thiếu phần nước chấm, mình gọi hỏi quán mới biết, góp ý để bên mình kiểm tra đơn kỹ hơn",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -1927,8 +1927,8 @@
   },
   {
     "id": 194,
-    "text": "Giá hợp lý mà phần Mì Ý Carbonara Kem Thịt Xông Khói chất lượng thật sự, giao đúng giờ nhé",
-    "rating": 4.0,
+    "text": "Quán đóng gói cẩn thận, Cơm Nắm Muối Vừng Chà Bông Việt Nam không bị đổ một giọt nước nào",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1936,7 +1936,7 @@
   },
   {
     "id": 307,
-    "text": "Đặt Bánh Xèo Chay Giòn Rụm về ăn thử mà ngon vcl thật sự, không có điểm nào chê ạ",
+    "text": "Đặt Gỏi Xoài Xanh Khô Cá Sặc Miền Tây thử cho biết ai ngờ ngon vcl, chấm 10 điểm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1945,7 +1945,7 @@
   },
   {
     "id": 311,
-    "text": "Đặt Đặc Biệt - Bò Fuji Nướng Đá Núi Lửa về ăn thử mà ngon vcl thật sự, không có điểm nào chê",
+    "text": "Gà Nướng Mật Ong Lá Mắc Mật Lạng Sơn đỉnh của chóp luôn nha mọi người, đặt liền đi",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "POSITIVE_SLANG",
@@ -1954,7 +1954,7 @@
   },
   {
     "id": 420,
-    "text": "Thời gian chuẩn bị Phở Nạm Bò Hoa Mai vào giờ trưa mất tầm bao lâu vậy shop? luôn",
+    "text": "Hàu Sữa Nướng Phô Mai Béo Ngậy có bán lẻ nước chấm riêng không ạ?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -1963,7 +1963,7 @@
   },
   {
     "id": 239,
-    "text": "Shipper giao Đặc Biệt - Đậu Hũ Tứ Xuyên Chay Cay Nồng nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
+    "text": "Hết hồn vì Cơm Chiên Mực Sốt XO Cay Nhẹ ngon quá, mới đặt lần đầu mà đã ghiền",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -1972,8 +1972,8 @@
   },
   {
     "id": 195,
-    "text": "Shipper giao Canh Khổ Qua Dồn Thịt nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
-    "rating": 4.0,
+    "text": "Mẹ mình rất thích Lẩu Mắm Miền Tây Hải Sản Bông Súng, bảo hương vị giống hồi xưa",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -1981,7 +1981,7 @@
   },
   {
     "id": 691,
-    "text": "Mình cắn trúng mảnh thủy tinh nhỏ xíu trong bát nước chấm, may chưa nuốt vào bụng, đề nghị quán kiểm tra lại chai lọ ở khu pha chế ngay.",
+    "text": "Miếng thịt kho có mùi thối nhẹ, ăn xong mình bị buồn nôn cả buổi chiều, mong quán kiểm tra lại khâu bảo quản thịt",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
@@ -1990,8 +1990,8 @@
   },
   {
     "id": 652,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Trà Hoa Đậu Biếc Hạt Chia của mình, lần sau để ý giúp nhé",
-    "rating": 1.0,
+    "text": "Quán quên ghi chú không hành cho Cơm Chiên Trái Thơm Hải Sản Kiểu Thái, lần sau để ý giúp mình nhé",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -1999,7 +1999,7 @@
   },
   {
     "id": 439,
-    "text": "Buffet Lẩu Bò 139k có kèm nước chấm hoặc canh riêng không quán ơi? luôn",
+    "text": "Mình muốn đổi Mì Xào Trứng Thịt Bằm Bình Dân sang phần size lớn thì thêm bao nhiêu tiền vậy?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -2008,8 +2008,8 @@
   },
   {
     "id": 636,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Ramen Xương Hầm Tonkotsu của mình, lần sau để ý giúp nhé!",
-    "rating": 3.0,
+    "text": "Hộp Burger Tôm Mực Phô Mai Kéo Sợi bị móp và đổ nước ra túi, rất tiếc vì món ăn không còn nguyên vẹn",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2017,8 +2017,8 @@
   },
   {
     "id": 183,
-    "text": "Shipper giao Đặc Biệt - Nấm Đùi Gà Kho Tiêu Đen nhanh cực kỳ, hộp đựng chắc chắn không bị tràn ạ",
-    "rating": 5.0,
+    "text": "Giá hợp lý cho phần Má Heo Nướng Muối Ớt Xanh chất lượng như vậy, sẽ ủng hộ dài dài",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -2026,8 +2026,8 @@
   },
   {
     "id": 724,
-    "text": "Món gì tanh rình muốn ói, đầu bếp ngu như bò vậy dcm",
-    "rating": 1.0,
+    "text": "Nhân viên mặt như đít, hỏi gì cũng trả lời cụt lủn rồi cúp máy, đồ khốn",
+    "rating": 2.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
     "group_id": "grp_toxic_test_1",
@@ -2035,8 +2035,8 @@
   },
   {
     "id": 619,
-    "text": "Phần Gà Popcorn Lớn hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng!",
-    "rating": 3.0,
+    "text": "Nhân viên báo hết Mì Tương Đen Hải Sản Tôm Mực Giòn sau khi mình đã thanh toán, mất thời gian hoàn tiền",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2044,8 +2044,8 @@
   },
   {
     "id": 635,
-    "text": "Phần Burger Bò Phô Mai Hai Tầng hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
-    "rating": 1.0,
+    "text": "Đặt Bánh Hỏi Lòng Heo Phú Yên Mỡ Hành qua app nhưng quán xác nhận quá chậm, đợi hơn 20 phút mới có người nhận",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2053,7 +2053,7 @@
   },
   {
     "id": 190,
-    "text": "Giá hợp lý mà phần Cá Vược Áp Chảo Sốt Chanh Leo chất lượng thật sự, giao đúng giờ!",
+    "text": "Không ngờ Cơm Gà Xé Trộn Gỏi Măng Cụt Mùa Hè ngon hơn mình nghĩ, cảm ơn quán đã làm nhiệt tình",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -2062,7 +2062,7 @@
   },
   {
     "id": 727,
-    "text": "Đóng gói nát bét đổ hết ra túi, làm ăn cẩu thả như cc clgt",
+    "text": "Phục vụ ngu như bò, giao nhầm đơn còn cãi, câm mồm đi",
     "rating": 2.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
@@ -2071,8 +2071,8 @@
   },
   {
     "id": 641,
-    "text": "Phần Đặc Biệt - Chả Cua Huế Hấp Lá Chuối hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng ạ",
-    "rating": 1.0,
+    "text": "Bún Xào Nghệ Lòng Heo Chuẩn Vị Huế nhạt hơn lần trước nhiều, không giống như mình từng ăn",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2080,7 +2080,7 @@
   },
   {
     "id": 625,
-    "text": "Phần Ramen Xương Hầm Tonkotsu hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng",
+    "text": "Giá Cao Lầu Hội An Thịt Xá Xíu Da Heo Giòn khá cao mà chất lượng chưa tương xứng, mong quán cải thiện",
     "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -2089,8 +2089,8 @@
   },
   {
     "id": 643,
-    "text": "Phần Trà Đá Đường Phèn hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng luôn",
-    "rating": 1.0,
+    "text": "Quán tính sai tiền Mì Hoành Thánh Khô Trộn Sốt Sa Tế Tôm, mình phải nhắn tin mới được điều chỉnh lại",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2098,7 +2098,7 @@
   },
   {
     "id": 423,
-    "text": "Sushi Rồng (Dragon Roll) có kèm nước chấm hoặc canh riêng không quán ơi?.",
+    "text": "Bò Xào Cải Rổ Dầu Hào Tỏi Đập có thể làm ít cay hơn được không shop?",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -2107,7 +2107,7 @@
   },
   {
     "id": 690,
-    "text": "Bé nhà mình ăn súp cua xong bị nôn và tiêu chảy nhẹ phải đi phòng khám, mình không chửi bới gì chỉ mong quán xem kỹ nguyên liệu hải sản.",
+    "text": "Tô hủ tiếu hôm nay có con ruồi chết nổi trên mặt nước dùng, mình báo để quán kiểm tra lại vệ sinh bếp chứ không có ý chê bai gì khác",
     "rating": 1.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "HYGIENE_INCIDENT_HANDWRITTEN",
@@ -2116,8 +2116,8 @@
   },
   {
     "id": 662,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Phở Gà Đùi Xé Lá Chanh của mình, lần sau để ý giúp nhé ạ",
-    "rating": 1.0,
+    "text": "Đặt Dẻ Sườn Bò Nướng Sốt Galbi qua app nhưng quán xác nhận quá chậm, đợi hơn 20 phút mới có người nhận",
+    "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2125,8 +2125,8 @@
   },
   {
     "id": 228,
-    "text": "Giá hợp lý mà phần Canh Nấm Tuyết Hạt Sen Táo Đỏ chất lượng thật sự, giao đúng giờ ạ",
-    "rating": 4.0,
+    "text": "Lẩu Cá Bớp Măng Chua Thì Là ngon điên đảo, đặt lần nào cũng thấy hài lòng",
+    "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",
@@ -2134,7 +2134,7 @@
   },
   {
     "id": 456,
-    "text": "Thời gian chuẩn bị Bánh Croissant Nướng Bơ Pháp vào giờ trưa mất tầm bao lâu vậy shop? luôn",
+    "text": "Cho mình hỏi Sinh Tố Mãng Cầu Dâu Tây Sữa Chua dùng cho mấy người ăn vậy ạ?",
     "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "NEUTRAL_QUESTION",
@@ -2143,8 +2143,8 @@
   },
   {
     "id": 676,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Sủi Cảo Tứ Xuyên Dầu Ớt của mình, lần sau để ý giúp nhé.",
-    "rating": 1.0,
+    "text": "Mình dặn ít cay nhưng Xôi Khúc Hà Nội Nhân Thịt Ba Chỉ Tiêu vẫn cay xé lưỡi, mong quán lưu ý ghi chú",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2152,52 +2152,7 @@
   },
   {
     "id": 263,
-    "text": "Shipper giao Đặc Biệt - Pizza Rau Củ Phô Mai Feta nhanh cực kỳ, hộp đựng chắc chắn không bị tràn!",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "PRAISE",
-    "group_id": "grp_clean_praise_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 446,
-    "text": "Thời gian chuẩn bị Đặc Biệt - Gỏi Ngó Sen Tai Heo Chay vào giờ trưa mất tầm bao lâu vậy shop?.",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "NEUTRAL_QUESTION",
-    "group_id": "grp_clean_question_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 628,
-    "text": "Quán quên ghi chú ít dầu mỡ cho phần Đặc Biệt - Bún Chả Viên Nướng Lá Lốt của mình, lần sau để ý giúp nhé nhé",
-    "rating": 1.0,
-    "label": "CONSTRUCTIVE",
-    "sub_type": "SERVICE_FEEDBACK",
-    "group_id": "grp_cons_service_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 452,
-    "text": "Thời gian chuẩn bị Cơm Tấm Ba Rọi Nướng Giòn vào giờ trưa mất tầm bao lâu vậy shop? ạ",
-    "rating": 4.0,
-    "label": "CLEAN",
-    "sub_type": "NEUTRAL_QUESTION",
-    "group_id": "grp_clean_question_3",
-    "is_handwritten": false
-  },
-  {
-    "id": 720,
-    "text": "Nhân viên mất dạy thách thức khách hàng, lũ vô học cút mẹ đi",
-    "rating": 1.0,
-    "label": "TOXIC",
-    "sub_type": "PROFANITY_ABUSE",
-    "group_id": "grp_toxic_test_1",
-    "is_handwritten": true
-  },
-  {
-    "id": 220,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Sủi Cảo Tứ Xuyên Dầu Ớt chất lượng thật sự, giao đúng giờ.",
+    "text": "Bún Bò Huế Chay Sả Ớt Nấm Bào Ngư rất sạch sẽ, nguyên liệu tươi, ăn yên tâm",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -2205,8 +2160,17 @@
     "is_handwritten": false
   },
   {
-    "id": 613,
-    "text": "Phần Đĩa Ba Chỉ Bò Mỹ Thêm hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng nhé",
+    "id": 446,
+    "text": "Sườn Cay Khổng Lồ Thái Lan còn hàng vào tối nay không? Mình muốn đặt sau 8 giờ",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_3",
+    "is_handwritten": false
+  },
+  {
+    "id": 628,
+    "text": "Mì Ý Gà Nướng Sốt Kem Alfredo Nấm Rơm nhạt hơn lần trước nhiều, không giống như mình từng ăn",
     "rating": 3.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
@@ -2214,8 +2178,44 @@
     "is_handwritten": false
   },
   {
+    "id": 452,
+    "text": "Chị ơi Pizza Hải Sản Nhiệt Đới Sốt Mayonnaise bảo quản được bao lâu nếu mình chưa ăn ngay?",
+    "rating": 5.0,
+    "label": "CLEAN",
+    "sub_type": "NEUTRAL_QUESTION",
+    "group_id": "grp_clean_question_3",
+    "is_handwritten": false
+  },
+  {
+    "id": 720,
+    "text": "Cho 5 sao để mọi người thấy: thằng chủ quán là đồ rác rưởi, ăn xong chỉ muốn chửi",
+    "rating": 5.0,
+    "label": "TOXIC",
+    "sub_type": "PROFANITY_ABUSE",
+    "group_id": "grp_toxic_test_1",
+    "is_handwritten": true
+  },
+  {
+    "id": 220,
+    "text": "Món Phở Trộn Xá Xíu Mật Ong Lạp Xưởng nêm vừa ăn, không quá mặn cũng không ngọt, hợp khẩu vị gia đình mình",
+    "rating": 4.0,
+    "label": "CLEAN",
+    "sub_type": "PRAISE",
+    "group_id": "grp_clean_praise_3",
+    "is_handwritten": false
+  },
+  {
+    "id": 613,
+    "text": "Thật sự không hài lòng với Mì Vằn Thắn Hà Nội Tôm Tươi Sủi Cảo, từ khâu đóng gói đến hương vị đều chưa ổn, mong quán rút kinh nghiệm",
+    "rating": 1.0,
+    "label": "CONSTRUCTIVE",
+    "sub_type": "SERVICE_FEEDBACK",
+    "group_id": "grp_cons_service_3",
+    "is_handwritten": false
+  },
+  {
     "id": 260,
-    "text": "Giá hợp lý mà phần Đặc Biệt - Bún Bò Gân Bò Giòn Cay chất lượng thật sự, giao đúng giờ nhé",
+    "text": "Lần thứ ba đặt Set Sashimi Tổng Hợp 5 Loại rồi mà chất lượng vẫn y như lần đầu, quán giữ phong độ tốt",
     "rating": 5.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
@@ -2224,8 +2224,8 @@
   },
   {
     "id": 671,
-    "text": "Phần Đậu Nành Nhật (Edamame) hơi ít so với kỳ vọng, mong quán cân đối thêm chút định lượng.",
-    "rating": 1.0,
+    "text": "Mình dặn ít cay nhưng Nem Chua Rán Phố Cổ Hà Nội vẫn cay xé lưỡi, mong quán lưu ý ghi chú",
+    "rating": 2.0,
     "label": "CONSTRUCTIVE",
     "sub_type": "SERVICE_FEEDBACK",
     "group_id": "grp_cons_service_3",
@@ -2233,8 +2233,8 @@
   },
   {
     "id": 726,
-    "text": "Cơm cháy khét lẹt như than, bán cho chó nó còn chê vkl",
-    "rating": 4.0,
+    "text": "Ăn như cứt, bỏ tiền ra mua đúng là ngu",
+    "rating": 1.0,
     "label": "TOXIC",
     "sub_type": "PROFANITY_ABUSE",
     "group_id": "grp_toxic_test_1",
@@ -2242,8 +2242,8 @@
   },
   {
     "id": 181,
-    "text": "Shipper giao Bún Chả Nem Cua Bể Đặc Biệt nhanh cực kỳ, hộp đựng chắc chắn không bị tràn.",
-    "rating": 5.0,
+    "text": "Miến Trộn Japchae Hải Sản Tôm Mực vị đậm mà không gắt, hậu vị ngọt nhẹ, rất hài lòng",
+    "rating": 4.0,
     "label": "CLEAN",
     "sub_type": "PRAISE",
     "group_id": "grp_clean_praise_3",

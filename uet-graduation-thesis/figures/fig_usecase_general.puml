@@ -42,7 +42,7 @@ rectangle "Nền Tảng Thương Mại Điện Tử F&B Tích Hợp Quản Trị
 
     ' Phân hệ Super Admin
     package "Phân hệ Super Admin" {
-        usecase "Quản lý & Khóa tài khoản người dùng" as UC_AdminUsers
+        usecase "Quản lý & Xóa tài khoản người dùng" as UC_AdminUsers
         usecase "Kiểm duyệt & Xóa nhà hàng vi phạm" as UC_AdminRest
         usecase "Kiểm duyệt đánh giá theo nhà hàng" as UC_AdminReview
         usecase "Quản trị mã giảm giá toàn sàn" as UC_AdminCoupon

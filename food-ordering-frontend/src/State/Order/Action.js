@@ -10,6 +10,7 @@ import {
     COMPLETE_PAYMENT_SUCCESS,
     COMPLETE_PAYMENT_FAILURE
 } from "./ActionType";
+import { CLEAR_CART_SUCCESS } from "../Cart/ActionType";
 
 export const createOrder = ({ reqData, jwt, navigate, paymentMethod = "STRIPE" }) => {
     return async (dispatch) => {
@@ -23,6 +24,7 @@ export const createOrder = ({ reqData, jwt, navigate, paymentMethod = "STRIPE" }
 
             console.log("Tạo đơn hàng thành công: ", data);
             dispatch({ type: CREATE_ORDER_SUCCESS, payload: data });
+            dispatch({ type: CLEAR_CART_SUCCESS, payload: { item: [], items: [], total: 0 } });
 
             // Nếu người dùng chọn thanh toán trực tuyến qua Stripe và Backend trả về link thanh toán
             if (paymentMethod === "STRIPE" && data.payment_url) {

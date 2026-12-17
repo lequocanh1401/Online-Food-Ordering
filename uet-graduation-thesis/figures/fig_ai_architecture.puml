@@ -15,7 +15,7 @@ rectangle "HỆ THỐNG TRÍ TUỆ NHÂN TẠO & THUẬT TOÁN THÔNG MINH (AI &
         [Tác tử 1-Click Action:\nMODERATE_REVIEW] as actionModerate
 
         rawReview --> stage1Filter
-        stage1Filter --> stage2Llm : Đẩy ca nghi vấn (27.2%)
+        stage1Filter --> stage2Llm : Đẩy ca nghi vấn (17.6%)
         stage2Llm --> labelReview : Xác minh ngữ cảnh
         labelReview --> actionModerate : Đề xuất gỡ bỏ vi phạm
     }

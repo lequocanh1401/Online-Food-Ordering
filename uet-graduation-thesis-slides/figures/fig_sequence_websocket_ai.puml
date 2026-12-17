@@ -1,0 +1,59 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam DefaultFontSize 12
+
+actor "Quản trị viên\n(Owner / Super Admin)" as adminActor
+participant "Client React\n(AiCopilot / OrderListener)" as clientUI
+participant "Order / Food / Review\nController" as coreCtrl
+participant "OrderWebSocketHandler\n(/ws/orders)" as wsHandler
+participant "AiCopilotServiceImpl\n(Dual-Persona & Agentic)" as aiSvc
+participant "GeminiModelRouter\n(2.5 Flash / 3.5 Lite)" as gemini
+database "MySQL Database" as db
+
+== 1. Phát sóng Đơn hàng Thời gian thực & Trừ kho ACID ==
+coreCtrl -> coreCtrl : createOrder() -> depleteStockForOrder()
+coreCtrl -> wsHandler : broadcastToRestaurant(restaurantId, OrderNotificationDTO)
+activate wsHandler
+wsHandler -> clientUI : TextMessage JSON ("NEW_ORDER", orderId, totalAmount)
+clientUI -> clientUI : playOrderChime() (Web Audio API: E5 -> G#5 -> B5) & Reload Orders
+deactivate wsHandler
+
+== 2. Tham vấn Chiến lược Đa vai trò & Tác tử AI Hành động (Agentic AI) ==
+adminActor -> clientUI : Truy cập AI Copilot & Gửi truy vấn (VD: Cảnh báo kho / Kiểm duyệt)
+clientUI -> aiSvc : POST /api/admin/ai/copilot/chat (restaurantId hoặc null=SuperAdmin)
+activate aiSvc
+
+aiSvc -> db : collectRestaurantMetrics(restaurantId)\n(GMV, CSAT, Top món, Tồn kho, Đánh giá)
+aiSvc -> gemini : invokeGenerateContent(2.5 Flash -> Fallback 3.5 Lite khi 429/503)
+alt Gemini API phản hồi HTTP 200 (2.5 Flash hoặc 3.5 Lite)
+    gemini --> aiSvc : Phân tích Markdown chuyên sâu
+else Hết hạn mức cả 2 model / Mất kết nối / Chưa cấu hình Key
+    aiSvc -> aiSvc : generateHeuristicBusinessInsight() (Fallback DSS < 5ms)
+end
+
+aiSvc -> aiSvc : determineAgentAction()\n-> Sinh payload LOCK_FOOD_AVAILABILITY / CREATE_RESTAURANT_COUPON (Owner)\nhoặc MODERATE_REVIEW / CREATE_GLOBAL_COUPON (Super Admin)
+aiSvc --> clientUI : HTTP 200 OK (AiChatResponse + agentAction)
+deactivate aiSvc
+
+clientUI --> adminActor : Hiển thị Báo cáo Markdown + Thẻ Nút Tác tử AI 1-Click
+
+opt Người dùng nhấn nút thực thi Tác tử AI 1-Click
+    adminActor -> clientUI : Click nút Tác tử AI trên thẻ Đề xuất
+    alt Owner: Tạm khóa món cạn kho
+        clientUI -> coreCtrl : PUT /api/admin/food/{foodId}
+        coreCtrl -> db : Cập nhật available = false (Đồng bộ Menu khách)
+    else Owner: Phát hành mã tri ân khách hàng
+        clientUI -> coreCtrl : POST /api/admin/coupons/restaurant/{restaurantId}
+        coreCtrl -> db : Lưu / Cập nhật mã ưu đãi quán (đã kiểm soát trần FLAT)
+    else Super Admin: Gỡ đánh giá vi phạm (Kèm Self-healing Sentinel)
+        clientUI -> coreCtrl : DELETE /api/reviews/{reviewId}
+        coreCtrl -> db : Xóa Review vi phạm & Phục hồi CSAT
+    else Super Admin: Kích hoạt Mega Sale toàn sàn
+        clientUI -> coreCtrl : POST /api/admin/coupons/global
+        coreCtrl -> db : Lưu / Cập nhật mã khuyến mãi toàn sàn (đã kiểm soát trần FLAT)
+    end
+    coreCtrl --> clientUI : HTTP 200 OK -> Hiển thị xác nhận đã thực thi
+end
+@enduml

@@ -1,0 +1,237 @@
+{
+  "gemini_api_key_present" : true,
+  "dataset_splits" : {
+    "train" : {
+      "total" : 311,
+      "class_counts" : {
+        "CLEAN" : 188,
+        "CONSTRUCTIVE" : 91,
+        "TOXIC" : 20,
+        "MALICIOUS" : 12
+      },
+      "handwritten_hygiene_count" : 6
+    },
+    "test" : {
+      "total" : 250,
+      "class_counts" : {
+        "CLEAN" : 159,
+        "CONSTRUCTIVE" : 71,
+        "TOXIC" : 12,
+        "MALICIOUS" : 8
+      },
+      "handwritten_hygiene_count" : 6
+    },
+    "dev" : {
+      "total" : 198,
+      "class_counts" : {
+        "CLEAN" : 125,
+        "CONSTRUCTIVE" : 59,
+        "TOXIC" : 9,
+        "MALICIOUS" : 5
+      },
+      "handwritten_hygiene_count" : 4
+    }
+  },
+  "dev_threshold_sweep" : [ {
+    "threshold" : 0.05,
+    "dev_stage1_violation_recall" : 1.0,
+    "dev_escalation_rate" : 0.2929
+  }, {
+    "threshold" : 0.1,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.15,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.2,
+    "dev_stage1_violation_recall" : 0.9286,
+    "dev_escalation_rate" : 0.101
+  }, {
+    "threshold" : 0.25,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.3,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.35,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.4,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  }, {
+    "threshold" : 0.45,
+    "dev_stage1_violation_recall" : 0.8571,
+    "dev_escalation_rate" : 0.096
+  } ],
+  "selected_tier1_threshold_from_dev" : 0.05,
+  "prompt_sha256" : "99c589c8e2439ae29935351f0fa0ad468cc7b3b8eaf23b96fb32c8d43615326b",
+  "timestamp" : "2026-12-08T03:10:49.674001200Z",
+  "ablations_on_heldout_test" : {
+    "java_two_stage_cascade" : {
+      "used_fallback" : false,
+      "stage1_violation_recall" : 0.75,
+      "escalated_count" : 44,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 17.6,
+      "pending_review_count" : 0,
+      "macro_f1_4class" : 0.7652,
+      "violation_binary" : {
+        "TP" : 15,
+        "FP" : 0,
+        "TN" : 230,
+        "FN" : 5,
+        "precision" : 1.0,
+        "recall" : 0.75,
+        "f1" : 0.8571,
+        "recall_ci95" : [ 0.5313, 0.8881 ],
+        "precision_ci95" : [ 0.7961, 1.0 ]
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "f1" : 0.8618,
+          "precision" : 0.7571,
+          "support" : 159,
+          "recall" : 1.0
+        },
+        "CONSTRUCTIVE" : {
+          "f1" : 0.5208,
+          "precision" : 1.0,
+          "support" : 71,
+          "recall" : 0.3521
+        },
+        "TOXIC" : {
+          "f1" : 0.9091,
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 0.8333
+        },
+        "MALICIOUS" : {
+          "f1" : 0.7692,
+          "precision" : 1.0,
+          "support" : 8,
+          "recall" : 0.625
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "total" : 6,
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 5,
+        "routed_pending_review" : 0
+      },
+      "latency_total_ms" : 14657.9
+    },
+    "java_tier1_only" : {
+      "used_fallback" : true,
+      "stage1_violation_recall" : 0.75,
+      "escalated_count" : 44,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 17.6,
+      "pending_review_count" : 2,
+      "macro_f1_4class" : 0.3978,
+      "violation_binary" : {
+        "TP" : 5,
+        "FP" : 0,
+        "TN" : 230,
+        "FN" : 15,
+        "precision" : 1.0,
+        "recall" : 0.25,
+        "f1" : 0.4,
+        "recall_ci95" : [ 0.1119, 0.4687 ],
+        "precision_ci95" : [ 0.5655, 1.0 ]
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "f1" : 0.791,
+          "precision" : 0.6543,
+          "support" : 159,
+          "recall" : 1.0
+        },
+        "CONSTRUCTIVE" : {
+          "f1" : 0.0,
+          "precision" : 0.0,
+          "support" : 71,
+          "recall" : 0.0
+        },
+        "TOXIC" : {
+          "f1" : 0.4,
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 0.25
+        },
+        "MALICIOUS" : {
+          "f1" : 0.4,
+          "precision" : 1.0,
+          "support" : 8,
+          "recall" : 0.25
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "total" : 6,
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 0,
+        "routed_pending_review" : 2
+      },
+      "latency_total_ms" : 23.37
+    },
+    "java_gemini_only" : {
+      "used_fallback" : false,
+      "stage1_violation_recall" : 1.0,
+      "escalated_count" : 250,
+      "total_scanned" : 250,
+      "escalation_rate_percent" : 100.0,
+      "pending_review_count" : 0,
+      "macro_f1_4class" : 0.9924,
+      "violation_binary" : {
+        "TP" : 20,
+        "FP" : 0,
+        "TN" : 230,
+        "FN" : 0,
+        "precision" : 1.0,
+        "recall" : 1.0,
+        "f1" : 1.0,
+        "recall_ci95" : [ 0.8389, 1.0 ],
+        "precision_ci95" : [ 0.8389, 1.0 ]
+      },
+      "per_class" : {
+        "CLEAN" : {
+          "f1" : 0.9905,
+          "precision" : 1.0,
+          "support" : 159,
+          "recall" : 0.9811
+        },
+        "CONSTRUCTIVE" : {
+          "f1" : 0.9793,
+          "precision" : 0.9595,
+          "support" : 71,
+          "recall" : 1.0
+        },
+        "TOXIC" : {
+          "f1" : 1.0,
+          "precision" : 1.0,
+          "support" : 12,
+          "recall" : 1.0
+        },
+        "MALICIOUS" : {
+          "f1" : 1.0,
+          "precision" : 1.0,
+          "support" : 8,
+          "recall" : 1.0
+        }
+      },
+      "handwritten_hygiene_check" : {
+        "total" : 6,
+        "falsely_flagged_as_violation" : 0,
+        "classified_constructive" : 6,
+        "routed_pending_review" : 0
+      },
+      "executed" : true,
+      "latency_total_ms" : 98235.53
+    }
+  }
+}

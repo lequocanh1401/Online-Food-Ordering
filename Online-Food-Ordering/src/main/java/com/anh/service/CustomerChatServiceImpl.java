@@ -105,14 +105,9 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         }
     }
 
-    public void configureForBenchmark(String apiKey) {
-        this.geminiApiKey = apiKey != null ? apiKey : "";
-    }
-
-    @PreDestroy
-    public void shutdownExecutor() {
-        warmupExecutor.shutdownNow();
-    }
+    // =========================================================================
+    // PHẦN 1: KHỞI ĐỘNG ỨNG DỤNG, CẤU HÌNH & ĐIỂM VÀO CHÍNH (ENTRY POINTS)
+    // =========================================================================
 
     @EventListener(ApplicationReadyEvent.class)
     @Transactional(readOnly = true)
@@ -223,52 +218,22 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         return new ChatRagResponse(null, null, "FALLBACK_TO_CLIENT_HEURISTIC");
     }
 
-    /**
-     * Bóc tách phản hồi JSON (hoặc tag dự phòng) và STRICT GROUNDING dishId:
-     * Chỉ chấp nhận dishId nếu nằm trong topRelevantFoods đã truy xuất, ngược lại
-     * ép về null.
-     */
-    public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById) {
-        return parseAndGroundGenerationOutput(rawText, topFoodById, "GEMINI_2_5_FLASH");
+    public void configureForBenchmark(String apiKey) {
+        this.geminiApiKey = apiKey != null ? apiKey : "";
     }
 
-    public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById, String engineUsed) {
-        String reply = rawText != null ? rawText.trim() : "";
-        Long recommendedDishId = null;
-
-        try {
-            JsonNode structured = objectMapper.readTree(reply);
-            if (structured.has("reply")) {
-                reply = structured.path("reply").asText("").trim();
-                if (structured.has("dishId") && !structured.get("dishId").isNull()) {
-                    recommendedDishId = structured.get("dishId").asLong();
-                }
-            }
-        } catch (Exception ignored) {
-            // Fallback bóc tách regex nếu model trả văn bản thường
-            Matcher matcher = DISH_ID_PATTERN.matcher(reply);
-            if (matcher.find()) {
-                String idStr = matcher.group(1);
-                if (idStr != null && !idStr.equalsIgnoreCase("null")) {
-                    try {
-                        recommendedDishId = Long.parseLong(idStr);
-                    } catch (NumberFormatException ignoredEx) {
-                    }
-                }
-                reply = matcher.replaceAll("").trim();
-            }
-        }
-
-        Food recommendedFood = null;
-        if (recommendedDishId != null && topFoodById != null && topFoodById.containsKey(recommendedDishId)) {
-            recommendedFood = topFoodById.get(recommendedDishId);
-        } else if (recommendedDishId != null) {
-            log.warn("Từ chối dishId {} do không nằm trong Top-K món ăn đã truy xuất (anti-hallucination).",
-                    recommendedDishId);
-        }
-
-        return new ChatRagResponse(reply, recommendedFood, engineUsed != null ? engineUsed : "GEMINI_2_5_FLASH");
+    @PreDestroy
+    public void shutdownExecutor() {
+        warmupExecutor.shutdownNow();
     }
+
+    private boolean isGeminiConfigured() {
+        return geminiApiKey != null && !geminiApiKey.trim().isEmpty() && !"none".equalsIgnoreCase(geminiApiKey.trim());
+    }
+
+    // =========================================================================
+    // PHẦN 2: TRUY XUẤT LAI (HYBRID RETRIEVAL: BM25 + DENSE VECTOR + RRF)
+    // =========================================================================
 
     /**
      * Truy xuất Top-K món ăn kết hợp BM25 và Dense Vector qua RRF (k = 60).
@@ -445,6 +410,65 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         return dotProduct / (Math.sqrt(normA) * Math.sqrt(normB));
     }
 
+    // =========================================================================
+    // PHẦN 3: TIỀN XỬ LÝ VĂN BẢN & CHUNKING (TEXT PROCESSING)
+    // =========================================================================
+
+    /**
+     * Entity-Level Chunking (đồng bộ với Python benchmark):
+     * Bỏ giá số khỏi văn bản tìm kiếm BM25 (tránh nhiễu số), bổ sung nguyên liệu đi
+     * kèm.
+     */
+    public String buildFoodChunkText(Food f) {
+        String restName = f.getRestaurant() != null ? f.getRestaurant().getName() : "";
+        String catName = f.getFoodCategory() != null ? f.getFoodCategory().getName() : "";
+        String desc = f.getDescription() != null ? f.getDescription() : "";
+        String ingNames = "";
+        if (f.getIngredients() != null && !f.getIngredients().isEmpty()) {
+            ingNames = f.getIngredients().stream()
+                    .map(IngredientsItem::getName)
+                    .filter(Objects::nonNull)
+                    .collect(Collectors.joining(", "));
+        }
+        return String.format("Món: %s | Quán: %s | Danh mục: %s | Chay: %s | Nguyên liệu: %s | Mô tả: %s",
+                f.getName(), restName, catName, f.isVegetarian() ? "chay" : "mặn", ingNames, desc);
+    }
+
+    /**
+     * Chuẩn hóa văn bản cho BM25 (đồng bộ 100% với Python):
+     * Unicode NFC -> lowercase -> lập chỉ mục cả bản có dấu và bản bỏ dấu ('com
+     * suon' khớp 'cơm sườn').
+     */
+    public List<String> tokenize(String text) {
+        if (text == null || text.trim().isEmpty())
+            return Collections.emptyList();
+        String nfc = Normalizer.normalize(text, Normalizer.Form.NFC).toLowerCase();
+        String[] rawParts = nfc.split("[\\s,;:.!?\\(\\)\\[\\]\\-_/|]+");
+
+        List<String> tokens = new ArrayList<>();
+        for (String w : rawParts) {
+            if (w.length() > 1) {
+                tokens.add(w);
+                String ascii = stripVietnameseAccents(w);
+                if (!ascii.equals(w) && ascii.length() > 1) {
+                    tokens.add(ascii);
+                }
+            }
+        }
+        return tokens;
+    }
+
+    private static String stripVietnameseAccents(String input) {
+        String nfd = Normalizer.normalize(input, Normalizer.Form.NFD);
+        return nfd.replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
+                .replace('đ', 'd')
+                .replace('Đ', 'D');
+    }
+
+    // =========================================================================
+    // PHẦN 4: GIAO TIẾP EMBEDDING API & QUẢN LÝ CACHE VECTOR
+    // =========================================================================
+
     private float[] fetchEmbedding(String text, Duration timeout) {
         if (!isGeminiConfigured() || text == null || text.trim().isEmpty()) {
             return null;
@@ -536,16 +560,6 @@ public class CustomerChatServiceImpl implements CustomerChatService {
     }
 
     @Override
-    public void evictFoodEmbedding(Long foodId) {
-        if (foodId == null) {
-            return;
-        }
-        foodEmbeddingCache.remove(foodId);
-        foodChunkHashCache.remove(foodId);
-        this.cachedBm25Index = null;
-    }
-
-    @Override
     public void refreshFoodEmbeddingAsync(Food food) {
         if (food == null || food.getId() == null) {
             return;
@@ -578,60 +592,19 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         });
     }
 
-    /**
-     * Entity-Level Chunking (đồng bộ với Python benchmark):
-     * Bỏ giá số khỏi văn bản tìm kiếm BM25 (tránh nhiễu số), bổ sung nguyên liệu đi
-     * kèm.
-     */
-    public String buildFoodChunkText(Food f) {
-        String restName = f.getRestaurant() != null ? f.getRestaurant().getName() : "";
-        String catName = f.getFoodCategory() != null ? f.getFoodCategory().getName() : "";
-        String desc = f.getDescription() != null ? f.getDescription() : "";
-        String ingNames = "";
-        if (f.getIngredients() != null && !f.getIngredients().isEmpty()) {
-            ingNames = f.getIngredients().stream()
-                    .map(IngredientsItem::getName)
-                    .filter(Objects::nonNull)
-                    .collect(Collectors.joining(", "));
+    @Override
+    public void evictFoodEmbedding(Long foodId) {
+        if (foodId == null) {
+            return;
         }
-        return String.format("Món: %s | Quán: %s | Danh mục: %s | Chay: %s | Nguyên liệu: %s | Mô tả: %s",
-                f.getName(), restName, catName, f.isVegetarian() ? "chay" : "mặn", ingNames, desc);
+        foodEmbeddingCache.remove(foodId);
+        foodChunkHashCache.remove(foodId);
+        this.cachedBm25Index = null;
     }
 
-    /**
-     * Chuẩn hóa văn bản cho BM25 (đồng bộ 100% với Python):
-     * Unicode NFC -> lowercase -> lập chỉ mục cả bản có dấu và bản bỏ dấu ('com
-     * suon' khớp 'cơm sườn').
-     */
-    public List<String> tokenize(String text) {
-        if (text == null || text.trim().isEmpty())
-            return Collections.emptyList();
-        String nfc = Normalizer.normalize(text, Normalizer.Form.NFC).toLowerCase();
-        String[] rawParts = nfc.split("[\\s,;:.!?\\(\\)\\[\\]\\-_/|]+");
-
-        List<String> tokens = new ArrayList<>();
-        for (String w : rawParts) {
-            if (w.length() > 1) {
-                tokens.add(w);
-                String ascii = stripVietnameseAccents(w);
-                if (!ascii.equals(w) && ascii.length() > 1) {
-                    tokens.add(ascii);
-                }
-            }
-        }
-        return tokens;
-    }
-
-    private static String stripVietnameseAccents(String input) {
-        String nfd = Normalizer.normalize(input, Normalizer.Form.NFD);
-        return nfd.replaceAll("\\p{InCombiningDiacriticalMarks}+", "")
-                .replace('đ', 'd')
-                .replace('Đ', 'D');
-    }
-
-    private boolean isGeminiConfigured() {
-        return geminiApiKey != null && !geminiApiKey.trim().isEmpty() && !"none".equalsIgnoreCase(geminiApiKey.trim());
-    }
+    // =========================================================================
+    // PHẦN 5: THIẾT KẾ PROMPT & HẬU XỬ LÝ STRICT GROUNDING
+    // =========================================================================
 
     private String buildRagPrompt(String userQuery, String menuContext, String couponContext) {
         return "Bạn là Trợ lý Ẩm thực AI Concierge của sàn đặt đồ ăn trực tuyến Online Food Ordering.\n" +
@@ -664,5 +637,52 @@ public class CustomerChatServiceImpl implements CustomerChatService {
         } catch (Exception e) {
             return "\"" + text.replace("\"", "'") + "\"";
         }
+    }
+
+    /**
+     * Bóc tách phản hồi JSON (hoặc tag dự phòng) và STRICT GROUNDING dishId:
+     * Chỉ chấp nhận dishId nếu nằm trong topRelevantFoods đã truy xuất, ngược lại
+     * ép về null.
+     */
+    public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById) {
+        return parseAndGroundGenerationOutput(rawText, topFoodById, "GEMINI_2_5_FLASH");
+    }
+
+    public ChatRagResponse parseAndGroundGenerationOutput(String rawText, Map<Long, Food> topFoodById, String engineUsed) {
+        String reply = rawText != null ? rawText.trim() : "";
+        Long recommendedDishId = null;
+
+        try {
+            JsonNode structured = objectMapper.readTree(reply);
+            if (structured.has("reply")) {
+                reply = structured.path("reply").asText("").trim();
+                if (structured.has("dishId") && !structured.get("dishId").isNull()) {
+                    recommendedDishId = structured.get("dishId").asLong();
+                }
+            }
+        } catch (Exception ignored) {
+            // Fallback bóc tách regex nếu model trả văn bản thường
+            Matcher matcher = DISH_ID_PATTERN.matcher(reply);
+            if (matcher.find()) {
+                String idStr = matcher.group(1);
+                if (idStr != null && !idStr.equalsIgnoreCase("null")) {
+                    try {
+                        recommendedDishId = Long.parseLong(idStr);
+                    } catch (NumberFormatException ignoredEx) {
+                    }
+                }
+                reply = matcher.replaceAll("").trim();
+            }
+        }
+
+        Food recommendedFood = null;
+        if (recommendedDishId != null && topFoodById != null && topFoodById.containsKey(recommendedDishId)) {
+            recommendedFood = topFoodById.get(recommendedDishId);
+        } else if (recommendedDishId != null) {
+            log.warn("Từ chối dishId {} do không nằm trong Top-K món ăn đã truy xuất (anti-hallucination).",
+                    recommendedDishId);
+        }
+
+        return new ChatRagResponse(reply, recommendedFood, engineUsed != null ? engineUsed : "GEMINI_2_5_FLASH");
     }
 }

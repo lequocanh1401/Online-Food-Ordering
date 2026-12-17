@@ -1,0 +1,40 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam DefaultFontSize 12
+
+node "Client Device (PC/Mobile)" {
+    node "Web Browser (Chrome/Firefox/Safari)" as browser {
+        artifact "React 19 SPA Bundle\n(Vite 8 / Redux / Web Audio API)" as react
+    }
+}
+
+node "Application Server (Spring Boot 3.4)" {
+    node "Java Runtime Environment (JRE 17+)" as jre {
+        component "Embedded Tomcat Server\n(HTTP :5454 & WS /ws/orders)" as tomcat
+        artifact "Spring Boot Application\n(REST API + Agentic AI + Hybrid RAG)" as spring
+    }
+}
+
+node "Database Server" {
+    node "MySQL 8.x DBMS (Port: 3307)" as mysql {
+        database "anh_food_yt\n(Schema 22 Bang 3NF)" as db
+    }
+}
+
+cloud "Stripe Cloud Services" as stripe {
+    component "Stripe Checkout & Billing Engine\n(PCI DSS Level 1)" as stripe_engine
+}
+
+cloud "Google Cloud AI Services" as google_ai {
+    component "Gemini 2.5 Flash (Primary)\nGemini 3.5 Flash Lite (Fallback)\n& gemini-embedding-001 (RAG)" as gemini_engine
+}
+
+browser -- jre : "HTTP/HTTPS (REST/JSON & JWT)\nWebSocket (ws://.../ws/orders)"
+browser -- stripe : "HTTPS (Stripe Checkout Redirect)"
+jre -- mysql : "JDBC/TCP (Port 3307)"
+jre -- stripe : "HTTPS (Stripe Java SDK & Webhook)"
+jre -- google_ai : "HTTPS (REST JSON API)"
+
+@enduml

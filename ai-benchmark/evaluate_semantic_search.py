@@ -277,9 +277,13 @@ def evaluate_search_engine():
     with open(DATASET_FILE, "r", encoding="utf-8") as f:
         dataset = json.load(f)
 
-    # Tách tách bạch 2 tập: Truy vấn khớp nguyên văn tên món vs Truy vấn mô tả ngữ nghĩa tự nhiên (E4)
-    name_substring_queries = [q for q in dataset if any(q["query"].strip().lower() in f["name"].lower() for f in DB_FOODS)]
-    natural_desc_queries = [q for q in dataset if q not in name_substring_queries]
+    # Tách tách bạch 2 tập theo query_type trong dataset (40 partial_name + 60 natural_context)
+    if all("query_type" in q for q in dataset):
+        name_substring_queries = [q for q in dataset if q.get("query_type") == "partial_name"]
+        natural_desc_queries = [q for q in dataset if q.get("query_type") != "partial_name"]
+    else:
+        name_substring_queries = [q for q in dataset if any(q["query"].strip().lower() in f["name"].lower() for f in DB_FOODS)]
+        natural_desc_queries = [q for q in dataset if q not in name_substring_queries]
 
     res_base1 = evaluate_retrieval_algo(baseline1_sql_exact_like, dataset)
     res_base1b = evaluate_retrieval_algo(baseline1b_sql_token_like, dataset)

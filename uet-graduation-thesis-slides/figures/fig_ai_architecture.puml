@@ -1,0 +1,67 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam DefaultFontSize 12
+skinparam packageStyle rectangle
+
+rectangle "HỆ THỐNG TRÍ TUỆ NHÂN TẠO & THUẬT TOÁN THÔNG MINH (AI & ALGORITHM SUBSYSTEM)" {
+
+    package "1. Phân hệ Quản trị: Kiểm duyệt Bình luận 2 Tầng (2-Stage Cascade & AI Sentinel)" {
+        [Đánh giá / Bình luận\n(Review Text)] as rawReview
+        [Tầng 1: Regex + Char 3-gram\n& Word Cosine (Ngưỡng 0.05)] as stage1Filter
+        [Tầng 2: Gemini Batch Judge\n(batchSize=20, temp=0.0)] as stage2Llm
+        [4 Nhãn: CLEAN, CONSTRUCTIVE,\nTOXIC, MALICIOUS (+ PENDING_REVIEW)] as labelReview
+        [Tác tử 1-Click Action:\nMODERATE_REVIEW] as actionModerate
+
+        rawReview --> stage1Filter
+        stage1Filter --> stage2Llm : Đẩy ca nghi vấn (27.2%)
+        stage2Llm --> labelReview : Xác minh ngữ cảnh
+        labelReview --> actionModerate : Đề xuất gỡ bỏ vi phạm
+    }
+
+    package "2. Phân hệ Khám phá: Customer AI Concierge (Weighted Hybrid RAG)" {
+        [Truy vấn tự nhiên\n(Tâm trạng, Khẩu vị, Giá)] as rawQuery
+        [Tokenizer Song ngữ\n(Unicode NFC + Bản bỏ dấu)] as tokenizerRag
+        [Sparse BM25 (0.20)\n& Dense gemini-embedding-001 (0.80)] as dualRetriever
+        [Hợp nhất Weighted RRF (k=60)\n-> Top-K Món Ứng Viên] as rrfFusion
+        [Grounded Generation\n(<<<RECOMMENDED_DISH_ID>>>)] as groundedGen
+
+        rawQuery --> tokenizerRag
+        tokenizerRag --> dualRetriever
+        dualRetriever --> rrfFusion
+        rrfFusion --> groundedGen
+    }
+
+    package "3. Phân hệ Đặt hàng: Kiểm soát Ràng buộc & Trần Giảm giá Coupon" {
+        [Giỏ hàng & Mã giảm giá\n(Cart Total & Coupon Code)] as cartCoupons
+        [Kiểm tra điều kiện & Gỡ mã tự động\n(minOrderValue & Auto-Removal)] as constraintSolver
+        [Kiểm soát Trần Giảm giá Server-side\n(clampFlatDiscount <= 50% minOrder)] as clampGuard
+
+        cartCoupons --> constraintSolver
+        constraintSolver --> clampGuard
+    }
+
+    package "4. Trung tâm Điều hành: Dual-Persona Copilot & Shared GeminiModelRouter" {
+        [Thu thập Metrics MySQL\n& Làm sạch Review Snippet] as metricsCollector
+        [GeminiModelRouter\n(2.5 Flash -> Cooldown 429/503 -> 3.5 Lite)] as modelRouter
+        [Heuristic DSS Engine\n(Offline Fallback < 5ms)] as dssFallback
+        [Bộ điều phối Quyết định Tác tử\n(Agentic Action Generator)] as agentDispatcher
+
+        metricsCollector --> modelRouter
+        metricsCollector --> dssFallback
+        modelRouter --> agentDispatcher
+        dssFallback --> agentDispatcher
+
+        [Owner: LOCK_FOOD_AVAILABILITY] as actLock
+        [Owner: CREATE_RESTAURANT_COUPON] as actRestCoupon
+        [Super Admin: MODERATE_REVIEW] as actModRev
+        [Super Admin: CREATE_GLOBAL_COUPON] as actGlobalCoupon
+
+        agentDispatcher --> actLock
+        agentDispatcher --> actRestCoupon
+        agentDispatcher --> actModRev
+        agentDispatcher --> actGlobalCoupon
+    }
+}
+@enduml

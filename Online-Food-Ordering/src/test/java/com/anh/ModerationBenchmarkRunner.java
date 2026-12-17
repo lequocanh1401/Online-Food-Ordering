@@ -226,6 +226,10 @@ public class ModerationBenchmarkRunner {
         if (!foundTarget) {
             selectedThreshold = 0.10;
         }
+        String forcedThresholdProp = System.getProperty("forceTier1Threshold");
+        if (forcedThresholdProp != null && !forcedThresholdProp.isBlank()) {
+            selectedThreshold = Double.parseDouble(forcedThresholdProp.trim());
+        }
 
         List<Review> testReviews = toReviews(testRows);
 
